@@ -1529,25 +1529,28 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 /* the doc's two hero feature cards, in the site's own feature-list language:
    the red outline check-circle the AI and Salesforce sections use, the
-   stats' Jakarta type, and a hairline between the two - no boxes */
+   stats' Jakarta type, and a hairline between the two - no boxes.
+   Hung under the media block (the images end at 388, the logo rail starts
+   ~140px lower), so it fills that gap instead of lengthening the copy
+   column. Stacked and right-aligned at desktop: side by side it is ~550px,
+   and the media box slides left as the viewport narrows while the copy is
+   pinned, so at 1241-1300 a row runs into the office line (ends x=833). */
 .hero__features {
+  position: absolute;
+  right: 24px;
+  top: calc(100% + 22px);
   display: flex;
+  flex-direction: column;
+  gap: 10px;
   align-items: flex-start;
-  margin-top: 4px;
   list-style: none;
 }
 
-/* kept small on purpose: a supporting detail under the stats, not a block */
+/* kept small on purpose: a supporting detail under the images, not a block */
 .hero__feature {
   display: flex;
   gap: 7px;
   align-items: flex-start;
-}
-
-.hero__feature + .hero__feature {
-  margin-left: 18px;
-  padding-left: 18px;
-  border-left: 1px solid var(--hairline);
 }
 
 .hero__feature-ico {
@@ -1572,7 +1575,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   font-weight: 500;
   line-height: 1.4;
   color: var(--sub-text-color);
-  white-space: nowrap;   /* one row each at desktop; mobile lets it wrap */
+  white-space: nowrap;   /* one row each at desktop; stacked layouts wrap */
 }
 
 /* in the flow now, under the stats; relative so .pill-btn__circle keeps
@@ -1829,92 +1832,33 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 .brand--trello img { left: 36px; top: 34px; width: 189.25px; }
 .brand--notion img { left: 77px; top: 34px; width: 106.819px; }
 
-/* ---------- Client wordmarks (placeholders until the real logos arrive) ----------
-   Brand colours only: the dark text colour, with the brand red as the one
-   accent in each mark. Each is set a little differently so the strip still
-   reads as seven companies rather than seven labels. */
-.brand--word {
+/* ---------- Client logos ----------
+   Centred in the card rather than placed on the Figma offsets above; each
+   gets its own height because the marks run from a square tile (Horsed) to
+   a long wordmark (Fast2SMS), and one shared height made them look uneven. */
+.brand--logo {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-color);
-  white-space: nowrap;
+}
+
+.brand--logo img {
+  position: static;
+  width: auto;
+  max-width: 190px;
+  height: 40px;
+  object-fit: contain;
   user-select: none;
+  -webkit-user-drag: none;
 }
 
-.brand--word b { font-weight: inherit; color: var(--primary-color); }
-
-.bw-aztute {
-  font-family: var(--font-poppins);
-  font-size: 34px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-.bw-aztute i {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-left: 3px;
-  border-radius: 50%;
-  background: var(--primary-color);
-}
-
-.bw-map {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  font-family: var(--font-jakarta);
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.bw-map b {
-  padding: 3px 6px;
-  border-radius: 4px;
-  background: var(--primary-color);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: #fff;
-}
-
-.bw-cmw {
-  font-family: var(--font-board);
-  font-size: 32px;
-  font-style: italic;
-  letter-spacing: -0.01em;
-}
-
-.bw-horsed {
-  font-family: var(--font-main);
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.32em;
-  /* the tracking trails after the last letter; pull it back so it centres */
-  margin-right: -0.32em;
-}
-
-.bw-oridos {
-  font-family: var(--font-jakarta);
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-.bw-sploot {
-  font-family: var(--font-poppins);
-  font-size: 36px;
-  font-weight: 600;
-  letter-spacing: -0.05em;
-}
-
-.bw-f2s {
-  font-family: var(--font-main);
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
+.brand--aztute img { height: 52px; }
+.brand--map img    { height: 54px; }
+.brand--cmw img    { height: 46px; }
+.brand--horsed img { height: 66px; border-radius: 6px; }
+.brand--oridos img { height: 38px; }
+.brand--sploot img { height: 36px; }
+.brand--f2s img    { height: 50px; }
 
 /* ===========================================================
    Our Services
@@ -14857,9 +14801,9 @@ body.is-apply-open {
   .home .hero__badge { font-size: clamp(13px, 3.6vw, 16px); }
   .home .hero__actions { gap: 14px 22px; margin-top: 4px; }
   .home .hero__offices { font-size: 12px; }
-  .home .hero__features { flex-direction: column; gap: 10px; }
+  /* hangs under the media box (absolute), so the box keeps room for it */
+  .home .hero__features { left: 0; right: 0; top: calc(100% + 18px); }
   .home .hero__feature-line { white-space: normal; }
-  .home .hero__feature + .hero__feature { margin-left: 0; padding-left: 0; border-left: 0; }
 
   /* relative, not static: .pill-btn__circle is absolutely positioned against
      this button, and a static button would hand it .hero__copy instead — the
@@ -14885,6 +14829,7 @@ body.is-apply-open {
     height: auto;
     aspect-ratio: 428 / 388;
     margin-inline: auto;
+    margin-bottom: 84px;   /* the features strip hanging below */
   }
 
   .home .hero__cards {
@@ -14974,6 +14919,17 @@ body.is-apply-open {
   .home .hero__media { max-width: 440px; }
 }
 
+/* stacked rows: the media box is full width, so the two sit side by side
+   with the hairline between them, centred under the images */
+@media (max-width: 1000px) {
+  .home .hero__features { flex-direction: row; justify-content: center; gap: 0; }
+  .home .hero__feature + .hero__feature {
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 1px solid var(--hairline);
+  }
+}
+
 @media (min-width: 1001px) and (max-width: 1240px) {
   .home .hero {
     display: grid;
@@ -14992,7 +14948,7 @@ body.is-apply-open {
   .home .hero__media {
     width: min(100% - var(--shell-gutter), 428px);
     max-width: none;
-    margin: 0 var(--shell-gutter) 0 0;
+    margin: 0 var(--shell-gutter) 84px 0;
     justify-self: end;
   }
 
