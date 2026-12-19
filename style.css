@@ -993,7 +993,8 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 @keyframes brand-scroll {
   from { transform: translateX(0); }
-  to   { transform: translateX(calc(-1 * (261px * 8 + 28px * 8))); }
+  /* one full set: 7 cards + 7 gaps, so the second set lands where the first began */
+  to   { transform: translateX(calc(-1 * (261px * 7 + 28px * 7))); }
 }
 
 .brand {
@@ -1016,6 +1017,34 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 .brand--monday img { left: 26px; top: 34px; width: 209.171px; }
 .brand--trello img { left: 36px; top: 34px; width: 189.25px; }
 .brand--notion img { left: 77px; top: 34px; width: 106.819px; }
+
+/* ---------- Client logos ----------
+   Centred in the card rather than placed on the Figma offsets above; each
+   gets its own height because the marks run from a square tile (Horsed) to
+   a long wordmark (Fast2SMS), and one shared height made them look uneven. */
+.brand--logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand--logo img {
+  position: static;
+  width: auto;
+  max-width: 190px;
+  height: 40px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.brand--aztute img { height: 52px; }
+.brand--map img    { height: 54px; }
+.brand--cmw img    { height: 46px; }
+.brand--horsed img { height: 66px; border-radius: 6px; }
+.brand--oridos img { height: 38px; }
+.brand--sploot img { height: 36px; }
+.brand--f2s img    { height: 50px; }
 
 /* ===========================================================
    Our Services
