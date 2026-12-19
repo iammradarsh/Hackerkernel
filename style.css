@@ -1518,39 +1518,49 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   height: 499px;
 }
 
+/* Four groups with clear air between them (heading / intro / checks / CTA)
+   and tight spacing inside each, so the column reads as a sequence rather
+   than six equally spaced lines. */
 .ai-sec__copy {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 30px;
   align-items: flex-start;
   padding: 10px 0;
 }
 
+.ai-sec__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 560px;
+}
+
 .ai-sec__lead {
-  width: 519px;
   font-size: 28px;
   font-weight: 500;
-  line-height: 1.075;
+  line-height: 1.2;
   color: var(--text-color);
 }
 
+/* the supporting paragraph steps back: smaller, grey, and real leading */
 .ai-sec__body {
-  width: 580px;
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 400;
-  line-height: 1.075;
-  color: var(--text-color);
+  line-height: 1.6;
+  color: var(--sub-text-color);
 }
 
 .ai-sec__btn {
   width: 164px;
 }
 
+/* 2x2 instead of four stacked rows: half the height, and the eye scans
+   the capabilities as a set */
 .ai-checks {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 14px 36px;
 }
 
 .ai-checks div {
@@ -1560,15 +1570,16 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 }
 
 .ai-checks img {
-  width: 30px;
-  height: 30px;
+  flex: none;
+  width: 22px;
+  height: 22px;
 }
 
 .ai-checks p {
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.075;
-  color: var(--sub-text-color);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-color);
   white-space: nowrap;
 }
 
@@ -11939,8 +11950,10 @@ body.is-apply-open {
   .home .ai-sec__copy,
   .home .sf-sec .ai-sec__copy {
     width: auto;
-    gap: 14px;
+    gap: 22px;
   }
+
+  .home .ai-sec__intro { gap: 10px; }
 
   .home .ai-sec__lead {
     width: auto;
@@ -11949,9 +11962,12 @@ body.is-apply-open {
 
   .home .ai-sec__body {
     width: auto;
-    font-size: clamp(15px, 4vw, 22px);
-    line-height: 1.35;
+    font-size: clamp(15px, 4vw, 18px);
+    line-height: 1.55;
   }
+
+  /* one column on phones: two would squeeze the labels into wraps */
+  .home .ai-checks { grid-template-columns: 1fr; gap: 12px; }
 
   .home .ai-sec__btn {
     width: 164px;
