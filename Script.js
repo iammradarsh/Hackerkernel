@@ -10,24 +10,100 @@
     var prev = document.querySelector(prevSel);
     var next = document.querySelector(nextSel);
     var index = 0;
-    var max = Math.max(0, track.children.length - perView);
+
+    /* how many steps until the last card is fully in view. Measured from the
+       rail rather than a fixed perView, which only matched one window width
+       and let the row run past its last card into empty space on wide ones */
+    function maxIndex() {
+      var view = track.parentElement ? track.parentElement.clientWidth : 0;
+      if (!view) return Math.max(0, track.children.length - perView);
+      return Math.max(0, Math.ceil((track.scrollWidth - view) / step - 0.01));
+    }
 
     function render() {
       track.style.transform = 'translateX(' + (-index * step) + 'px)';
     }
 
     if (prev) prev.addEventListener('click', function () {
-      index = index > 0 ? index - 1 : max;
+      index = index > 0 ? index - 1 : maxIndex();
       render();
     });
 
     if (next) next.addEventListener('click', function () {
-      index = index < max ? index + 1 : 0;
+      index = index < maxIndex() ? index + 1 : 0;
       render();
+    });
+
+    window.addEventListener('resize', function () {
+      if (index > maxIndex()) { index = maxIndex(); render(); }
     });
   }
 
   slider('ind-track', '#ind-prev', '#ind-next', 244, 4);
+
+  /* ---------- Testimonial video: a click-to-load YouTube facade ----------
+     The poster and button are plain HTML; the youtube-nocookie iframe only
+     replaces them on click, so the page loads no YouTube script up front. */
+  Array.prototype.forEach.call(document.querySelectorAll('.say-video[data-yt]'), function (box) {
+    var btn = box.querySelector('.say-video__play');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.className = 'say-video__frame';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&rel=0';
+      f.title = btn.getAttribute('aria-label').replace(/^Play /, '');
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      box.classList.add('is-playing');
+      f.focus();
+    }, { once: true });
+  });
+
+  /* ---------- Technologies tabs ----------
+     WAI-ARIA tabs: click or Enter/Space selects; Left/Right/Home/End move
+     between tabs (roving tabindex) and select as they go. The panel's tiles
+     replay their entrance through .is-in, so a switch reads as a change. */
+  (function () {
+    var list = document.querySelector('.tech-tabs');
+    if (!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (!panel) return;
+        panel.hidden = !on;
+        panel.classList.remove('is-in');
+        if (on) {
+          void panel.offsetWidth;          /* restart the entrance */
+          panel.classList.add('is-in');
+        }
+      });
+      if (focus) tab.focus();
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var to = null;
+        if (e.key === 'ArrowRight') to = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') to = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') to = tabs[0];
+        else if (e.key === 'End') to = tabs[tabs.length - 1];
+        if (!to) return;
+        e.preventDefault();
+        select(to, true);
+      });
+    });
+
+    var first = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    select(first, false);
+  })();
 
   /* ---------- Services: fold-left rail ----------
      The row never translates. Next folds the leftmost open card down to a third
@@ -80,6 +156,7 @@
          the shade are both the stylesheet's business, so a click writes no
          geometry at all. --svc-n is what lets each strip work out how deep in
          the stack it sits, and so which grey the design gives it. */
+      if (!svcTouch.matches) svcN = Math.min(svcN, svcMaxN());
       svcTrack.style.setProperty('--svc-n', svcN);
 
       for (var i = 0; i < svcCards.length; i++) {
@@ -88,7 +165,15 @@
 
       /* on touch the platform owns the scroll, so read the arrows off it */
       if (svcTouch.matches) svcArrows(svcView.scrollLeft, svcView.scrollWidth - svcView.clientWidth);
-      else svcArrows(svcN, svcLast);
+      else svcArrows(svcN, svcMaxN());
+    };
+
+    /* the furthest the rail needs to fold: the first count at which the last
+       card sits wholly inside the rail. With six cards that can leave a little
+       space after it, which beats clipping the last card at the edge. */
+    var svcMaxN = function () {
+      var room = svcCards.length * SVC_PITCH - svcView.clientWidth;
+      return Math.min(svcLast, Math.max(0, Math.ceil(room / (SVC_PITCH - SVC_FOLD) - 0.01)));
     };
 
     var svcFocus = function (i) {
@@ -107,7 +192,7 @@
         return;
       }
 
-      svcN = Math.min(Math.max(svcN + delta, 0), svcLast);
+      svcN = Math.min(Math.max(svcN + delta, 0), svcMaxN());
       svcRender();
     };
 
@@ -199,7 +284,12 @@
 
     while (row.getBoundingClientRect().width < need) {
       var copy = document.createDocumentFragment();
-      for (var i = 0; i < cards.length; i++) copy.appendChild(cards[i].cloneNode(true));
+      for (var i = 0; i < cards.length; i++) {
+        /* copies exist only to fill the loop; screen readers hear each card once */
+        var twin = cards[i].cloneNode(true);
+        twin.setAttribute('aria-hidden', 'true');
+        copy.appendChild(twin);
+      }
       row.appendChild(copy);
     }
 
@@ -793,7 +883,14 @@
   var talkForm = document.getElementById('talk-form');
 
   if (talkTab && talkForm) {
-    var setTalk = function (open) {
+    /* copy doc §10: the button that opens the form decides what "I want to"
+       starts on. A button with no intent leaves the reader's choice alone. */
+    var setTalk = function (open, intent) {
+      if (open && intent) {
+        Array.prototype.forEach.call(talkForm.querySelectorAll('input[name="intent"]'), function (r) {
+          r.checked = r.value === intent;
+        });
+      }
       document.body.classList.toggle('is-talk-open', open);
       talkForm.classList.toggle('is-open', open);
       talkForm.setAttribute('aria-hidden', open ? 'false' : 'true');
@@ -835,12 +932,124 @@
     if (talkClose) talkClose.addEventListener('click', function () { setTalk(false); });
   }
 
+  /* ---------- Homepage navigation: mega menus and the Company dropdown ----------
+     Navigation tab §1: menus open on hover after a 150 ms intent delay and on
+     click/Enter of the chevron, Esc closes and hands focus back to it, and one
+     menu is open at a time. The label itself stays a plain link to its hub.
+     Hover only counts on a fine pointer; touch uses the chevron. */
+  (function () {
+    var items = document.querySelectorAll('.nav-item--menu');
+    if (!items.length) return;
+
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var current = null;
+    var DELAY = 150;
+
+    function toggleOf(item) { return item.querySelector('.nav-item__toggle'); }
+
+    function close(item) {
+      if (!item) return;
+      item.classList.remove('is-open');
+      toggleOf(item).setAttribute('aria-expanded', 'false');
+      if (current === item) current = null;
+    }
+
+    function open(item) {
+      if (current && current !== item) close(current);
+      item.classList.add('is-open');
+      toggleOf(item).setAttribute('aria-expanded', 'true');
+      current = item;
+    }
+
+    Array.prototype.forEach.call(items, function (item) {
+      var timer = null;
+      var later = function (fn) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(fn, DELAY);
+      };
+
+      item.addEventListener('mouseenter', function () {
+        if (!finePointer.matches) return;
+        later(function () { open(item); });
+      });
+
+      item.addEventListener('mouseleave', function () {
+        if (!finePointer.matches) return;
+        later(function () { close(item); });
+      });
+
+      toggleOf(item).addEventListener('click', function (e) {
+        e.stopPropagation();
+        window.clearTimeout(timer);
+        if (item.classList.contains('is-open')) close(item); else open(item);
+      });
+
+      /* tabbing out of an open menu closes it */
+      item.addEventListener('focusout', function (e) {
+        if (!item.contains(e.relatedTarget)) close(item);
+      });
+
+      /* a panel link that opens the drawer (Company › Contact) closes the menu */
+      Array.prototype.forEach.call(item.querySelectorAll('[data-talk]'), function (btn) {
+        btn.addEventListener('click', function () { close(item); });
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !current) return;
+      var t = toggleOf(current);
+      close(current);
+      t.focus();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (current && !current.contains(e.target)) close(current);
+    });
+  })();
+
+  /* ---------- Services and Hire menus: group tabs ----------
+     Hover (fine pointer) or click picks a group; arrow keys move between
+     groups the way a vertical tab list does. Only the chosen tab is in the
+     tab order, so Tab goes from it straight into that group's links. */
+  (function () {
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    /* each menu (Services, Hire Developers) is its own tab set */
+    Array.prototype.forEach.call(document.querySelectorAll('.svc'), function (menu) {
+    var tabs = menu.querySelectorAll('.svc__tab');
+
+    function select(tab) {
+      Array.prototype.forEach.call(tabs, function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var pane = document.getElementById(t.getAttribute('aria-controls'));
+        if (pane) pane.classList.toggle('is-active', on);
+      });
+    }
+
+    Array.prototype.forEach.call(tabs, function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('mouseenter', function () { if (finePointer.matches) select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        var next = tabs[(i + step + tabs.length) % tabs.length];
+        select(next);
+        next.focus();
+      });
+    });
+    });
+  })();
+
   /* ---------- Navbar "Let's Talk" CTA opens the chatbot modal ----------
      The CTA keeps its fallback href, so the click has to be cancelled here
      rather than turned into a button. Works on both mobile and desktop. */
-  var chatCta = document.querySelector('.nav-links__cta');
-
-  if (chatCta) {
+  /* scoped to .nav-links: the same CTA markup is reused for in-page links
+     (.cta-link) that go elsewhere. [data-chat] marks any other button that
+     should open the chatbot (the homepage FAQ's "Chat with Expert") */
+  Array.prototype.forEach.call(document.querySelectorAll('.nav-links .nav-links__cta:not([data-talk]), [data-chat]'), function (chatCta) {
     chatCta.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -848,7 +1057,7 @@
       if (typeof setTalk === 'function') setTalk(false);
       if (typeof setChat === 'function') setChat(true);
     });
-  }
+  });
 
   /* ---------- Menu overlay "Get In Touch" button opens enquiry form ----------
      The custom menu overlay on about.html and career.html has a "Get In Touch"
@@ -907,16 +1116,20 @@
   /* ---------- Hero CTA opens the same enquiry drawer as the side tab ----------
      The click is stopped here because the drawer's outside-click handler sits on
      document: without it the same click would open the form and close it again. */
-  var heroCta = document.querySelector('.hero__btn');
-
-  if (heroCta && typeof setTalk === 'function') {
+  /* [data-talk] marks the doc's links to /contact/ (the AI section's "Book a
+     Discovery Call", Staff Augmentation's "Start Your 10-Day Free Trial"):
+     the drawer stands in until that page exists */
+  Array.prototype.forEach.call(document.querySelectorAll('.hero__btn, .ai-sec__call, [data-talk]'), function (heroCta) {
+    if (typeof setTalk !== 'function') return;
     heroCta.addEventListener('click', function (e) {
       e.stopPropagation();
+      /* the navbar CTA is an anchor (its href is the no-script fallback) */
+      if (heroCta.tagName === 'A') e.preventDefault();
       /* the modal and the drawer both claim the screen — never both */
       if (typeof setChat === 'function') setChat(false);
-      setTalk(true);
+      setTalk(true, heroCta.getAttribute('data-intent'));
     });
-  }
+  });
 
   /* ---------- AI solution page hero and CTA buttons open enquiry drawer ----------
      Both .ai-hero__btn and .ai-cta__btn on the AI solution page trigger the form */
@@ -1403,6 +1616,199 @@
     syncNavbar();
   }
 
+  /* ---------- Products: eased tile strips ----------
+     The strips are horizontal scrollers. On touch the native swipe is left
+     alone (it already has momentum, and CSS snaps it). For mouse and
+     trackpad, every input only moves a target; a rAF loop glides scrollLeft
+     towards it, so a wheel notch or a drag reads as a smooth slide rather
+     than a jump. Once input goes quiet the row eases onto the nearest tile.
+     Each strip is also made focusable so the arrow keys can scroll it. */
+  (function () {
+    var strips = document.querySelectorAll('.proj-card__strip');
+    if (!strips.length) return;
+
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var EASE_X = still ? 1 : 0.09;   /* per-frame approach: lower = longer glide */
+    var WHEEL_X = 0.5;               /* distance per wheel/trackpad delta */
+    var FLING = 140;                 /* ms of release velocity carried on */
+
+    Array.prototype.forEach.call(strips, function (strip) {
+      strip.setAttribute('tabindex', '0');
+      strip.setAttribute('role', 'region');
+      strip.setAttribute('aria-label', 'Project screenshots, scroll sideways');
+
+      var target = strip.scrollLeft;
+      var current = target;
+      var raf = 0;
+      var settle = 0;
+      var dir = 0;   /* direction of the last input: 1 right, -1 left */
+
+      var max = function () { return Math.max(0, strip.scrollWidth - strip.clientWidth); };
+      var clampX = function (v) { return Math.max(0, Math.min(v, max())); };
+
+      var tick = function () {
+        current += (target - current) * EASE_X;
+        if (Math.abs(target - current) < 0.5) current = target;
+        strip.scrollLeft = current;
+        raf = current === target ? 0 : window.requestAnimationFrame(tick);
+      };
+
+      var glide = function () {
+        if (!raf) {
+          current = strip.scrollLeft;
+          raf = window.requestAnimationFrame(tick);
+        }
+      };
+
+      /* settle on a tile edge in the direction of travel, so a short swipe
+         still moves on a tile instead of being pulled back to where it began
+         (12px of slack keeps an edge it has practically reached) */
+      var snap = function () {
+        var tiles = strip.children;
+        if (!tiles.length) return;
+        var base = tiles[0].offsetLeft;
+        var edges = [];
+        for (var i = 0; i < tiles.length; i++) edges.push(tiles[i].offsetLeft - base);
+
+        var best = null;
+        var k;
+        if (dir > 0) {
+          for (k = 0; k < edges.length; k++) if (edges[k] >= target - 12) { best = edges[k]; break; }
+        } else if (dir < 0) {
+          for (k = edges.length - 1; k >= 0; k--) if (edges[k] <= target + 12) { best = edges[k]; break; }
+        }
+        if (best === null) {
+          best = edges[0];
+          for (k = 1; k < edges.length; k++) if (Math.abs(edges[k] - target) < Math.abs(best - target)) best = edges[k];
+        }
+        target = clampX(best);
+        glide();
+      };
+
+      var settleSoon = function () {
+        window.clearTimeout(settle);
+        settle = window.setTimeout(snap, 180);
+      };
+
+      /* keyboard or touch moved it natively: take that as the new baseline */
+      strip.addEventListener('scroll', function () {
+        if (!raf) current = target = strip.scrollLeft;
+      }, { passive: true });
+
+      /* sideways wheel / trackpad swipe, or shift + wheel */
+      strip.addEventListener('wheel', function (e) {
+        var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+        if (!d) return;   /* vertical: the page scroll keeps it */
+        if (e.deltaMode === 1) d *= 16;
+        e.preventDefault();
+        dir = d > 0 ? 1 : -1;
+        target = clampX(target + d * WHEEL_X);
+        glide();
+        settleSoon();
+      }, { passive: false });
+
+      /* mouse drag, with a little fling on release */
+      var startX = 0;
+      var startTarget = 0;
+      var lastX = 0;
+      var lastT = 0;
+      var velocity = 0;
+      var dragging = false;
+
+      strip.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        window.clearTimeout(settle);
+        startX = lastX = e.clientX;
+        lastT = e.timeStamp;
+        startTarget = target;
+        velocity = 0;
+        dragging = false;
+        strip.setPointerCapture(e.pointerId);
+      });
+
+      strip.addEventListener('pointermove', function (e) {
+        if (!strip.hasPointerCapture(e.pointerId)) return;
+        var dx = e.clientX - startX;
+        /* a few px of slack so a plain click never turns into a drag */
+        if (!dragging && Math.abs(dx) < 4) return;
+        if (!dragging) {
+          dragging = true;
+          strip.classList.add('is-dragging');
+        }
+        var dt = Math.max(1, e.timeStamp - lastT);
+        velocity = (e.clientX - lastX) / dt;   /* px per ms */
+        lastX = e.clientX;
+        lastT = e.timeStamp;
+        target = clampX(startTarget - dx);
+        glide();
+      });
+
+      var end = function (e) {
+        if (strip.hasPointerCapture(e.pointerId)) strip.releasePointerCapture(e.pointerId);
+        if (!dragging) return;
+        dragging = false;
+        strip.classList.remove('is-dragging');
+        /* a stale velocity (pointer held still before letting go) adds nothing */
+        if (e.timeStamp - lastT < 80) target = clampX(target - velocity * FLING);
+        dir = target > startTarget ? 1 : (target < startTarget ? -1 : 0);
+        snap();
+      };
+
+      strip.addEventListener('pointerup', end);
+      strip.addEventListener('pointercancel', end);
+    });
+  })();
+
+  /* ---------- Products: sticky stacking cards ----------
+     The pinning is pure CSS (position:sticky). This only measures, for each
+     card, how far every later card has slid over it — 0 while the later card
+     is a full card-height below its own pin line, 1 once it has landed — and
+     writes the sum to --cover, which the CSS turns into the shrink and dim.
+     Reduced-motion users get the plain stack with no scaling. */
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.proj-card'));
+    if (!cards.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var pins = [];
+    var queued = false;
+
+    /* each card's pin line, read once per layout rather than every frame;
+       NaN when the short-screen fallback has turned sticky off */
+    var measure = function () {
+      pins = cards.map(function (card) {
+        var cs = window.getComputedStyle(card);
+        return cs.position === 'sticky' ? parseFloat(cs.top) : NaN;
+      });
+    };
+
+    var paint = function () {
+      queued = false;
+      var tops = cards.map(function (card) { return card.getBoundingClientRect().top; });
+
+      for (var i = 0; i < cards.length; i++) {
+        var cover = 0;
+        for (var j = i + 1; j < cards.length; j++) {
+          if (isNaN(pins[j])) continue;
+          var p = 1 - (tops[j] - pins[j]) / cards[j].offsetHeight;
+          cover += Math.max(0, Math.min(1, p));
+        }
+        cards[i].style.setProperty('--cover', Math.min(cover, 3).toFixed(3));
+      }
+    };
+
+    var queue = function () {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(paint);
+    };
+
+    measure();
+    paint();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', function () { measure(); queue(); });
+  })();
+
   /* ---------- Eased page scrolling ----------
      The wheel sets a target; a rAF loop glides the page towards it, so a notch
      travels a shorter distance and settles instead of snapping. Touch devices
@@ -1478,6 +1884,11 @@
 
     window.addEventListener('wheel', function (e) {
       if (e.ctrlKey || locked()) return;      /* leave pinch-zoom alone */
+
+      /* sideways gestures (trackpad swipe, shift+wheel) belong to whatever
+         horizontal scroller is under the pointer, e.g. the project tiles —
+         preventing them here would freeze that scroller */
+      if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
       var delta = e.deltaY;
       if (e.deltaMode === 1) delta *= 16;                  /* lines -> px */

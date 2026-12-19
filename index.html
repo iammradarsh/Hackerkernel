@@ -3,8 +3,142 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HackerKernel | AI-Enabled Product Engineering Company</title>
-  <meta name="description" content="AI, SaaS & Salesforce Product Engineering Company helping startups and enterprises build scalable digital products.">
+  <!-- SEO settings: "Homepage (Final)" in the website copy doc.
+       Primary keyword: AI product engineering company. -->
+  <title>AI Product Engineering Company | HackerKernel</title>
+  <meta name="description" content="HackerKernel builds AI-powered software products, mobile and web apps, and Salesforce solutions, and adds expert developers to your team. 10-day free trial.">
+  <link rel="canonical" href="https://hackerkernel.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HackerKernel">
+  <meta property="og:title" content="AI Product Engineering Company | HackerKernel">
+  <meta property="og:description" content="HackerKernel builds AI-powered software products, mobile and web apps, and Salesforce solutions, and adds expert developers to your team. 10-day free trial.">
+  <meta property="og:url" content="https://hackerkernel.com/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Structured data. Organization + WebSite now; FAQPage and VideoObject are
+       added with the FAQ and Testimonials sections, so the schema always
+       matches what is visible on the page.
+       TODO: add YouTube and Upwork to "sameAs" once those profile URLs are confirmed. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://hackerkernel.com/#organization",
+        "name": "HackerKernel",
+        "legalName": "Compile Technologies Pvt Ltd",
+        "url": "https://hackerkernel.com/",
+        "logo": "https://hackerkernel.com/assets/hk-logo.png",
+        "foundingDate": "2015",
+        "email": "hello@hackerkernel.com",
+        "sameAs": [
+          "https://www.linkedin.com/company/hackerkernel",
+          "https://www.instagram.com/hackerkernel"
+        ],
+        "address": [
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "131 Continental Dr, Suite 305",
+            "addressLocality": "Newark",
+            "addressRegion": "DE",
+            "postalCode": "19713",
+            "addressCountry": "US"
+          },
+          {
+            "@type": "PostalAddress",
+            "streetAddress": "IT Park, B37, Abbas Nagar, Gandhi Nagar",
+            "addressLocality": "Bhopal",
+            "addressRegion": "MP",
+            "postalCode": "462036",
+            "addressCountry": "IN"
+          }
+        ],
+        "contactPoint": [
+          { "@type": "ContactPoint", "contactType": "sales", "telephone": "+1-662-443-4057", "areaServed": "US" },
+          { "@type": "ContactPoint", "contactType": "sales", "telephone": "+91-896-223-9913", "areaServed": "IN" }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://hackerkernel.com/#website",
+        "url": "https://hackerkernel.com/",
+        "name": "HackerKernel",
+        "publisher": { "@id": "https://hackerkernel.com/#organization" }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://hackerkernel.com/#mortgageai-review",
+        "name": "Client Experience & Review Meeting | Charles Yuille – Finnest",
+        "description": "MortgageAI client review: Charles Yuille of Finnest on working with HackerKernel.",
+        "thumbnailUrl": [
+          "https://i.ytimg.com/vi/djdyhiros3k/maxresdefault.jpg",
+          "https://i.ytimg.com/vi/djdyhiros3k/hqdefault.jpg"
+        ],
+        "uploadDate": "2026-11-19T23:03:03-08:00",
+        "duration": "PT10M13S",
+        "embedUrl": "https://www.youtube.com/embed/djdyhiros3k",
+        "url": "https://youtu.be/djdyhiros3k",
+        "publisher": { "@id": "https://hackerkernel.com/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://hackerkernel.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does an AI product engineering company do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We design, build and scale complete software products with AI built in, such as agents, chatbots, document processing and automation workflows, and we use AI tools in our own delivery so you reach users sooner."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you work with startups or enterprises?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both. Founders come to us for MVPs. Established companies come to add AI to existing products, modernise systems, implement Salesforce or extend their engineering teams."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which automation platforms do you work with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "n8n, Zapier and Make.com, plus custom code where a platform falls short. We also migrate workflows between platforms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between staff augmentation and a dedicated team?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With staff augmentation, individual HackerKernel developers join your team under your leads. A dedicated team is a complete unit that works only on your product, managed by our project manager."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the 10-day free trial work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It applies to staff augmentation. Your developer works with your team for 10 days at no cost, then you decide whether to continue."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who owns the code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You do. Every engagement is covered by an NDA, and all code, designs and data belong to you."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" type="image/png" href="assets/hk-logo.png">
   <link rel="stylesheet" href="style.css">
@@ -21,8 +155,10 @@
   <!-- Fixed side tab — the handle for the slide-in enquiry form -->
   <button class="talk-tab" type="button" id="talk-toggle" aria-expanded="false" aria-controls="talk-form"><span>Let's Talk Business</span></button>
 
-  <!-- ================= Let's Talk Business — slide-in form ================= -->
-  <aside class="lt-form" id="talk-form" aria-hidden="true" aria-label="Get in touch">
+  <!-- ================= Let's Talk — slide-in form (doc section 16) =================
+       The doc's fields. Every page carries this same copy; change it here and
+       on the other pages together. No endpoint is wired yet. -->
+  <aside class="lt-form" id="talk-form" aria-hidden="true" aria-labelledby="talk-title">
     <form class="lt-form__card" novalidate>
       <!-- mobile only: the tab that normally closes the drawer is off-canvas
            once the card fills the viewport, so the card needs its own handle -->
@@ -30,76 +166,41 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
 
-      <p class="lt-form__title">Get In Touch</p>
+      <h2 class="lt-form__title" id="talk-title">Start Your Project</h2>
 
       <div class="lt-form__scroll">
         <div class="lt-fields">
           <label class="lt-field">
-            <span class="lt-field__label">Full Name<b>*</b></span>
-            <input class="lt-input" type="text" name="fullname" autocomplete="name" required>
+            <span class="lt-field__label">Name<b>*</b></span>
+            <input class="lt-input" type="text" name="name" autocomplete="name" required>
           </label>
 
           <label class="lt-field">
-            <span class="lt-field__label">Email<b>*</b></span>
-            <input class="lt-input" type="email" name="email" autocomplete="email" required>
-          </label>
-
-          <div class="lt-field">
-            <span class="lt-field__label">Phone Number<b>*</b></span>
-            <div class="lt-phone">
-              <select class="lt-select lt-phone__code" name="dialcode" aria-label="Country dialling code">
-                <option>&#127482;&#127480; +1</option>
-                <option>&#127470;&#127475; +91</option>
-                <option>&#127468;&#127463; +44</option>
-                <option>&#127462;&#127466; +971</option>
-                <option>&#127462;&#127482; +61</option>
-                <option>&#127480;&#127468; +65</option>
-              </select>
-              <input class="lt-input lt-phone__num" type="tel" name="phone" placeholder="(201) 555-0123" autocomplete="tel" required>
-            </div>
-          </div>
-
-          <label class="lt-field">
-            <span class="lt-field__label">Company Name<b>*</b></span>
-            <input class="lt-input" type="text" name="company" autocomplete="organization" required>
+            <span class="lt-field__label">Work Email<b>*</b></span>
+            <input class="lt-input" type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
           </label>
 
           <label class="lt-field">
-            <span class="lt-field__label">Company URL</span>
-            <input class="lt-input" type="url" name="website" autocomplete="url">
+            <span class="lt-field__label">Company</span>
+            <input class="lt-input" type="text" name="company" autocomplete="organization">
           </label>
 
-          <label class="lt-field">
-            <span class="lt-field__label">Region<b>*</b></span>
-            <select class="lt-select" name="region" required>
-              <option value="" selected>Select Region</option>
-              <option>North America</option>
-              <option>Europe</option>
-              <option>Asia Pacific</option>
-              <option>Middle East</option>
-              <option>Africa</option>
-              <option>Australia &amp; Oceania</option>
-              <option>Other</option>
-            </select>
-          </label>
-
-          <div class="lt-check">
-            <span class="lt-field__label">Services you are looking for<b>*</b></span>
+          <fieldset class="lt-check lt-check--radio">
+            <legend class="lt-field__label">I want to<b>*</b></legend>
             <div class="lt-check__list">
-              <label class="lt-check__row"><input type="checkbox" name="services" value="Remote IT Resources">Remote IT Resources</label>
-              <label class="lt-check__row"><input type="checkbox" name="services" value="Custom Software Development">Custom Software Development</label>
-              <label class="lt-check__row"><input type="checkbox" name="services" value="Web Development">Web Development</label>
-              <label class="lt-check__row"><input type="checkbox" name="services" value="Mobile App Development">Mobile App Development</label>
-              <label class="lt-check__row"><input type="checkbox" name="services" value="Other IT Services">Other IT Services</label>
+              <label class="lt-check__row"><input type="radio" name="intent" value="Build a product" required>Build a product</label>
+              <label class="lt-check__row"><input type="radio" name="intent" value="Add AI">Add AI</label>
+              <label class="lt-check__row"><input type="radio" name="intent" value="Hire developers">Hire developers</label>
+              <label class="lt-check__row"><input type="radio" name="intent" value="Dedicated team">Dedicated team</label>
             </div>
-          </div>
+          </fieldset>
 
-          <label class="lt-field" style="padding-top:8px">
-            <span class="lt-field__label">Project Details<b>*</b></span>
+          <label class="lt-field lt-field--gap">
+            <span class="lt-field__label">Tell us briefly<b>*</b></span>
             <textarea class="lt-input lt-textarea" name="details" required></textarea>
           </label>
 
-          <button class="lt-form__submit" type="submit">Submit</button>
+          <button class="lt-form__submit lt-form__submit--wide" type="submit">Send Message</button>
         </div>
       </div>
     </form>
@@ -163,16 +264,68 @@
           <span class="logo__text"><span>Hacker</span><span>Kernel</span></span>
         </a>
 
-        <nav class="nav-links">
-          <a href="about.html">About Us</a>
-          <a href="ai-solution.html">Explore Ai With us</a>
-          <a href="#services">Services</a>
-          <a href="case-study.html">Case Studies</a>
-          <a href="#industries">Industries</a>
-          <a href="career.html">Career</a>
-          <a class="nav-links__cta" href="">
+        <!-- Desktop navigation (Navigation tab §1–5). Each menu item is its
+             hub link plus a chevron button that opens its panel; Script.js
+             adds hover (150 ms intent), click, Esc and one-open-at-a-time.
+             Pages that exist in this build use their .html file; the rest use
+             the doc's sitemap URLs, as in the footer. -->
+        <nav class="nav-links" aria-label="Main">
+          <ul class="nav-menu">
+          <li class="nav-item nav-item--menu" data-menu>
+            <a class="nav-item__link" href="/services/">Services</a>
+            <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="menu-services"><span class="sr-only">Services menu</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="mega" id="menu-services">
+              <div class="mega__panel">
+<div class="svc">
+  <div class="svc__side"><div class="svc__tabs" role="tablist" aria-orientation="vertical" aria-label="Service groups"><button class="svc__tab" type="button" role="tab" id="svc-tab-ai" aria-controls="svc-ai" aria-selected="true" tabindex="0"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="svc__tab-label">AI Development</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="svc-tab-pe" aria-controls="svc-pe" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></span><span class="svc__tab-label">Product Engineering</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="svc-tab-app" aria-controls="svc-app" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="svc__tab-label">App Development</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="svc-tab-ecom" aria-controls="svc-ecom" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg></span><span class="svc__tab-label">eCommerce</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="svc-tab-biz" aria-controls="svc-biz" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg></span><span class="svc__tab-label">Business Systems</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><a class="mega__card" href="/how-we-build/"><span class="mega__card-kicker">How We Build with AI</span><span class="mega__card-text">AI speeds up every stage. Engineers review every line.</span><span class="mega__card-go" aria-hidden="true">&rarr;</span></a></div>
+  <div class="svc__panes"><div class="svc__pane is-active" role="tabpanel" id="svc-ai" aria-labelledby="svc-tab-ai"><a class="svc__hub" href="/services/ai-development/">AI Development <span aria-hidden="true">&rarr;</span></a><ul class="svc__grid"><li><a class="svc__item" href="/services/generative-ai-development/"><span class="svc__label">Generative AI</span><span class="svc__desc">Content, image and copilot features</span></a></li><li><a class="svc__item" href="/services/ai-agent-development/"><span class="svc__label">AI Agents</span><span class="svc__desc">Agents that act across your tools</span></a></li><li><a class="svc__item" href="/services/ai-chatbot-development/"><span class="svc__label">AI Chatbots</span><span class="svc__desc">Support and sales chatbots, incl. WhatsApp</span></a></li><li><a class="svc__item" href="/services/llm-integration/"><span class="svc__label">LLM Integration</span><span class="svc__desc">OpenAI, Claude and other models in your app</span></a></li><li><a class="svc__item" href="/services/ai-integration/"><span class="svc__label">AI Integration</span><span class="svc__desc">Add AI to an existing product</span></a></li><li><a class="svc__item" href="/services/rag-development/"><span class="svc__label">RAG Development</span><span class="svc__desc">Answers grounded in your own data</span></a></li><li><a class="svc__item" href="/services/ai-workflow-automation/"><span class="svc__label">AI Workflow Automation</span><span class="svc__desc">Automate processes with AI</span></a></li><li><a class="svc__item" href="/services/automation-workflows/"><span class="svc__label">Automation Workflows</span><span class="svc__desc">n8n, Zapier and Make.com workflows</span></a></li><li><a class="svc__item" href="/services/intelligent-document-processing/"><span class="svc__label">Document Processing</span><span class="svc__desc">Extract data from PDFs and scans</span></a></li><li><a class="svc__item" href="/services/ai-voice-agent-development/"><span class="svc__label">AI Voice Agents</span><span class="svc__desc">Voice assistants and transcription</span></a></li><li><a class="svc__item" href="/services/machine-learning-development/"><span class="svc__label">Machine Learning</span><span class="svc__desc">Custom models and predictions</span></a></li><li><a class="svc__item" href="/services/ai-consulting/"><span class="svc__label">AI Consulting</span><span class="svc__desc">Use cases, roadmap and proof of concept</span></a></li></ul><div class="svc__extra"><div class="mega__team"><a class="mega__teamlink" href="ai-solution.html">AI Solutions by team <span aria-hidden="true">&rarr;</span></a><ul class="mega__chips"><li><a href="/ai-solutions/customer-service/">Customer Service</a></li><li><a href="/ai-solutions/sales/">Sales</a></li><li><a href="/ai-solutions/hr/">HR</a></li><li><a href="/ai-solutions/finance/">Finance</a></li></ul></div></div></div><div class="svc__pane" role="tabpanel" id="svc-pe" aria-labelledby="svc-tab-pe"><a class="svc__hub" href="/services/product-engineering/">Product Engineering <span aria-hidden="true">&rarr;</span></a><ul class="svc__grid"><li><a class="svc__item" href="/services/custom-software-development/"><span class="svc__label">Custom Software</span><span class="svc__desc">Software built around your process</span></a></li><li><a class="svc__item" href="/services/saas-development/"><span class="svc__label">SaaS Development</span><span class="svc__desc">Subscription products, end to end</span></a></li><li><a class="svc__item" href="/services/mvp-development/"><span class="svc__label">MVP Development</span><span class="svc__desc">Launch your first version fast</span></a></li><li><a class="svc__item" href="/services/ui-ux-design/"><span class="svc__label">UI/UX Design</span><span class="svc__desc">Research, prototypes, design systems</span></a></li><li><a class="svc__item" href="/services/application-modernization/"><span class="svc__label">Application Modernization</span><span class="svc__desc">Upgrade legacy apps, add AI</span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="svc-app" aria-labelledby="svc-tab-app"><a class="svc__hub" href="/services/mobile-app-development/">App Development <span aria-hidden="true">&rarr;</span></a><ul class="svc__grid"><li><a class="svc__item" href="/services/mobile-app-development/"><span class="svc__label">Mobile App Development</span><span class="svc__desc">iOS and Android apps</span></a></li><li><a class="svc__item" href="/services/ios-app-development/"><span class="svc__label">iOS App Development</span><span class="svc__desc">Native and cross-platform iPhone apps</span></a></li><li><a class="svc__item" href="/services/android-app-development/"><span class="svc__label">Android App Development</span><span class="svc__desc">Native and cross-platform Android apps</span></a></li><li><a class="svc__item" href="/services/web-app-development/"><span class="svc__label">Web App Development</span><span class="svc__desc">Portals, dashboards and web apps</span></a></li></ul><div class="svc__extra"><p class="svc__extra-title">Technologies</p><ul class="svc__techs"><li><a href="/technologies/flutter-development/"><img src="assets/tech/flutter.svg" alt="" aria-hidden="true">Flutter</a></li><li><a href="/technologies/react-native-development/"><img src="assets/tech/reactnative.svg" alt="" aria-hidden="true">React Native</a></li><li><a href="/technologies/react-development/"><img src="assets/tech/react.svg" alt="" aria-hidden="true">React</a></li><li><a href="/technologies/nextjs-development/"><img src="assets/tech/nextjs.svg" alt="" aria-hidden="true">Next.js</a></li><li><a href="/technologies/nodejs-development/"><img src="assets/tech/nodejs.svg" alt="" aria-hidden="true">Node.js</a></li><li><a href="/technologies/laravel-development/"><img src="assets/tech/laravel.svg" alt="" aria-hidden="true">Laravel</a></li><li><a href="/technologies/python-development/"><img src="assets/tech/python.svg" alt="" aria-hidden="true">Python</a></li></ul></div></div><div class="svc__pane" role="tabpanel" id="svc-ecom" aria-labelledby="svc-tab-ecom"><a class="svc__hub" href="/services/ecommerce-development/">eCommerce <span aria-hidden="true">&rarr;</span></a><ul class="svc__grid"><li><a class="svc__item" href="/services/magento-development/"><span class="svc__label">Magento</span><span class="svc__desc">Adobe Commerce stores and migrations</span></a></li><li><a class="svc__item" href="/services/shopify-development/"><span class="svc__label">Shopify</span><span class="svc__desc">Shopify, Shopify Plus and Hydrogen</span></a></li><li><a class="svc__item" href="/services/woocommerce-development/"><span class="svc__label">WooCommerce</span><span class="svc__desc">WordPress-based stores</span></a></li><li><a class="svc__item" href="/services/wordpress-development/"><span class="svc__label">WordPress</span><span class="svc__desc">Custom and headless WordPress</span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="svc-biz" aria-labelledby="svc-tab-biz"><p class="svc__hub">Business Systems</p><ul class="svc__grid"><li><a class="svc__item" href="salesforce.html"><span class="svc__label">Salesforce</span><span class="svc__desc">Implementation, Sales Cloud, integrations</span></a></li><li><a class="svc__item" href="/services/custom-erp-development/"><span class="svc__label">Custom ERP</span><span class="svc__desc">ERP built for your operations, incl. Odoo</span></a></li><li><a class="svc__item" href="/services/crm-development/"><span class="svc__label">CRM Development</span><span class="svc__desc">Custom CRMs and automation</span></a></li><li><a class="svc__item" href="/services/api-development/"><span class="svc__label">API Development</span><span class="svc__desc">APIs and system integrations</span></a></li><li><a class="svc__item" href="/services/qa-testing/"><span class="svc__label">QA and Testing</span><span class="svc__desc">Manual and automated testing</span></a></li></ul></div></div>
+</div>
+<div class="mega__foot"><a class="mega__all" href="/services/">View all services <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item nav-item--menu" data-menu>
+            <a class="nav-item__link" href="/industries/">Industries</a>
+            <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="menu-industries"><span class="sr-only">Industries menu</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="mega" id="menu-industries">
+              <div class="mega__panel">
+<div class="svc svc--ind">
+  <div class="svc__side"><a class="mega__card mega__card--case" href="/case-studies/mortgageai/"><span class="mega__card-media"><img src="assets/cs-card3.png" alt="" loading="lazy"></span><span class="mega__card-kicker">Featured case study</span><span class="mega__card-title">MortgageAI</span><span class="mega__card-text">AI for UK mortgage brokers</span><span class="mega__card-go" aria-hidden="true">&rarr;</span></a></div>
+  <div class="svc__panes"><div class="svc__pane is-active"><p class="svc__hub">Industries we build for</p><ul class="ind__grid"><li class="ind__cell"><a class="mega__item mega__item--ico" href="/industries/fintech/"><span class="mega__ico" aria-hidden="true"><img src="assets/ind-fintech.svg" alt=""></span><span class="mega__label">Fintech</span><span class="mega__desc">Lending, payments and investment platforms</span></a><ul class="ind__subs"><li><a href="/industries/fintech/lending-software-development/">Lending and Mortgage</a></li><li><a href="/industries/fintech/payment-app-development/">Payment Apps</a></li><li><a href="/industries/fintech/investment-software-development/">Investment Software</a></li></ul></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="/industries/healthcare/"><span class="mega__ico" aria-hidden="true"><img src="assets/ind-health.svg" alt=""></span><span class="mega__label">Healthcare</span><span class="mega__desc">Care platforms, doctor apps, clinical AI</span></a><ul class="ind__subs"><li><a href="/industries/healthcare/telemedicine-app-development/">Telemedicine</a></li><li><a href="/industries/healthcare/care-management-software/">Care Management</a></li></ul></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="/industries/edtech/"><span class="mega__ico" aria-hidden="true"><img src="assets/ind-education.svg" alt=""></span><span class="mega__label">EdTech</span><span class="mega__desc">AI tutors, LMS and tutoring platforms</span></a><ul class="ind__subs"><li><a href="/industries/edtech/lms-development/">LMS Development</a></li><li><a href="/industries/edtech/ai-learning-platforms/">AI Learning Platforms</a></li></ul></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="/industries/real-estate/"><span class="mega__ico" aria-hidden="true"><img src="assets/ind-realestate.svg" alt=""></span><span class="mega__label">Real Estate and Construction</span><span class="mega__desc">CRMs, lead AI and site management</span></a><ul class="ind__subs"><li><a href="/industries/real-estate/construction-management-software/">Construction Management</a></li></ul></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="/industries/retail/"><span class="mega__ico" aria-hidden="true"><img src="assets/ind-ecommerce.svg" alt=""></span><span class="mega__label">Retail and eCommerce</span><span class="mega__desc">Stores, loyalty and comparison platforms</span></a></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="travel-tech.html"><span class="mega__ico" aria-hidden="true"><img src="assets/ind-travel.svg" alt=""></span><span class="mega__label">Travel and Hospitality</span><span class="mega__desc">Booking, tours and travel communities</span></a></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="/industries/marketplace/"><span class="mega__ico" aria-hidden="true"><img src="assets/ind-marketplace.svg" alt=""></span><span class="mega__label">Marketplace and On-demand</span><span class="mega__desc">Multi-vendor and service booking apps</span></a></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="/industries/hr-tech/"><span class="mega__ico" aria-hidden="true"><img src="assets/ind-hrtech.svg" alt=""></span><span class="mega__label">HR Tech</span><span class="mega__desc">HRMS, engagement and job portals</span></a></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="/industries/media-social/"><span class="mega__ico" aria-hidden="true"><img src="assets/ind-media.svg" alt=""></span><span class="mega__label">Media and Social</span><span class="mega__desc">Social, creator and content platforms</span></a></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="industry-detail.html"><span class="mega__ico" aria-hidden="true"><img src="assets/ind-food.svg" alt=""></span><span class="mega__label">Restaurant and Food</span><span class="mega__desc">Restaurant systems and food apps</span></a></li></ul></div></div>
+</div>
+<div class="mega__foot"><a class="mega__all" href="/industries/">View all industries <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item nav-item--menu" data-menu>
+            <a class="nav-item__link" href="staff-augmentation.html">Hire Developers</a>
+            <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="menu-hire"><span class="sr-only">Hire Developers menu</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="mega" id="menu-hire">
+              <div class="mega__panel">
+<div class="svc svc--hire">
+  <div class="svc__side"><div class="svc__tabs" role="tablist" aria-orientation="vertical" aria-label="Ways to hire and roles"><button class="svc__tab" type="button" role="tab" id="hire-tab-ways" aria-controls="hire-ways" aria-selected="true" tabindex="0"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></span><span class="svc__tab-label">Ways to Hire</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="hire-tab-fe" aria-controls="hire-fe" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="svc__tab-label">AI and Frontend</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="hire-tab-be" aria-controls="hire-be" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><span class="svc__tab-label">Backend and Full Stack</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="hire-tab-mob" aria-controls="hire-mob" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="svc__tab-label">Mobile</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="hire-tab-more" aria-controls="hire-more" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg></span><span class="svc__tab-label">eCommerce, CRM and More</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><a class="mega__card" href="staff-augmentation.html"><span class="mega__card-kicker">10-Day Free Trial</span><span class="mega__card-text">Try a staff augmentation developer before you commit.</span><span class="mega__card-go" aria-hidden="true">&rarr;</span></a></div>
+  <div class="svc__panes"><div class="svc__pane is-active" role="tabpanel" id="hire-ways" aria-labelledby="hire-tab-ways"><p class="svc__hub">Ways to Hire</p><ul class="svc__grid svc__grid--ways"><li><a class="mega__item mega__item--ico" href="staff-augmentation.html"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></span><span class="mega__label">IT Staff Augmentation<span class="mega__tag">10-day free trial</span></span><span class="mega__desc">Our developers join your team</span></a></li><li><a class="mega__item mega__item--ico" href="/dedicated-development-team/"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20.5a5.5 5.5 0 0 1 11 0M1.5 19a3.6 3.6 0 0 1 4.6-3.4M22.5 19a3.6 3.6 0 0 0-4.6-3.4"/></svg></span><span class="mega__label">Dedicated Development Team</span><span class="mega__desc">A full team on your roadmap</span></a></li><li><a class="mega__item mega__item--ico" href="/offshore-development-center/"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15M3 21h18M10 21v-4h4v4M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01M8.5 13h.01M12 13h.01M15.5 13h.01"/></svg></span><span class="mega__label">Offshore Development Center</span><span class="mega__desc">Your own team at our Bhopal hub</span></a></li><li><a class="mega__item mega__item--ico" href="/engagement-models/"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M16 3v18M3 8h5M3 13h5M16 8h5M16 13h5"/></svg></span><span class="mega__label">Engagement Models</span><span class="mega__desc">Compare the options</span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="hire-fe" aria-labelledby="hire-tab-fe"><p class="svc__hub">AI and Frontend</p><ul class="svc__grid svc__grid--roles"><li><a class="mega__item mega__item--logo" href="/hire/ai-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/openai.svg" alt=""></span><span class="mega__label">AI<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/automation-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/n8n.svg" alt=""></span><span class="mega__label">Automation<span class="mega__sfx"> Developers</span> (n8n, Zapier, Make)</span></a></li><li><a class="mega__item mega__item--logo" href="/hire/react-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/react.svg" alt=""></span><span class="mega__label">React<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/angular-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/angular.svg" alt=""></span><span class="mega__label">Angular<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/vuejs-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/vuejs.svg" alt=""></span><span class="mega__label">Vue.js<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/nextjs-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/nextjs.svg" alt=""></span><span class="mega__label">Next.js<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/typescript-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/typescript.svg" alt=""></span><span class="mega__label">TypeScript<span class="mega__sfx"> Developers</span></span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="hire-be" aria-labelledby="hire-tab-be"><p class="svc__hub">Backend and Full Stack</p><ul class="svc__grid svc__grid--roles"><li><a class="mega__item mega__item--logo" href="/hire/python-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/python.svg" alt=""></span><span class="mega__label">Python<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/django-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/django.svg" alt=""></span><span class="mega__label">Django<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/nodejs-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/nodejs.svg" alt=""></span><span class="mega__label">Node.js<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/php-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/php.svg" alt=""></span><span class="mega__label">PHP<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/laravel-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/laravel.svg" alt=""></span><span class="mega__label">Laravel<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/java-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/spring.svg" alt=""></span><span class="mega__label">Java<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/mern-stack-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/mongodb.svg" alt=""></span><span class="mega__label">MERN Stack<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/full-stack-developers/"><span class="mega__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="mega__label">Full-Stack<span class="mega__sfx"> Developers</span></span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="hire-mob" aria-labelledby="hire-tab-mob"><p class="svc__hub">Mobile</p><ul class="svc__grid svc__grid--roles"><li><a class="mega__item mega__item--logo" href="/hire/mobile-app-developers/"><span class="mega__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="mega__label">Mobile App<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/flutter-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/flutter.svg" alt=""></span><span class="mega__label">Flutter<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/react-native-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/reactnative.svg" alt=""></span><span class="mega__label">React Native<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/android-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/kotlin.svg" alt=""></span><span class="mega__label">Android<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/ios-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/swift.svg" alt=""></span><span class="mega__label">iOS<span class="mega__sfx"> Developers</span></span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="hire-more" aria-labelledby="hire-tab-more"><p class="svc__hub">eCommerce, CRM and More</p><ul class="svc__grid svc__grid--roles"><li><a class="mega__item mega__item--logo" href="/hire/shopify-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/shopify.svg" alt=""></span><span class="mega__label">Shopify<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/magento-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/magento.svg" alt=""></span><span class="mega__label">Magento<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/wordpress-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/wordpress.svg" alt=""></span><span class="mega__label">WordPress<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/salesforce-developers/"><span class="mega__logo" aria-hidden="true"><img src="assets/tech/salesforce.svg" alt=""></span><span class="mega__label">Salesforce<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="/hire/qa-engineers/"><span class="mega__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mega__label">QA Engineers</span></a></li><li><a class="mega__item mega__item--logo" href="/hire/ui-ux-designers/"><span class="mega__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span><span class="mega__label">UI/UX Designers</span></a></li></ul></div></div>
+</div>
+<div class="mega__foot mega__foot--trust"><ul class="mega__trust"><li>Interview first</li><li>10-day free trial (staff augmentation)</li><li>Full time-zone overlap</li><li>ISO 27001 certified</li></ul><a class="mega__all" href="/hire/">View all roles <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </div>
+          </li>
+            <li class="nav-item"><a class="nav-item__link" href="case-study.html">Case Studies</a></li>
+          <li class="nav-item nav-item--menu" data-menu>
+            <a class="nav-item__link" href="about.html">Company</a>
+            <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="menu-company"><span class="sr-only">Company menu</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="drop" id="menu-company">
+              <div class="drop__panel drop__panel--company">
+<ul class="mega__list drop__list"><li><a class="mega__item mega__item--ico" href="about.html"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15M3 21h18M10 21v-4h4v4M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01M8.5 13h.01M12 13h.01M15.5 13h.01"/></svg></span><span class="mega__label">About Us</span><span class="mega__desc">Who we are, since 2015</span></a></li><li><a class="mega__item mega__item--ico" href="/startups/"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5c2.6-1.4 5-1.6 6-1.5.1 1-.1 3.4-1.5 6l-6 6-4.5-4.5zM8.5 10.5 5 10l-2 2 4.5 1.5M13.5 15.5 14 19l-2 2-1.5-4.5M5.5 18.5c-.8.8-1.5 2.5-1.5 2.5s1.7-.7 2.5-1.5"/><circle cx="15.5" cy="8.5" r="1.3"/></svg></span><span class="mega__label">For Startups</span><span class="mega__desc">MVPs and developers for founders</span></a></li><li><a class="mega__item mega__item--ico" href="/enterprise/"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18M11 12.5v1.5h2v-1.5"/></svg></span><span class="mega__label">For Enterprises</span><span class="mega__desc">AI, ERP and teams for large companies</span></a></li><li><a class="mega__item mega__item--ico" href="/reviews/"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="mega__label">Reviews</span><span class="mega__desc">What clients say</span></a></li><li><a class="mega__item mega__item--ico" href="/guides/"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7.5h8M8 11h5"/></svg></span><span class="mega__label">Guides</span><span class="mega__desc">Comparisons and how-tos</span></a></li><li><a class="mega__item mega__item--ico" href="career.html"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2a6 6 0 0 1 3 5.8"/></svg></span><span class="mega__label">Careers</span><span class="mega__desc">Join 120+ engineers</span></a></li></ul>
+<div class="drop__foot"><div class="drop__foot-copy"><span class="drop__foot-title">Have a project in mind?</span><span class="drop__foot-text">Tell us what you are building.</span></div><button class="drop__cta" type="button" data-talk aria-controls="talk-form">Contact us <span aria-hidden="true">&rarr;</span></button></div>
+              </div>
+            </div>
+          </li>
+          </ul>
+
+          <a class="nav-links__cta" href="#start" data-talk data-intent="Build a product" aria-controls="talk-form">
             <span class="nav-links__cta-row">
-              Let's Talk
+              Discuss Your Project
               <span class="nav-links__cta-icon" aria-hidden="true">
                 <img class="nav-links__cta-ring" src="assets/lt-cta-ring.svg" alt="">
                 <i class="nav-links__cta-disc"></i>
@@ -195,19 +348,39 @@
           <div class="hero__bar"></div>
 
           <div class="hero__text">
+            <p class="sec-badge hero__badge"><b>#</b>AIProductEngineering</p>
             <h1 class="hero__title">AI-Enabled<br><em>Product Engineering</em><br>Company</h1>
-            <p class="hero__desc">AI, SaaS &amp; Salesforce Product Engineering Company helping startups and enterprises build scalable digital products.</p>
+            <p class="hero__desc">We design, build and scale AI-powered software for startups and enterprises, and add expert developers to your team.</p>
             <div class="hero__stats">
-              <div class="hero__stat"><b>230+</b><span>Clients</span></div>
-              <div class="hero__stat"><b>1000+</b><span>Projects Delivered</span></div>
+              <div class="hero__stat"><b>11+</b><span>Years building software</span></div>
+              <div class="hero__stat"><b>120+</b><span>Engineers</span></div>
+              <div class="hero__stat"><b>95+</b><span>Products delivered</span></div>
             </div>
-          </div>
 
-          <!-- opens the Let's Talk Business drawer — wired in Script.js -->
-          <button class="pill-btn hero__btn" type="button" aria-controls="talk-form">
-            <span class="pill-btn__label">Book a fee consultation</span>
-            <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
-          </button>
+            <ul class="hero__features">
+              <li class="hero__feature">
+                <img class="hero__feature-ico" src="assets/check-circle.svg" alt="">
+                <div><p class="hero__feature-title">10-Day Free Trial</p><p class="hero__feature-line">Try a staff augmentation developer before you commit.</p></div>
+              </li>
+              <li class="hero__feature">
+                <img class="hero__feature-ico" src="assets/check-circle.svg" alt="">
+                <div><p class="hero__feature-title">ISO 27001 Certified</p><p class="hero__feature-line">Secure delivery from day one.</p></div>
+              </li>
+            </ul>
+
+            <div class="hero__actions">
+              <!-- "Discuss Your Project" → /contact/ in the doc. Until that page
+                   exists it opens the Let's Talk drawer — wired in Script.js -->
+              <button class="pill-btn hero__btn" type="button" data-intent="Build a product" aria-controls="talk-form">
+                <span class="pill-btn__label">Discuss Your Project</span>
+                <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+              </button>
+              <!-- /hire/ in the doc; the staff augmentation page until the hire hub exists -->
+              <a class="hero__link" href="staff-augmentation.html">Hire Developers<span aria-hidden="true">&rarr;</span></a>
+            </div>
+
+            <p class="hero__offices">US office in Delaware <i aria-hidden="true"></i> Development hub in India <i aria-hidden="true"></i> Clients in the USA, UK, Europe, UAE, Africa and Australia</p>
+          </div>
         </div>
 
         <div class="hero__media">
@@ -231,30 +404,422 @@
 
       <!-- Brand logo slider -->
       <div class="brands">
+        <!-- PLACEHOLDER wordmarks for the doc's seven clients, set in brand
+             colours. Swap each for the real logo file (<img> with alt="<Client> logo")
+             when it arrives. The second set only exists to loop the marquee. -->
         <div class="brands__track">
-          <div class="brand brand--google"><img src="assets/google.svg" alt="Google"></div>
-          <div class="brand brand--slack"><img src="assets/slack.png" alt="Slack"></div>
-          <div class="brand brand--monday"><img src="assets/monday.svg" alt="Monday.com"></div>
-          <div class="brand brand--trello"><img src="assets/trello.png" alt="Trello"></div>
-          <div class="brand brand--google"><img src="assets/google.svg" alt="Google"></div>
-          <div class="brand brand--monday"><img src="assets/monday.svg" alt="Monday.com"></div>
-          <div class="brand brand--notion"><img src="assets/notion.png" alt="Notion"></div>
-          <div class="brand brand--trello"><img src="assets/trello.png" alt="Trello"></div>
+          <div class="brand brand--word" role="img" aria-label="Aztute logo"><span class="bw-aztute">aztute<i></i></span></div>
+          <div class="brand brand--word" role="img" aria-label="Mortgage Assist Pro logo"><span class="bw-map">Mortgage Assist<b>PRO</b></span></div>
+          <div class="brand brand--word" role="img" aria-label="Callmewine logo"><span class="bw-cmw">Callmewine</span></div>
+          <div class="brand brand--word" role="img" aria-label="Horsed logo"><span class="bw-horsed">HORSED</span></div>
+          <div class="brand brand--word" role="img" aria-label="OridosAI logo"><span class="bw-oridos">Oridos<b>AI</b></span></div>
+          <div class="brand brand--word" role="img" aria-label="Sploot logo"><span class="bw-sploot">sploot</span></div>
+          <div class="brand brand--word" role="img" aria-label="Fast2SMS logo"><span class="bw-f2s">Fast<b>2</b>SMS</span></div>
 
-          <div class="brand brand--google"><img src="assets/google.svg" alt=""></div>
-          <div class="brand brand--slack"><img src="assets/slack.png" alt=""></div>
-          <div class="brand brand--monday"><img src="assets/monday.svg" alt=""></div>
-          <div class="brand brand--trello"><img src="assets/trello.png" alt=""></div>
-          <div class="brand brand--google"><img src="assets/google.svg" alt=""></div>
-          <div class="brand brand--monday"><img src="assets/monday.svg" alt=""></div>
-          <div class="brand brand--notion"><img src="assets/notion.png" alt=""></div>
-          <div class="brand brand--trello"><img src="assets/trello.png" alt=""></div>
+          <div class="brand brand--word" aria-hidden="true"><span class="bw-aztute">aztute<i></i></span></div>
+          <div class="brand brand--word" aria-hidden="true"><span class="bw-map">Mortgage Assist<b>PRO</b></span></div>
+          <div class="brand brand--word" aria-hidden="true"><span class="bw-cmw">Callmewine</span></div>
+          <div class="brand brand--word" aria-hidden="true"><span class="bw-horsed">HORSED</span></div>
+          <div class="brand brand--word" aria-hidden="true"><span class="bw-oridos">Oridos<b>AI</b></span></div>
+          <div class="brand brand--word" aria-hidden="true"><span class="bw-sploot">sploot</span></div>
+          <div class="brand brand--word" aria-hidden="true"><span class="bw-f2s">Fast<b>2</b>SMS</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= Our Services ================= -->
-    <section class="services" id="services">
+    <!-- ================= Intro =================
+         Short crawlable SEO paragraph under the hero (doc section 3). -->
+    <section class="intro-sec" aria-labelledby="intro-title">
+      <div class="intro-sec__wire" aria-hidden="true"><img src="assets/services-corner.png" alt=""></div>
+      <h2 class="intro-sec__title" id="intro-title">AI Product Engineering, <em>From Idea to Scale</em></h2>
+      <p class="intro-sec__body">HackerKernel is an AI-enabled product engineering company founded in 2015, with a US office in Delaware and a 120+ engineer hub in Bhopal, India. We build AI products, custom software, mobile apps and Salesforce solutions, and provide staff augmentation and dedicated development teams. AI is part of the product we ship and the way we build it.</p>
+    </section>
+
+    <!-- ================= Products We Have Shipped =================
+         Sticky stacking cards: each card pins under the navbar and the next
+         one slides up over it. Script.js sets --cover (0..n) on every card as
+         later cards land on it, which the CSS turns into the shrink + dim.
+         Each card sets its own colour with --card. Tile images are
+         placeholders until the real product shots arrive. -->
+    <section class="proj-sec" id="case-study" aria-labelledby="proj-title">
+      <div class="proj-sec__head">
+        <div class="sec-badge sec-badge--white"><b>#</b>OurWork</div>
+        <h2 class="sec-title proj-sec__title" id="proj-title">Products We Have <em>Shipped</em></h2>
+        <p class="proj-sec__lede">Real products we designed, built and launched for clients around the world.</p>
+      </div>
+
+      <div class="proj-stack">
+
+        <article class="proj-card" style="--i: 0">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">Aztute Healthcare. <span>AI-Powered Care Management Platform.</span></h3>
+              <p class="proj-card__count" aria-hidden="true">(01)</p>
+            </div>
+            <p class="proj-card__desc">We added an AI Documentation Assistant, a Clinical Recommendations Engine and Document Analysis to Aztute&rsquo;s live platform, so care teams spend less time on notes and more on patients.</p>
+
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>AI Documentation Assistant</li>
+                  <li>Clinical Recommendations Engine</li>
+                  <li>Document Analysis</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View the Aztute case study">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/cs-card1.png" alt="Aztute Healthcare care management dashboard" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/case-hero.png" alt="Aztute Healthcare product screen 2" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card3.png" alt="Aztute Healthcare product screen 3" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card4.png" alt="Aztute Healthcare product screen 4" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-hero.png" alt="Aztute Healthcare product screen 5" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card2.png" alt="Aztute Healthcare product screen 6" loading="lazy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" style="--i: 1">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">MortgageAI. <span>AI Platform for UK Mortgage Brokers.</span></h3>
+              <p class="proj-card__count" aria-hidden="true">(02)</p>
+            </div>
+            <p class="proj-card__desc">A document processing AI pipeline using AWS Textract and Claude checks payslips and bank statements, flags mismatches and fills case data with RAG, so brokers review instead of retyping.</p>
+
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>AWS Textract + Claude pipeline</li>
+                  <li>Payslip and statement checks</li>
+                  <li>RAG case-data filling</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View the MortgageAI case study">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                  <a class="proj-card__watch" href="https://youtu.be/djdyhiros3k" target="_blank" rel="noopener">
+                    <span class="proj-card__watch-ico" aria-hidden="true"></span>Watch Client Review
+                  </a>
+                </div>
+              </div>
+
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/case-hero.png" alt="MortgageAI broker dashboard" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-hero.png" alt="MortgageAI product screen 2" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card1.png" alt="MortgageAI product screen 3" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card3.png" alt="MortgageAI product screen 4" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card4.png" alt="MortgageAI product screen 5" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card2.png" alt="MortgageAI product screen 6" loading="lazy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" style="--i: 2">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">Callmewine. <span>Premium Wine eCommerce.</span></h3>
+              <p class="proj-card__count" aria-hidden="true">(03)</p>
+            </div>
+            <p class="proj-card__desc">An online sommelier service with 8,000+ labels. We built the Laravel app behind a Shopify store, with a fast multi-category catalogue, personalised shopping and a smooth checkout.</p>
+
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>8,000+ label catalogue</li>
+                  <li>Laravel app behind Shopify</li>
+                  <li>Personalised shopping</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <!-- case study page still to be written: links to the listing until it goes live -->
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View the Callmewine case study">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                  <a class="proj-card__watch" href="case-study-detail-video.html">
+                    <span class="proj-card__watch-ico" aria-hidden="true"></span>Watch Walkthrough
+                  </a>
+                </div>
+              </div>
+
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/cs-card3.png" alt="Callmewine online wine store catalogue" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card4.png" alt="Callmewine product screen 2" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/case-hero.png" alt="Callmewine product screen 3" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-hero.png" alt="Callmewine product screen 4" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card1.png" alt="Callmewine product screen 5" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card2.png" alt="Callmewine product screen 6" loading="lazy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" style="--i: 3">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">Horsed. <span>UK Equestrian Marketplace App.</span></h3>
+              <p class="proj-card__count" aria-hidden="true">(04)</p>
+            </div>
+            <p class="proj-card__desc">From MVP to a live marketplace where riders buy and sell preloved gear, with secure payments, zero seller fees and tracked shipping, on web, iOS and Android.</p>
+
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>MVP to live marketplace</li>
+                  <li>Secure payments, zero seller fees</li>
+                  <li>Web, iOS and Android</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View the Horsed case study">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                  <a class="proj-card__watch" href="case-study-detail-video.html">
+                    <span class="proj-card__watch-ico" aria-hidden="true"></span>Watch Walkthrough
+                  </a>
+                </div>
+              </div>
+
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/cs-card4.png" alt="Horsed equestrian marketplace app" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card1.png" alt="Horsed product screen 2" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-hero.png" alt="Horsed product screen 3" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card3.png" alt="Horsed product screen 4" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/case-hero.png" alt="Horsed product screen 5" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card2.png" alt="Horsed product screen 6" loading="lazy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" style="--i: 4">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">OridosAI. <span>AI Tutor for Students and Teachers.</span></h3>
+              <p class="proj-card__count" aria-hidden="true">(05)</p>
+            </div>
+            <p class="proj-card__desc">An AI learning app built with GPT-4o that explains concepts and answers questions by text, voice and image, with separate student and teacher versions.</p>
+
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>GPT-4o learning assistant</li>
+                  <li>Text, voice and image answers</li>
+                  <li>Student and teacher apps</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <!-- case study page still to be written: links to the listing until it goes live -->
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View the OridosAI case study">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                  <a class="proj-card__watch" href="case-study-detail-video.html">
+                    <span class="proj-card__watch-ico" aria-hidden="true"></span>Watch Walkthrough
+                  </a>
+                </div>
+              </div>
+
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/cs-hero.png" alt="OridosAI AI tutor app" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card3.png" alt="OridosAI product screen 2" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/case-hero.png" alt="OridosAI product screen 3" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card4.png" alt="OridosAI product screen 4" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card1.png" alt="OridosAI product screen 5" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/cs-card2.png" alt="OridosAI product screen 6" loading="lazy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="proj-sec__foot">
+        <a class="pill-btn proj-sec__all" href="case-study.html">
+          <span class="pill-btn__label">View All Case Studies</span>
+          <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= AI Development Services =================
+         Doc section 5. Links point at ai-solution.html until the doc's
+         /services/... and /ai-solutions/... pages exist. -->
+    <section class="ai-sec ai-sec--dev" id="ai" aria-labelledby="ai-title">
+      <div class="ai-sec__grid"><img src="assets/box-line.png" alt=""></div>
+
+      <div class="ai-sec__top">
+        <div class="ai-sec__copy">
+          <div class="sec-head__top">
+            <div class="sec-badge"><b>#</b>AI</div>
+            <h2 class="sec-title" id="ai-title">AI Development <em>Services</em></h2>
+          </div>
+          <p class="ai-sec__lead">AI That Does Real Work in Your Business</p>
+          <p class="ai-sec__body">We build AI agents, chatbots, automation workflows and LLM integrations that plug into your existing tools and take repetitive work off your team.</p>
+
+          <div class="ai-sec__actions">
+            <a class="pill-btn ai-sec__btn" href="ai-solution.html">
+              <span class="pill-btn__label">Explore AI Development</span>
+              <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+            </a>
+            <!-- /contact/ in the doc: opens the Let's Talk form until that page exists -->
+            <button class="nav-links__cta cta-link ai-sec__call" type="button" data-intent="Build a product" aria-controls="talk-form">
+              <span class="nav-links__cta-row">
+                Book a Discovery Call
+                <span class="nav-links__cta-icon" aria-hidden="true">
+                  <img class="nav-links__cta-ring" src="assets/lt-cta-ring.svg" alt="">
+                  <i class="nav-links__cta-disc"></i>
+                  <img class="nav-links__cta-arrow" src="assets/lt-cta-arrow.svg" alt="">
+                </span>
+              </span>
+              <i class="nav-links__cta-line" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- the doc's four chips, each linking to its service page -->
+          <ul class="ai-checks ai-checks--links">
+            <li><a href="ai-solution.html"><img src="assets/check-circle.svg" alt="">AI Agents &amp; Chatbots</a></li>
+            <li><a href="ai-solution.html"><img src="assets/check-circle.svg" alt="">Generative AI &amp; LLM Integration</a></li>
+            <li><a href="ai-solution.html"><img src="assets/check-circle.svg" alt="">Automation Workflows (n8n, Zapier, Make)</a></li>
+            <li><a href="ai-solution.html"><img src="assets/check-circle.svg" alt="">Document AI &amp; Machine Learning</a></li>
+          </ul>
+        </div>
+
+        <img class="ai-sec__robot" src="assets/ai-robot.png" alt="AI agent development illustration">
+      </div>
+
+      <div class="ai-sec__bottom">
+        <!-- the doc's "AI Solutions by Team" sub-row, carried by the image card -->
+        <div class="ai-card ai-card--teams">
+          <img class="bg" src="assets/ai-usecase.png" alt="">
+          <img class="ai-card__arrow" src="assets/white-arrow.svg" alt="">
+          <div class="ai-card__teams">
+            <p class="ai-card__teams-title">AI Solutions by Team</p>
+            <ul class="ai-card__team-links">
+              <li><a href="ai-solution.html">Customer Service</a></li>
+              <li><a href="ai-solution.html">Sales</a></li>
+              <li><a href="ai-solution.html">HR</a></li>
+              <li><a href="ai-solution.html">Finance</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ai-list">
+          <div class="ai-row">
+            <div class="ai-row__left">
+              <div class="ai-row__num"><span>01</span></div>
+              <h3 class="ai-row__title">AI Agents</h3>
+            </div>
+            <div class="ai-row__right">
+              <div class="ai-row__text">
+                <p class="ai-row__desc">Agents that qualify leads, update your CRM and finish multi-step tasks.</p>
+                <p class="ai-row__proof"><b>Proof:</b> AI Real Estate Lead Qualification on WhatsApp.</p>
+              </div>
+              <a class="ai-row__go" href="ai-solution.html" aria-label="Explore AI agent development"><img src="assets/arrow-diag.svg" alt=""></a>
+            </div>
+          </div>
+
+          <div class="ai-row">
+            <div class="ai-row__left">
+              <div class="ai-row__num"><span>02</span></div>
+              <h3 class="ai-row__title">LLM Integration</h3>
+            </div>
+            <div class="ai-row__right">
+              <div class="ai-row__text">
+                <p class="ai-row__desc">OpenAI, Claude and other models built into your product.</p>
+                <p class="ai-row__proof"><b>Proof:</b> MortgageAI, a mortgage platform we built with Claude to check documents and fill case data.</p>
+              </div>
+              <a class="ai-row__go" href="ai-solution.html" aria-label="Explore LLM integration services"><img src="assets/arrow-diag.svg" alt=""></a>
+            </div>
+          </div>
+
+          <div class="ai-row">
+            <div class="ai-row__left">
+              <div class="ai-row__num"><span>03</span></div>
+              <h3 class="ai-row__title">AI Integration</h3>
+            </div>
+            <div class="ai-row__right">
+              <div class="ai-row__text">
+                <p class="ai-row__desc">AI added to the product you already run, without a rebuild.</p>
+                <p class="ai-row__proof"><b>Proof:</b> Aztute Healthcare&rsquo;s three AI features.</p>
+              </div>
+              <a class="ai-row__go" href="ai-solution.html" aria-label="Explore AI integration services"><img src="assets/arrow-diag.svg" alt=""></a>
+            </div>
+          </div>
+
+          <div class="ai-row">
+            <div class="ai-row__left">
+              <div class="ai-row__num"><span>04</span></div>
+              <h3 class="ai-row__title">Automation Workflows</h3>
+            </div>
+            <div class="ai-row__right">
+              <div class="ai-row__text">
+                <p class="ai-row__desc">n8n, Zapier and Make.com workflows that connect your apps and remove manual steps.</p>
+                <p class="ai-row__proof"><b>Proof:</b> Invoice-to-Payment Automation with Stripe Connect payouts.</p>
+              </div>
+              <a class="ai-row__go" href="ai-solution.html" aria-label="Explore automation workflow services"><img src="assets/arrow-diag.svg" alt=""></a>
+            </div>
+          </div>
+
+          <div class="ai-row">
+            <div class="ai-row__left">
+              <div class="ai-row__num"><span>05</span></div>
+              <h3 class="ai-row__title">Document AI</h3>
+            </div>
+            <div class="ai-row__right">
+              <div class="ai-row__text">
+                <p class="ai-row__desc">Data pulled from PDFs, invoices and statements, then validated.</p>
+                <p class="ai-row__proof"><b>Proof:</b> MortgageAI and HK Resume Factory.</p>
+              </div>
+              <a class="ai-row__go" href="ai-solution.html" aria-label="Explore intelligent document processing"><img src="assets/arrow-diag.svg" alt=""></a>
+            </div>
+          </div>
+
+          <div class="ai-row">
+            <div class="ai-row__left">
+              <div class="ai-row__num"><span>06</span></div>
+              <h3 class="ai-row__title">Generative AI</h3>
+            </div>
+            <div class="ai-row__right">
+              <div class="ai-row__text">
+                <p class="ai-row__desc">AI tutors, content tools and copilots.</p>
+                <p class="ai-row__proof"><b>Proof:</b> OridosAI and Contents.com.</p>
+              </div>
+              <a class="ai-row__go" href="ai-solution.html" aria-label="Explore generative AI development"><img src="assets/arrow-diag.svg" alt=""></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Product Engineering Services =================
+         Doc section 6. None of the doc's /services/... pages exist yet, so the
+         cards stay unlinked <article>s (each carries its target in a comment)
+         and View All Services points back at this section. Convert them to
+         <a class="svc-card"> as the pages land. -->
+    <section class="services" id="services" aria-labelledby="services-title">
       <div class="services__corner">
         <img src="assets/services-corner.png" alt="">
       </div>
@@ -262,22 +827,26 @@
       <div class="sec-head services__head">
         <div class="sec-head__top">
           <div class="sec-badge"><b>#</b>WhatWeDo</div>
-          <p class="sec-title">Our <em>Services</em></p>
+          <h2 class="sec-title" id="services-title">Custom Software and <br><em>Product Engineering Services</em></h2>
         </div>
-        <p class="sec-copy">Everyone of us loves something different. So, explore the world through the lens of our visual  capabilities and find what you love</p>
+        <p class="sec-copy services__copy">From first prototype to a product in real users&rsquo; hands: strategy, design, engineering and the AI that makes it smarter.</p>
       </div>
 
-      <p class="sec-index services__index">(02)</p>
+      <!-- /services/ in the doc -->
+      <a class="pill-btn services__all" href="#services">
+        <span class="pill-btn__label">View All Services</span>
+        <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+      </a>
 
       <div class="services__rule"></div>
 
       <div class="services__slider">
         <div class="services__arrows">
-          <button class="arrow-btn arrow-btn--prev" type="button" aria-label="Previous">
+          <button class="arrow-btn arrow-btn--prev" type="button" aria-label="Previous services">
             <img class="arrow-btn__idle" src="assets/arrow-up.svg" alt="">
             <img class="arrow-btn__live" src="assets/arrow-up-red.svg" alt="">
           </button>
-          <button class="arrow-btn arrow-btn--next" type="button" aria-label="Next">
+          <button class="arrow-btn arrow-btn--next" type="button" aria-label="Next services">
             <img class="arrow-btn__idle" src="assets/arrow-up.svg" alt="">
             <img class="arrow-btn__live" src="assets/arrow-up-red.svg" alt="">
           </button>
@@ -286,67 +855,74 @@
         <div class="services__viewport">
           <div class="services__track" id="services-track">
 
-            <a class="svc-card" href="ai-solution.html">
+            <!-- /services/product-engineering/ -->
+            <article class="svc-card">
               <img class="svc-card__wave" src="assets/card-wave.svg" alt="">
               <div class="svc-card__blob"><img src="assets/blob2.svg" alt=""></div>
-              <div class="svc-card__icon"><img src="assets/icon-ai.svg" alt=""></div>
-              <p class="svc-card__tag">Ai</p>
-              <h3 class="svc-card__heading"><span>AI Solutions +</span><span>Automations</span></h3>
-              <div class="svc-card__chips"><span>UI/UX Design</span><span>App Design</span><span>Wireframe</span></div>
-            </a>
-
-            <a class="svc-card" href="salesforce.html">
+              <div class="svc-card__icon"><img src="assets/icon-saas.svg" alt=""></div>
+              <p class="svc-card__tag">Product</p>
+              <h3 class="svc-card__heading"><span>Product</span><span>Engineering</span></h3>
+              <div class="svc-card__body">
+                <p class="svc-card__desc">End-to-end product development, from discovery to scale.</p>
+              </div>
+            </article>
+            <!-- /services/mvp-development/ -->
+            <article class="svc-card">
               <img class="svc-card__wave" src="assets/card-wave.svg" alt="">
               <div class="svc-card__blob"><img src="assets/blob2.svg" alt=""></div>
-              <div class="svc-card__icon"><img class="wide" src="assets/icon-salesforce.svg" alt=""></div>
-              <p class="svc-card__tag">Salesforce</p>
-              <h3 class="svc-card__heading"><span>Salesforce</span><span>CRM Solutions</span></h3>
-              <div class="svc-card__chips"><span>UI/UX Design</span><span>App Design</span><span>Wireframe</span></div>
-            </a>
-
-            <a class="svc-card" href="staff-augmentation.html">
-              <img class="svc-card__wave" src="assets/card-wave.svg" alt="">
-              <div class="svc-card__blob"><img src="assets/blob2.svg" alt=""></div>
-              <div class="svc-card__icon"><img src="assets/icon-staff.svg" alt=""></div>
-              <p class="svc-card__tag">Staff</p>
-              <h3 class="svc-card__heading"><span>Staff</span><span>Augmentation</span></h3>
-              <div class="svc-card__chips"><span>UI/UX Design</span><span>App Design</span><span>Wireframe</span></div>
-            </a>
-
+              <div class="svc-card__icon"><img src="assets/icon-saas.svg" alt=""></div>
+              <p class="svc-card__tag">MVP · SaaS</p>
+              <h3 class="svc-card__heading"><span>MVP and SaaS</span><span>Development</span></h3>
+              <div class="svc-card__body">
+                <p class="svc-card__desc">Launch a focused MVP, then grow it into a SaaS product.</p>
+                <p class="svc-card__proof"><b>Proof:</b> Horsed and MortgageAI began as MVPs.</p>
+              </div>
+            </article>
+            <!-- /services/mobile-app-development/ -->
             <article class="svc-card">
               <img class="svc-card__wave" src="assets/card-wave.svg" alt="">
               <div class="svc-card__blob"><img src="assets/blob2.svg" alt=""></div>
               <div class="svc-card__icon"><img src="assets/icon-mobile.svg" alt=""></div>
               <p class="svc-card__tag">Mobile</p>
               <h3 class="svc-card__heading"><span>Mobile App</span><span>Development</span></h3>
-              <div class="svc-card__chips"><span>UI/UX Design</span><span>App Design</span><span>Wireframe</span></div>
+              <div class="svc-card__body">
+                <p class="svc-card__desc">iOS and Android apps in Flutter, React Native or native code.</p>
+                <p class="svc-card__proof"><b>Proof:</b> Sploot, 100K+ downloads.</p>
+              </div>
             </article>
-
+            <!-- /services/web-app-development/ -->
             <article class="svc-card">
               <img class="svc-card__wave" src="assets/card-wave.svg" alt="">
               <div class="svc-card__blob"><img src="assets/blob2.svg" alt=""></div>
               <div class="svc-card__icon"><img src="assets/icon-web.svg" alt=""></div>
               <p class="svc-card__tag">Web</p>
-              <h3 class="svc-card__heading"><span>Web</span><span>Development</span></h3>
-              <div class="svc-card__chips"><span>UI/UX Design</span><span>App Design</span><span>Wireframe</span></div>
+              <h3 class="svc-card__heading"><span>Web App</span><span>Development</span></h3>
+              <div class="svc-card__body">
+                <p class="svc-card__desc">Portals, dashboards and web apps in React, Next.js, Node.js and Laravel.</p>
+              </div>
             </article>
-
+            <!-- /services/ecommerce-development/ -->
             <article class="svc-card">
               <img class="svc-card__wave" src="assets/card-wave.svg" alt="">
               <div class="svc-card__blob"><img src="assets/blob2.svg" alt=""></div>
               <div class="svc-card__icon"><img src="assets/icon-erp.svg" alt=""></div>
-              <p class="svc-card__tag">ERP</p>
-              <h3 class="svc-card__heading"><span>ERP</span><span>Solutions</span></h3>
-              <div class="svc-card__chips"><span>UI/UX Design</span><span>App Design</span><span>Wireframe</span></div>
+              <p class="svc-card__tag">eCommerce</p>
+              <h3 class="svc-card__heading"><span>eCommerce</span><span>Development</span></h3>
+              <div class="svc-card__body">
+                <p class="svc-card__desc">Magento, Shopify and WooCommerce, from B2B merchandise portals to premium retail.</p>
+                <p class="svc-card__proof"><b>Proof:</b> Callmewine and 12 Magento stores.</p>
+              </div>
             </article>
-
+            <!-- /services/ui-ux-design/ -->
             <article class="svc-card">
               <img class="svc-card__wave" src="assets/card-wave.svg" alt="">
               <div class="svc-card__blob"><img src="assets/blob2.svg" alt=""></div>
-              <div class="svc-card__icon"><img src="assets/icon-saas.svg" alt=""></div>
-              <p class="svc-card__tag">SaaS</p>
-              <h3 class="svc-card__heading"><span>SaaS Product</span><span>Development</span></h3>
-              <div class="svc-card__chips"><span>UI/UX Design</span><span>App Design</span><span>Wireframe</span></div>
+              <div class="svc-card__icon"><img src="assets/icon-ai.svg" alt=""></div>
+              <p class="svc-card__tag">Design</p>
+              <h3 class="svc-card__heading"><span>UI/UX</span><span>Design</span></h3>
+              <div class="svc-card__body">
+                <p class="svc-card__desc">Research, prototypes and design systems your developers build from.</p>
+              </div>
             </article>
 
           </div>
@@ -354,145 +930,41 @@
       </div>
     </section>
 
-    <!-- ================= AI Solution ================= -->
-    <section class="ai-sec" id="ai">
-      <div class="ai-sec__grid"><img src="assets/box-line.png" alt=""></div>
-
-      <div class="ai-sec__top">
-        <div class="ai-sec__copy">
-          <div class="sec-head__top">
-            <div class="sec-badge"><b>#</b>AI</div>
-            <p class="sec-title">AI <em>Solution</em></p>
-          </div>
-          <p class="ai-sec__lead">Smarter Solutions. Better Outcomes.</p>
-          <p class="ai-sec__body">We leverage the power of Artificial Intelligence to help business automate processes, gain insights, and create innovative products that drive real impact.</p>
-
-          <a class="pill-btn ai-sec__btn" href="ai-solution.html">
-            <span class="pill-btn__label">Explore Solution</span>
-            <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
-          </a>
-
-          <div class="ai-checks">
-            <div><img src="assets/check-circle.svg" alt=""><p>AI Strategy &amp; Consulting</p></div>
-            <div><img src="assets/check-circle.svg" alt=""><p>Machine Learning Development</p></div>
-            <div><img src="assets/check-circle.svg" alt=""><p>Data &amp; Predictive Analytics</p></div>
-            <div><img src="assets/check-circle.svg" alt=""><p>AI Integration &amp; Automation</p></div>
-          </div>
-        </div>
-
-        <img class="ai-sec__robot" src="assets/ai-robot.png" alt="">
-      </div>
-
-      <div class="ai-sec__bottom">
-        <div class="ai-card">
-          <img class="bg" src="assets/ai-usecase.png" alt="">
-          <img class="ai-card__arrow" src="assets/white-arrow.svg" alt="">
-          <div class="ai-card__bar">
-            <span>AI Use Cases.</span>
-            <button type="button" aria-label="Next"><img src="assets/chevron-right.svg" alt=""></button>
-          </div>
-        </div>
-
-        <div class="ai-list">
-          <div class="ai-row">
-            <div class="ai-row__left">
-              <div class="ai-row__num"><span>01</span></div>
-              <p class="ai-row__title">AI for Customer Service</p>
-            </div>
-            <div class="ai-row__right">
-              <p class="ai-row__desc">AI agents that instantly resolve Tier 1 queries, summarize tickets, and smartly prioritize escalations.</p>
-              <a class="ai-row__go" href="ai-solution.html"><img src="assets/arrow-diag.svg" alt=""></a>
-            </div>
-          </div>
-
-          <div class="ai-row">
-            <div class="ai-row__left">
-              <div class="ai-row__num"><span>02</span></div>
-              <p class="ai-row__title">AI for Procurement</p>
-            </div>
-            <div class="ai-row__right">
-              <p class="ai-row__desc">Automate vendor risk, extract key contract insights, and predict supply chain disruptions.</p>
-              <a class="ai-row__go" href="ai-solution.html"><img src="assets/arrow-diag.svg" alt=""></a>
-            </div>
-          </div>
-
-          <div class="ai-row">
-            <div class="ai-row__left">
-              <div class="ai-row__num"><span>03</span></div>
-              <p class="ai-row__title">AI for HR</p>
-            </div>
-            <div class="ai-row__right">
-              <p class="ai-row__desc">Streamline hiring, personalize onboarding, and instantly resolve employee queries with AI.</p>
-              <a class="ai-row__go" href="ai-solution.html"><img src="assets/arrow-diag.svg" alt=""></a>
-            </div>
-          </div>
-
-          <div class="ai-row">
-            <div class="ai-row__left">
-              <div class="ai-row__num"><span>04</span></div>
-              <p class="ai-row__title">AI for Sales</p>
-            </div>
-            <div class="ai-row__right">
-              <p class="ai-row__desc">Launch targeted campaigns, score leads smartly, and generate winning proposals with AI.</p>
-              <a class="ai-row__go" href="ai-solution.html"><img src="assets/arrow-diag.svg" alt=""></a>
-            </div>
-          </div>
-
-          <div class="ai-row">
-            <div class="ai-row__left">
-              <div class="ai-row__num"><span>05</span></div>
-              <p class="ai-row__title">AI for Finance</p>
-            </div>
-            <div class="ai-row__right">
-              <p class="ai-row__desc">Detect anomalies, auto-categorize transactions, and generate smart financial insights.</p>
-              <a class="ai-row__go" href="ai-solution.html"><img src="assets/arrow-diag.svg" alt=""></a>
-            </div>
-          </div>
-
-          <div class="ai-row">
-            <div class="ai-row__left">
-              <div class="ai-row__num"><span>06</span></div>
-              <p class="ai-row__title">AI for IT Operations</p>
-            </div>
-            <div class="ai-row__right">
-              <p class="ai-row__desc">Predict outages early, automate infrastructure, and speed up root-cause analysis.</p>
-              <a class="ai-row__go" href="ai-solution.html"><img src="assets/arrow-diag.svg" alt=""></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= Salesforce Solutions ================= -->
-    <section class="ai-sec sf-sec" id="salesforce">
+    <!-- ================= Salesforce Solutions =================
+         Doc section 7. Every link points at salesforce.html until the doc's
+         /services/salesforce... pages exist. -->
+    <section class="ai-sec ai-sec--dev sf-sec" id="salesforce" aria-labelledby="sf-title">
       <div class="ai-sec__grid"><img src="assets/box-line.png" alt=""></div>
 
       <div class="sf-diagram">
         <div class="sf-diagram__art"><img src="assets/sf-diagram.png" alt=""></div>
         <div class="sf-diagram__cloud"><img src="assets/sf-cloud-small.png" alt=""></div>
-        <img class="sf-diagram__logo" src="assets/sf-logo-diagram.svg" alt="Salesforce">
+        <img class="sf-diagram__logo" src="assets/sf-logo-diagram.svg" alt="Salesforce CRM integration diagram">
       </div>
 
       <div class="ai-sec__top">
         <div class="ai-sec__copy">
           <div class="sec-head__top">
             <div class="sec-badge"><b>#</b>Salesforce</div>
-            <p class="sec-title">Salesforce <em>Solutions</em></p>
+            <h2 class="sec-title" id="sf-title">Salesforce Consulting <em>and Implementation</em></h2>
           </div>
-          <p class="ai-sec__lead">Transform Your Business with Salesforce.</p>
-          <p class="ai-sec__body">We help businesses implement, customize, and optimize Salesforce to streamline sales, improve customer relationships, automate workflows, and drive measurable business growth.</p>
+          <p class="ai-sec__lead">A Salesforce CRM Your Team Will Use</p>
+          <p class="ai-sec__body">As a certified Salesforce partner, we implement, customise and integrate Salesforce so your sales and service teams work from one accurate view of every customer.</p>
 
-          <a class="pill-btn ai-sec__btn" href="salesforce.html">
-            <span class="pill-btn__label">Explore Solution</span>
-            <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
-          </a>
-
-          <div class="ai-checks">
-            <div><img src="assets/check-circle.svg" alt=""><p>Salesforce Consulting</p></div>
-            <div><img src="assets/check-circle.svg" alt=""><p>CRM Implementation</p></div>
-            <div><img src="assets/check-circle.svg" alt=""><p>Sales Cloud &amp; Service Cloud</p></div>
-            <div><img src="assets/check-circle.svg" alt=""><p>Automation &amp; Integration</p></div>
+          <div class="ai-sec__actions">
+            <a class="pill-btn ai-sec__btn" href="salesforce.html">
+              <span class="pill-btn__label">Talk to a Salesforce Partner</span>
+              <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+            </a>
           </div>
+
+          <!-- the doc's four chips, each linking to its service page -->
+          <ul class="ai-checks ai-checks--links">
+            <li><a href="salesforce.html"><img src="assets/check-circle.svg" alt="">Salesforce Implementation</a></li>
+            <li><a href="salesforce.html"><img src="assets/check-circle.svg" alt="">Sales Cloud</a></li>
+            <li><a href="salesforce.html"><img src="assets/check-circle.svg" alt="">Service Cloud</a></li>
+            <li><a href="salesforce.html"><img src="assets/check-circle.svg" alt="">Salesforce Integration</a></li>
+          </ul>
         </div>
       </div>
 
@@ -500,178 +972,198 @@
         <div class="ai-card">
           <img class="bg" src="assets/sf-card.png" alt="">
           <img class="ai-card__logo" src="assets/sf-logo-card.svg" alt="Salesforce">
-          <div class="ai-card__bar">
+          <a class="ai-card__bar ai-card__bar--link" href="salesforce.html">
             <span>Salesforce Use Cases.</span>
-            <button type="button" aria-label="Next"><img src="assets/chevron-right.svg" alt=""></button>
-          </div>
+            <span class="ai-card__bar-go" aria-hidden="true"><img src="assets/chevron-right.svg" alt=""></span>
+          </a>
         </div>
 
         <div class="ai-list">
+          <!-- /services/salesforce-implementation/ -->
           <div class="ai-row">
             <div class="ai-row__left">
               <div class="ai-row__num"><span>01</span></div>
-              <p class="ai-row__title">Salesforce Consulting</p>
+              <h3 class="ai-row__title">Salesforce Implementation</h3>
             </div>
             <div class="ai-row__right">
-              <p class="ai-row__desc">Design scalable CRM strategies, optimize business processes, and align Salesforce with your business goals.</p>
-              <a class="ai-row__go" href="salesforce.html"><img src="assets/arrow-diag.svg" alt=""></a>
+              <div class="ai-row__text">
+                <p class="ai-row__desc">Objects, pipelines, roles and reports set up, data migrated, users trained.</p>
+              </div>
+              <a class="ai-row__go" href="salesforce.html" aria-label="Explore Salesforce implementation"><img src="assets/arrow-diag.svg" alt=""></a>
             </div>
           </div>
 
+          <!-- /services/salesforce-sales-cloud/ -->
           <div class="ai-row">
             <div class="ai-row__left">
               <div class="ai-row__num"><span>02</span></div>
-              <p class="ai-row__title">CRM Implementation</p>
+              <h3 class="ai-row__title">Sales Cloud</h3>
             </div>
             <div class="ai-row__right">
-              <p class="ai-row__desc">Deploy Salesforce from scratch with custom objects, workflows, security, and user training.</p>
-              <a class="ai-row__go" href="salesforce.html"><img src="assets/arrow-diag.svg" alt=""></a>
+              <div class="ai-row__text">
+                <p class="ai-row__desc">Lead capture, routing, follow-ups and forecasting.</p>
+                  <p class="ai-row__proof"><b>Proof:</b> Signature Reality&rsquo;s lead automation.</p>
+              </div>
+              <a class="ai-row__go" href="salesforce.html" aria-label="Explore Salesforce Sales Cloud"><img src="assets/arrow-diag.svg" alt=""></a>
             </div>
           </div>
 
+          <!-- /services/salesforce-integration/ -->
           <div class="ai-row">
             <div class="ai-row__left">
               <div class="ai-row__num"><span>03</span></div>
-              <p class="ai-row__title">Sales Cloud</p>
+              <h3 class="ai-row__title">Salesforce Integration</h3>
             </div>
             <div class="ai-row__right">
-              <p class="ai-row__desc">Manage leads, opportunities, sales pipelines, forecasting, and customer relationships efficiently.</p>
-              <a class="ai-row__go" href="salesforce.html"><img src="assets/arrow-diag.svg" alt=""></a>
+              <div class="ai-row__text">
+                <p class="ai-row__desc">DocuSign, Mailchimp, dialers, forms and your website connected.</p>
+                  <p class="ai-row__proof"><b>Proof:</b> Embracing Ostomy Life&rsquo;s onboarding.</p>
+              </div>
+              <a class="ai-row__go" href="salesforce.html" aria-label="Explore Salesforce integration"><img src="assets/arrow-diag.svg" alt=""></a>
             </div>
           </div>
 
+          <!-- /services/salesforce/ -->
           <div class="ai-row">
             <div class="ai-row__left">
               <div class="ai-row__num"><span>04</span></div>
-              <p class="ai-row__title">Service Cloud</p>
+              <h3 class="ai-row__title">Custom Development</h3>
             </div>
             <div class="ai-row__right">
-              <p class="ai-row__desc">Deliver exceptional customer support through case management, omnichannel service, and automation.</p>
-              <a class="ai-row__go" href="salesforce.html"><img src="assets/arrow-diag.svg" alt=""></a>
-            </div>
-          </div>
-
-          <div class="ai-row">
-            <div class="ai-row__left">
-              <div class="ai-row__num"><span>05</span></div>
-              <p class="ai-row__title">Salesforce Integration</p>
-            </div>
-            <div class="ai-row__right">
-              <p class="ai-row__desc">Connect Salesforce with ERP systems, payment gateways, marketing tools, APIs, and third-party applications.</p>
-              <a class="ai-row__go" href="salesforce.html"><img src="assets/arrow-diag.svg" alt=""></a>
-            </div>
-          </div>
-
-          <div class="ai-row">
-            <div class="ai-row__left">
-              <div class="ai-row__num"><span>06</span></div>
-              <p class="ai-row__title">Custom Development</p>
-            </div>
-            <div class="ai-row__right">
-              <p class="ai-row__desc">Build Lightning Components, Apex solutions, Visualforce pages, Flows, and tailored Salesforce applications.</p>
-              <a class="ai-row__go" href="salesforce.html"><img src="assets/arrow-diag.svg" alt=""></a>
+              <div class="ai-row__text">
+                <p class="ai-row__desc">Lightning Web Components, Apex and portals.</p>
+                  <p class="ai-row__proof"><b>Proof:</b> a custom realtor portal and the 4Fi.com verification console.</p>
+              </div>
+              <a class="ai-row__go" href="salesforce.html" aria-label="Explore Salesforce custom development"><img src="assets/arrow-diag.svg" alt=""></a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= Case Studies ================= -->
-    <section class="case-sec" id="case-study">
-      <div class="case-sec__head">
-        <div class="sec-head__top">
-          <div class="sec-badge"><b>#</b>OurWork</div>
-          <p class="sec-title">Case <em>Studies</em></p>
+    <!-- ================= Staff Augmentation and Dedicated Teams =================
+         Doc section 8 (new). The doc's /hire/... pages don't exist yet, so the
+         chips, roles and Hire Developers go to staff-augmentation.html, and
+         "Start Your 10-Day Free Trial" (/contact/?intent=trial) opens the
+         Let's Talk drawer via [data-talk]. -->
+    <section class="hire-sec" id="hire" aria-labelledby="hire-title">
+      <div class="hire-sec__head">
+        <div class="hire-sec__copy">
+          <div class="sec-head__top">
+            <div class="sec-badge"><b>#</b>HireDevelopers</div>
+            <h2 class="sec-title hire-sec__title" id="hire-title">IT Staff Augmentation and <em>Dedicated Development Teams</em></h2>
+          </div>
+          <p class="ai-sec__lead hire-sec__lead">Add Proven Engineers to Your Team</p>
+          <p class="hire-sec__body">Our own employed developers join your team for as long as you need them. They work in your tools and process, while we handle payroll, training and continuity. This is not recruitment.</p>
         </div>
-        <p class="case-sec__lede">We design and build products that don't just look good &mdash; they perform.</p>
+
+        <div class="hire-sec__side">
+          <ul class="ai-checks ai-checks--links">
+            <li><a href="staff-augmentation.html"><img src="assets/check-circle.svg" alt="">IT Staff Augmentation</a></li>
+            <li><a href="staff-augmentation.html"><img src="assets/check-circle.svg" alt="">Dedicated Development Team</a></li>
+            <li><a href="staff-augmentation.html"><img src="assets/check-circle.svg" alt="">Offshore Development Center</a></li>
+            <li><a href="staff-augmentation.html"><img src="assets/check-circle.svg" alt="">10-Day Free Trial</a></li>
+          </ul>
+
+          <div class="ai-sec__actions">
+            <a class="pill-btn hire-sec__btn" href="staff-augmentation.html">
+              <span class="pill-btn__label">Hire Developers</span>
+              <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+            </a>
+            <button class="nav-links__cta cta-link" type="button" data-talk data-intent="Hire developers" aria-controls="talk-form">
+              <span class="nav-links__cta-row">
+                Start Your 10-Day Free Trial
+                <span class="nav-links__cta-icon" aria-hidden="true">
+                  <img class="nav-links__cta-ring" src="assets/lt-cta-ring.svg" alt="">
+                  <i class="nav-links__cta-disc"></i>
+                  <img class="nav-links__cta-arrow" src="assets/lt-cta-arrow.svg" alt="">
+                </span>
+              </span>
+              <i class="nav-links__cta-line" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="case-sec__main">
-        <div class="case-feature">
-          <div class="case-feature__media">
-            <div class="case-feature__plate"></div>
-            <div class="case-feature__shot">
-              <img src="assets/case-hero.png" alt="UX Case Study">
-              <div class="case-feature__chips">
-                <span>UI/UX Design</span><span>App Design</span><span>Wireframe</span>
-              </div>
-            </div>
-          </div>
+      <ul class="hire-cards">
+          <li class="hire-card">
+            <span class="hire-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9h7M8.5 12h4"/></svg></span>
+            <span class="hire-card__num" aria-hidden="true">01</span>
+            <h3 class="hire-card__title">Interview First</h3>
+            <p class="hire-card__text">Meet one or several developers, or start the trial straight away.</p>
+          </li>
+          <li class="hire-card">
+            <span class="hire-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="m9.5 15 2 2 3.5-3.5"/></svg></span>
+            <span class="hire-card__num" aria-hidden="true">02</span>
+            <h3 class="hire-card__title">10-Day Free Trial</h3>
+            <p class="hire-card__text">Work with your developer for 10 days before you commit (staff augmentation).</p>
+          </li>
+          <li class="hire-card">
+            <span class="hire-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span>
+            <span class="hire-card__num" aria-hidden="true">03</span>
+            <h3 class="hire-card__title">Full Time-Zone Overlap</h3>
+            <p class="hire-card__text">Developers work your business hours in the US, UK, UAE or Australia.</p>
+          </li>
+          <li class="hire-card">
+            <span class="hire-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></svg></span>
+            <span class="hire-card__num" aria-hidden="true">04</span>
+            <h3 class="hire-card__title">Fast Replacement</h3>
+            <p class="hire-card__text">A new developer quickly if the fit isn&rsquo;t right.</p>
+          </li>
+          <li class="hire-card">
+            <span class="hire-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg></span>
+            <span class="hire-card__num" aria-hidden="true">05</span>
+            <h3 class="hire-card__title">A Dedicated Project Manager</h3>
+            <p class="hire-card__text">One contact for every client.</p>
+          </li>
+          <li class="hire-card">
+            <span class="hire-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="hire-card__num" aria-hidden="true">06</span>
+            <h3 class="hire-card__title">Your IP, Protected</h3>
+            <p class="hire-card__text">NDA from day one, ISO 27001 certified, all code yours.</p>
+          </li>
+      </ul>
 
-          <div class="case-feature__info">
-            <div class="case-feature__bar"></div>
-            <div class="case-feature__col">
-              <div class="case-feature__stack">
-                <div>
-                  <p class="case-feature__title">Rise Pathway</p>
-                  <p class="case-feature__sub"><em>Mood</em> Analyzer App</p>
-                </div>
-                <p class="case-feature__desc">A mood-driven platform that captures daily emotions, analyzes patterns over time, and provides personalized suggestions, challenges, and insights to help users build a healthier mental routine.</p>
-              </div>
-
-              <a class="pill-btn case-feature__btn" href="case-study.html">
-                <span class="pill-btn__label">View More</span>
-                <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="case-sec__rule"></div>
-
-        <div class="case-cards">
-          <a class="case-card" href="case-study-detail.html" style="--case-art: url('assets/case-1.png')">
-            <span class="case-card__img"></span>
-            <img class="case-card__badge" src="assets/case-badge.svg" alt="">
-            <img class="case-card__badge case-card__badge--hover" src="assets/case-badge-hover.svg" alt="">
-            <div class="case-card__body">
-              <img src="assets/case-book.svg" alt="">
-              <p>Provide the best service with out of the box ideas</p>
-            </div>
-          </a>
-
-          <a class="case-card" href="case-study-detail-video.html" style="--case-art: url('assets/case-2.png')">
-            <span class="case-card__img"></span>
-            <img class="case-card__badge" src="assets/case-badge.svg" alt="">
-            <img class="case-card__badge case-card__badge--hover" src="assets/case-badge-hover.svg" alt="">
-            <div class="case-card__body">
-              <img src="assets/case-book.svg" alt="">
-              <p>Private Jet</p>
-            </div>
-          </a>
-
-          <a class="case-card" href="case-study-detail.html" style="--case-art: url('assets/case-3.png')">
-            <span class="case-card__img"></span>
-            <img class="case-card__badge" src="assets/case-badge.svg" alt="">
-            <img class="case-card__badge case-card__badge--hover" src="assets/case-badge-hover.svg" alt="">
-            <div class="case-card__body">
-              <img src="assets/case-book.svg" alt="">
-              <p>Provide the best service with out of the box ideas</p>
-            </div>
-          </a>
-        </div>
+      <div class="hire-roles">
+        <p class="hire-roles__label">Most requested roles</p>
+        <ul class="hire-roles__list"><li><a href="staff-augmentation.html" aria-label="Hire AI Developers">AI Developers</a></li><li><a href="staff-augmentation.html" aria-label="Hire Automation Developers">Automation Developers</a></li><li><a href="staff-augmentation.html" aria-label="Hire Python developers">Python</a></li><li><a href="staff-augmentation.html" aria-label="Hire React developers">React</a></li><li><a href="staff-augmentation.html" aria-label="Hire Node.js developers">Node.js</a></li><li><a href="staff-augmentation.html" aria-label="Hire Flutter developers">Flutter</a></li><li><a href="staff-augmentation.html" aria-label="Hire React Native developers">React Native</a></li><li><a href="staff-augmentation.html" aria-label="Hire Laravel developers">Laravel</a></li><li><a href="staff-augmentation.html" aria-label="Hire Salesforce developers">Salesforce</a></li></ul>
       </div>
     </section>
 
-    <!-- ================= Industries We Serve ================= -->
-    <section class="ind-sec" id="industries">
+    <!-- ================= Industries =================
+         Doc section 9. Travel and Restaurant link to the two industry pages
+         that exist (travel-tech.html, industry-detail.html); the rest stay
+         unlinked <article>s with their doc URL in a comment until their
+         pages land. View All Industries (/industries/) stays on this section. -->
+    <section class="ind-sec" id="industries" aria-labelledby="ind-title">
       <div class="ind-sec__grid"><img src="assets/box-line.png" alt=""></div>
       <img class="ind-sec__map" src="assets/world-map.png" alt="">
 
       <div class="ind-sec__head">
         <div class="ind-sec__headcol">
           <div class="sec-head__top">
-            <div class="sec-badge"><b>#</b>ServesWorldwide</div>
-            <p class="sec-title">Industries We <em>Serve</em></p>
+            <div class="sec-badge sec-badge--white"><b>#</b>Industries</div>
+            <h2 class="sec-title" id="ind-title">Industries We <em>Build Software For</em></h2>
           </div>
-          <p class="ind-sec__lede">We craft solutions that drive growth and innovation across industries.</p>
+          <p class="ind-sec__lede">Industry-specific software and AI, built on what we have already shipped in each sector.</p>
+          <a class="nav-links__cta cta-link ind-sec__all" href="travel-tech.html">
+            <span class="nav-links__cta-row">
+              View All Industries
+              <span class="nav-links__cta-icon" aria-hidden="true">
+                <img class="nav-links__cta-ring" src="assets/lt-cta-ring.svg" alt="">
+                <i class="nav-links__cta-disc"></i>
+                <img class="nav-links__cta-arrow" src="assets/lt-cta-arrow.svg" alt="">
+              </span>
+            </span>
+            <i class="nav-links__cta-line" aria-hidden="true"></i>
+          </a>
         </div>
 
         <div class="ind-sec__arrows">
-          <button class="arrow-btn arrow-btn--prev" type="button" id="ind-prev" aria-label="Previous">
+          <button class="arrow-btn arrow-btn--prev" type="button" id="ind-prev" aria-label="Previous industries">
             <img src="assets/arrow-up.svg" alt="">
           </button>
-          <button class="arrow-btn arrow-btn--next" type="button" id="ind-next" aria-label="Next">
+          <button class="arrow-btn arrow-btn--next" type="button" id="ind-next" aria-label="Next industries">
             <img src="assets/arrow-up-red.svg" alt="">
           </button>
         </div>
@@ -679,370 +1171,763 @@
 
       <div class="ind-sec__viewport">
         <div class="ind-track" id="ind-track">
-          <a class="ind-card" href="salesforce.html">
-            <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-salesforce.svg" alt=""><p>Salesforce</p></div>
-            <p class="ind-card__desc">CRM implementation, customization, automation, integrations, and managed services.</p>
-          </a>
-
+          <!-- /industries/fintech/ -->
           <article class="ind-card">
             <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-fintech.svg" alt=""><p>Fintech</p></div>
-            <p class="ind-card__desc">Fintech simplifies finance&mdash;we build tailored apps for banking, insurance, and more.</p>
+            <div class="ind-card__head"><img src="assets/ind-fintech.svg" alt=""><h3>Fintech</h3></div>
+            <p class="ind-card__desc">Mortgage AI, payments, wallets and fund platforms.</p>
           </article>
 
+          <!-- /industries/healthcare/ -->
           <article class="ind-card">
             <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-education.svg" alt=""><p>Education</p></div>
-            <p class="ind-card__desc">Educational apps are growing fast&mdash;we create e-learning solutions that connect tutors and learners.</p>
+            <div class="ind-card__head"><img src="assets/ind-health.svg" alt=""><h3>Healthcare</h3></div>
+            <p class="ind-card__desc">AI care management, doctor apps and consultations.</p>
           </article>
 
+          <!-- /industries/edtech/ -->
+          <article class="ind-card">
+            <img class="bg" src="assets/industry-bg.png" alt="">
+            <div class="ind-card__head"><img src="assets/ind-education.svg" alt=""><h3>EdTech</h3></div>
+            <p class="ind-card__desc">AI tutors, exam prep and learning platforms.</p>
+          </article>
+
+          <!-- /industries/retail/ -->
+          <article class="ind-card">
+            <img class="bg" src="assets/industry-bg.png" alt="">
+            <div class="ind-card__head"><img src="assets/ind-ecommerce.svg" alt=""><h3>Retail and eCommerce</h3></div>
+            <p class="ind-card__desc">Online stores, loyalty and comparison platforms.</p>
+          </article>
+
+          <!-- /industries/real-estate/ -->
+          <article class="ind-card">
+            <img class="bg" src="assets/industry-bg.png" alt="">
+            <div class="ind-card__head"><img src="assets/ind-realestate.svg" alt=""><h3>Real Estate and Construction</h3></div>
+            <p class="ind-card__desc">CRMs, AI lead qualification and site management.</p>
+          </article>
+
+          <!-- /industries/travel/ -->
           <a class="ind-card" href="travel-tech.html">
             <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-travel.svg" alt=""><p>Traveltech</p></div>
-            <p class="ind-card__desc">Seamless platforms for bookings, itineraries, and personalized travel experiences.</p>
+            <div class="ind-card__head"><img src="assets/ind-travel.svg" alt=""><h3>Travel and Hospitality</h3></div>
+            <p class="ind-card__desc">Booking, tour and travel community apps.</p>
           </a>
 
+          <!-- /industries/marketplace/ -->
           <article class="ind-card">
             <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-ecommerce.svg" alt=""><p>eCommerce</p></div>
-            <p class="ind-card__desc">E-commerce runs on technology&mdash;websites and apps power its communication and services.</p>
+            <div class="ind-card__head"><img src="assets/ind-marketplace.svg" alt=""><h3>Marketplace and On-demand</h3></div>
+            <p class="ind-card__desc">Multi-vendor and service booking apps.</p>
           </article>
 
+          <!-- /industries/hr-tech/ -->
+          <article class="ind-card">
+            <img class="bg" src="assets/industry-bg.png" alt="">
+            <div class="ind-card__head"><img src="assets/ind-hrtech.svg" alt=""><h3>HR Tech</h3></div>
+            <p class="ind-card__desc">HRMS, engagement apps and job portals.</p>
+          </article>
+
+          <!-- /industries/media-social/ -->
+          <article class="ind-card">
+            <img class="bg" src="assets/industry-bg.png" alt="">
+            <div class="ind-card__head"><img src="assets/ind-media.svg" alt=""><h3>Media and Social</h3></div>
+            <p class="ind-card__desc">Social, creator and AI content platforms.</p>
+          </article>
+
+          <!-- /industries/restaurant/ -->
           <a class="ind-card" href="industry-detail.html">
             <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-food.svg" alt=""><p>Foodtech</p></div>
-            <p class="ind-card__desc">Smart solutions to simplify ordering, delivery, and customer engagement.</p>
+            <div class="ind-card__head"><img src="assets/ind-food.svg" alt=""><h3>Restaurant and Food</h3></div>
+            <p class="ind-card__desc">Restaurant systems and AI meal planning apps.</p>
           </a>
-
-          <article class="ind-card">
-            <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-health.svg" alt=""><p>Healthcare</p></div>
-            <p class="ind-card__desc">Digital tools that enhance patient care, access, and efficiency.</p>
-          </article>
-
-          <article class="ind-card">
-            <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-media.svg" alt=""><p>Media &amp; Social</p></div>
-            <p class="ind-card__desc">Social platforms connect the world&mdash;our products enhance that connection.</p>
-          </article>
-
-          <article class="ind-card">
-            <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-realestate.svg" alt=""><p>Real eState</p></div>
-            <p class="ind-card__desc">Real estate apps simplify operations&mdash;we help digitize them.</p>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= Testimonials ================= -->
-    <section class="test-sec" id="testimonials">
-      <img class="test-sec__quote" src="assets/quote-bg.svg" alt="">
-
-      <div class="test-sec__head">
+    <!-- ================= Technologies =================
+         Doc section 10 (new). Tabs are real ARIA tabs (Script.js: "Technologies
+         tabs"); every panel is in the HTML so all the names are indexable.
+         The lettered marks stand in for logos until the files arrive; the
+         doc's /technologies/... pages don't exist yet, so tiles that should
+         link carry their URL in a comment. -->
+    <section class="tech-sec" id="technologies" aria-labelledby="tech-title">
+      <div class="tech-sec__head">
         <div class="sec-head__top">
-          <div class="sec-badge"><b>#</b>Clients</div>
-          <p class="sec-title">Our <em>Testimonials</em></p>
+          <div class="sec-badge"><b>#</b>TechStack</div>
+          <h2 class="sec-title" id="tech-title">Technologies <em>We Build With</em></h2>
         </div>
-        <p class="test-sec__lede">Hear what our clients have to say about working with us.</p>
+        <p class="tech-sec__lede">The right stack for your product, chosen for performance, cost and long-term maintenance.</p>
       </div>
 
-      <!-- data-kind="video" cards play their clip in place; data-kind="quote"
-           cards are stills that open their written review instead. -->
-      <div class="test-vids" id="test-vids" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Client testimonials">
-        <div class="test-vids__track" id="tvid-track">
-          <article class="tvid" data-kind="video" data-video="assets/testimonials/robert-plump.mp4">
-            <img class="tvid__poster" src="assets/tvid-1.png" alt="Robert, Co-Founder of Plump" draggable="false">
-            <div class="tvid__shade"></div>
-            <div class="tvid__meta">
-              <p class="tvid__name">Robert</p>
-              <p class="tvid__role">Co-Founder of <b>Plump</b></p>
-            </div>
-            <button class="tvid__play" type="button" aria-label="Play Robert&rsquo;s video testimonial">
-              <svg class="tvid__ico tvid__ico--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.906 4.537C6.815 4.483 6.711 4.454 6.605 4.453C6.499 4.452 6.395 4.479 6.303 4.532C6.211 4.584 6.135 4.66 6.081 4.752C6.028 4.843 6 4.947 6 5.053V18.947C6 19.053 6.028 19.157 6.081 19.249C6.135 19.34 6.211 19.416 6.303 19.468C6.395 19.521 6.499 19.548 6.605 19.547C6.711 19.546 6.815 19.517 6.906 19.463L18.629 12.516C18.719 12.463 18.793 12.387 18.844 12.297C18.896 12.206 18.923 12.104 18.923 12C18.923 11.896 18.896 11.794 18.844 11.703C18.793 11.613 18.719 11.537 18.629 11.484L6.906 4.537Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-              <svg class="tvid__ico tvid__ico--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5V17.5M15 6.5V17.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-            </button>
-          </article>
-
-          <article class="tvid" data-kind="quote">
-            <img class="tvid__poster" src="assets/tvid-2.png" alt="Robert, Co-Founder of Coffee" draggable="false">
-            <div class="tvid__shade"></div>
-            <div class="tvid__meta">
-              <p class="tvid__name">Robert</p>
-              <p class="tvid__role">Co-Founder of <b>Coffee</b></p>
-              <p class="tvid__quote">A game-changer for our sales team! Easy to use, reliable, and packed with great features that enhance efficiency and collaboration.</p>
-              <button class="tvid__more" type="button" aria-expanded="false">More...</button>
-            </div>
-          </article>
-
-          <article class="tvid" data-kind="video" data-video="assets/testimonials/esther-softifie.mp4">
-            <img class="tvid__poster" src="assets/tvid-3.png" alt="Esther Howard, Co-Founder of SOFTIFIE" draggable="false">
-            <div class="tvid__shade"></div>
-            <div class="tvid__meta">
-              <p class="tvid__name">Esther Howard</p>
-              <p class="tvid__role">Co-Founder of <b>SOFTIFIE</b></p>
-            </div>
-            <button class="tvid__play" type="button" aria-label="Play Esther Howard&rsquo;s video testimonial">
-              <svg class="tvid__ico tvid__ico--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.906 4.537C6.815 4.483 6.711 4.454 6.605 4.453C6.499 4.452 6.395 4.479 6.303 4.532C6.211 4.584 6.135 4.66 6.081 4.752C6.028 4.843 6 4.947 6 5.053V18.947C6 19.053 6.028 19.157 6.081 19.249C6.135 19.34 6.211 19.416 6.303 19.468C6.395 19.521 6.499 19.548 6.605 19.547C6.711 19.546 6.815 19.517 6.906 19.463L18.629 12.516C18.719 12.463 18.793 12.387 18.844 12.297C18.896 12.206 18.923 12.104 18.923 12C18.923 11.896 18.896 11.794 18.844 11.703C18.793 11.613 18.719 11.537 18.629 11.484L6.906 4.537Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-              <svg class="tvid__ico tvid__ico--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5V17.5M15 6.5V17.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-            </button>
-          </article>
-
-          <article class="tvid" data-kind="quote">
-            <img class="tvid__poster" src="assets/tvid-4.png" alt="Donald, Co-Founder of Coffee" draggable="false">
-            <div class="tvid__shade"></div>
-            <div class="tvid__meta">
-              <p class="tvid__name">Donald</p>
-              <p class="tvid__role">Co-Founder of <b>Coffee</b></p>
-              <p class="tvid__quote">A game-changer for our sales team! Easy to use, reliable, and packed with great features that enhance efficiency and collaboration.</p>
-              <button class="tvid__more" type="button" aria-expanded="false">More...</button>
-            </div>
-          </article>
-
-          <article class="tvid" data-kind="video" data-video="assets/testimonials/courtney-chbeauty.mp4">
-            <img class="tvid__poster" src="assets/tvid-5.png" alt="Courtney Henry, Founder of CH Beauty" draggable="false">
-            <div class="tvid__shade"></div>
-            <div class="tvid__meta">
-              <p class="tvid__name">Courtney Henry</p>
-              <p class="tvid__role">Founder of <b>CH Beauty</b></p>
-            </div>
-            <button class="tvid__play" type="button" aria-label="Play Courtney Henry&rsquo;s video testimonial">
-              <svg class="tvid__ico tvid__ico--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.906 4.537C6.815 4.483 6.711 4.454 6.605 4.453C6.499 4.452 6.395 4.479 6.303 4.532C6.211 4.584 6.135 4.66 6.081 4.752C6.028 4.843 6 4.947 6 5.053V18.947C6 19.053 6.028 19.157 6.081 19.249C6.135 19.34 6.211 19.416 6.303 19.468C6.395 19.521 6.499 19.548 6.605 19.547C6.711 19.546 6.815 19.517 6.906 19.463L18.629 12.516C18.719 12.463 18.793 12.387 18.844 12.297C18.896 12.206 18.923 12.104 18.923 12C18.923 11.896 18.896 11.794 18.844 11.703C18.793 11.613 18.719 11.537 18.629 11.484L6.906 4.537Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-              <svg class="tvid__ico tvid__ico--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5V17.5M15 6.5V17.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-            </button>
-          </article>
-        </div>
+      <div class="tech-tabs" role="tablist" aria-label="Technology categories">
+          <button class="tech-tab" type="button" role="tab" id="tech-tab-ai" aria-controls="tech-panel-ai" aria-selected="true">AI and Automation <span class="tech-tab__count" aria-hidden="true">8</span></button>
+          <button class="tech-tab" type="button" role="tab" id="tech-tab-frontend" aria-controls="tech-panel-frontend" aria-selected="false" tabindex="-1">Frontend <span class="tech-tab__count" aria-hidden="true">5</span></button>
+          <button class="tech-tab" type="button" role="tab" id="tech-tab-backend" aria-controls="tech-panel-backend" aria-selected="false" tabindex="-1">Backend <span class="tech-tab__count" aria-hidden="true">5</span></button>
+          <button class="tech-tab" type="button" role="tab" id="tech-tab-mobile" aria-controls="tech-panel-mobile" aria-selected="false" tabindex="-1">Mobile <span class="tech-tab__count" aria-hidden="true">5</span></button>
+          <button class="tech-tab" type="button" role="tab" id="tech-tab-commerce" aria-controls="tech-panel-commerce" aria-selected="false" tabindex="-1">Commerce and CRM <span class="tech-tab__count" aria-hidden="true">5</span></button>
+          <button class="tech-tab" type="button" role="tab" id="tech-tab-data" aria-controls="tech-panel-data" aria-selected="false" tabindex="-1">Data and Cloud <span class="tech-tab__count" aria-hidden="true">6</span></button>
       </div>
 
-      <div class="test-sec__arrows">
-        <button class="arrow-btn arrow-btn--prev" type="button" aria-label="Previous testimonial"><img src="assets/arrow-up.svg" alt=""></button>
-        <button class="arrow-btn arrow-btn--next" type="button" aria-label="Next testimonial"><img src="assets/arrow-up-red.svg" alt=""></button>
-      </div>
-
-      <div class="test-sec__rule"></div>
-
-      <div class="reviews">
-        <div class="reviews__row reviews__row--1" data-marquee>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/avatar-1.png" alt="">
-              <div class="review__id"><p class="review__name">John Doe</p><p class="review__role">Marketing Manager</p></div>
-            </div>
-            <p class="review__body">This platform is incredibly intuitive and efficient, streamlining our workflow and boosting productivity. A must-have for any team!</p>
-            <img class="review__mark" src="assets/quote-blue.svg" alt="">
-          </article>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/avatar-2.png" alt="">
-              <div class="review__id"><p class="review__name">Emily Smith</p><p class="review__role">Project Manager</p></div>
-            </div>
-            <p class="review__body">User-friendly and feature-rich, it has transformed our operations, making tasks seamless and efficient. Highly recommended for professionals!</p>
-            <img class="review__mark" src="assets/quote-green.svg" alt="">
-          </article>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/avatar-3.png" alt="">
-              <div class="review__id"><p class="review__name">Michael Johnson</p><p class="review__role">Sales Head</p></div>
-            </div>
-            <p class="review__body">A game-changer for our sales team! Easy to use, reliable, and packed with great features that enhance efficiency and collaboration.</p>
-            <img class="review__mark" src="assets/quote-yellow.svg" alt="">
-          </article>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/avatar-3.png" alt="">
-              <div class="review__id"><p class="review__name">Michael Johnson</p><p class="review__role">Sales Head</p></div>
-            </div>
-            <p class="review__body">A game-changer for our sales team! Easy to use, reliable, and packed with great features that enhance efficiency and collaboration.</p>
-            <img class="review__mark" src="assets/quote-yellow.svg" alt="">
-          </article>
-        </div>
-
-        <div class="reviews__row reviews__row--2" data-marquee>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/avatar-2.png" alt="">
-              <div class="review__id"><p class="review__name">Emily Smith</p><p class="review__role">Project Manager</p></div>
-            </div>
-            <p class="review__body">User-friendly and feature-rich, it has transformed our operations, making tasks seamless and efficient. Highly recommended for professionals!</p>
-            <img class="review__mark" src="assets/quote-green.svg" alt="">
-          </article>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/avatar-1.png" alt="">
-              <div class="review__id"><p class="review__name">John Doe</p><p class="review__role">Marketing Manager</p></div>
-            </div>
-            <p class="review__body">This platform is incredibly intuitive and efficient, streamlining our workflow and boosting productivity. A must-have for any team!</p>
-            <img class="review__mark" src="assets/quote-blue.svg" alt="">
-          </article>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/avatar-3.png" alt="">
-              <div class="review__id"><p class="review__name">Michael Johnson</p><p class="review__role">Sales Head</p></div>
-            </div>
-            <p class="review__body">A game-changer for our sales team! Easy to use, reliable, and packed with great features that enhance efficiency and collaboration.</p>
-            <img class="review__mark" src="assets/quote-yellow.svg" alt="">
-          </article>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/avatar-3.png" alt="">
-              <div class="review__id"><p class="review__name">Michael Johnson</p><p class="review__role">Sales Head</p></div>
-            </div>
-            <p class="review__body">A game-changer for our sales team! Easy to use, reliable, and packed with great features that enhance efficiency and collaboration.</p>
-            <img class="review__mark" src="assets/quote-yellow.svg" alt="">
-          </article>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/avatar-2.png" alt="">
-              <div class="review__id"><p class="review__name">Emily Smith</p><p class="review__role">Project Manager</p></div>
-            </div>
-            <p class="review__body">User-friendly and feature-rich, it has transformed our operations, making tasks seamless and efficient. Highly recommended for professionals!</p>
-            <img class="review__mark" src="assets/quote-green.svg" alt="">
-          </article>
-        </div>
+      <div class="tech-panels">
+        <ul class="tech-panel" role="tabpanel" id="tech-panel-ai" aria-labelledby="tech-tab-ai" tabindex="0">
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/openai.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">OpenAI</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/claude.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Claude</span>
+            </li>
+            <li class="tech-tile tech-tile--link">
+              <span class="tech-tile__logo"><img src="assets/tech/python.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <a class="tech-tile__name tech-tile__link" href="/technologies/python-development/">Python</a>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/aws.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">AWS Textract</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/openai.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Whisper</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/n8n.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">n8n</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/zapier.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Zapier</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/make.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Make.com</span>
+            </li>
+        </ul>
+        <ul class="tech-panel" role="tabpanel" id="tech-panel-frontend" aria-labelledby="tech-tab-frontend" tabindex="0" hidden>
+            <li class="tech-tile tech-tile--link">
+              <span class="tech-tile__logo"><img src="assets/tech/react.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <a class="tech-tile__name tech-tile__link" href="/technologies/react-development/">React</a>
+            </li>
+            <li class="tech-tile tech-tile--link">
+              <span class="tech-tile__logo"><img src="assets/tech/nextjs.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <a class="tech-tile__name tech-tile__link" href="/technologies/nextjs-development/">Next.js</a>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/angular.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Angular</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/vuejs.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Vue.js</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/typescript.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">TypeScript</span>
+            </li>
+        </ul>
+        <ul class="tech-panel" role="tabpanel" id="tech-panel-backend" aria-labelledby="tech-tab-backend" tabindex="0" hidden>
+            <li class="tech-tile tech-tile--link">
+              <span class="tech-tile__logo"><img src="assets/tech/nodejs.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <a class="tech-tile__name tech-tile__link" href="/technologies/nodejs-development/">Node.js</a>
+            </li>
+            <li class="tech-tile tech-tile--link">
+              <span class="tech-tile__logo"><img src="assets/tech/laravel.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <a class="tech-tile__name tech-tile__link" href="/technologies/laravel-development/">Laravel</a>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/php.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">PHP</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/django.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Django</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/spring.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Java (Spring Boot)</span>
+            </li>
+        </ul>
+        <ul class="tech-panel" role="tabpanel" id="tech-panel-mobile" aria-labelledby="tech-tab-mobile" tabindex="0" hidden>
+            <li class="tech-tile tech-tile--link">
+              <span class="tech-tile__logo"><img src="assets/tech/flutter.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <a class="tech-tile__name tech-tile__link" href="/technologies/flutter-development/">Flutter</a>
+            </li>
+            <li class="tech-tile tech-tile--link">
+              <span class="tech-tile__logo"><img src="assets/tech/reactnative.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <a class="tech-tile__name tech-tile__link" href="/technologies/react-native-development/">React Native</a>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/swift.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Swift</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/kotlin.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Kotlin</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/ionic.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Ionic</span>
+            </li>
+        </ul>
+        <ul class="tech-panel" role="tabpanel" id="tech-panel-commerce" aria-labelledby="tech-tab-commerce" tabindex="0" hidden>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/magento.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Magento</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/shopify.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Shopify</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/woocommerce.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">WooCommerce</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/wordpress.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">WordPress</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/salesforce.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Salesforce</span>
+            </li>
+        </ul>
+        <ul class="tech-panel" role="tabpanel" id="tech-panel-data" aria-labelledby="tech-tab-data" tabindex="0" hidden>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/mysql.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">MySQL</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/postgresql.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">PostgreSQL</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/mongodb.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">MongoDB</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/supabase.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Supabase</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/firebase.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">Firebase</span>
+            </li>
+            <li class="tech-tile">
+              <span class="tech-tile__logo"><img src="assets/tech/aws.svg" alt="" width="48" height="48" loading="lazy"></span>
+              <span class="tech-tile__name">AWS</span>
+            </li>
+        </ul>
       </div>
     </section>
 
-    <!-- ================= Our Process ================= -->
-    <section class="proc-sec" id="process">
+    <!-- ================= Our Process =================
+         Doc section 11. "See How We Build with AI" (/how-we-build/) stays on
+         this section until that page exists. -->
+    <section class="proc-sec" id="process" aria-labelledby="proc-title">
       <div class="proc-sec__grid"><img src="assets/box-line.png" alt=""></div>
 
-      <div class="sec-head__top proc-sec__head">
-        <div class="sec-badge"><b>#</b>Flow</div>
-        <p class="sec-title">Our <em>Process</em></p>
+      <div class="proc-sec__head">
+        <div class="sec-head__top">
+          <div class="sec-badge"><b>#</b>Process</div>
+          <h2 class="sec-title" id="proc-title">Our AI-Assisted <em>Development Process</em></h2>
+        </div>
+        <p class="proc-sec__lede">AI speeds up every stage. Our engineers own every decision.</p>
+        <a class="nav-links__cta cta-link proc-sec__link" href="ai-solution.html">
+          <span class="nav-links__cta-row">
+            See How We Build with AI
+            <span class="nav-links__cta-icon" aria-hidden="true">
+              <img class="nav-links__cta-ring" src="assets/lt-cta-ring.svg" alt="">
+              <i class="nav-links__cta-disc"></i>
+              <img class="nav-links__cta-arrow" src="assets/lt-cta-arrow.svg" alt="">
+            </span>
+          </span>
+          <i class="nav-links__cta-line" aria-hidden="true"></i>
+        </a>
       </div>
 
-      <div class="proc-sec__stage">
-        <img class="proc-sec__art" src="assets/process-illustration.svg" alt="">
+      <ol class="proc-sec__stage">
+        <li class="proc-sec__art-wrap" aria-hidden="true"><img class="proc-sec__art" src="assets/process-illustration.svg" alt=""></li>
 
-        <div class="proc-step proc-step--1">
+        <li class="proc-step proc-step--1">
           <div class="proc-step__row">
-            <p class="proc-step__num">01.</p>
+            <p class="proc-step__num" aria-hidden="true">01.</p>
             <div class="proc-step__body">
-              <p class="proc-step__title">Requirement<br>Gathering</p>
-              <p class="proc-step__desc">Capturing ideas, goals, and vision.</p>
+              <h3 class="proc-step__title">Discovery</h3>
+              <p class="proc-step__desc">Goals, users and scope, made clear.</p>
             </div>
           </div>
           <div class="proc-step__tick"></div>
+        </li>
+
+        <li class="proc-step proc-step--2 proc-step--low">
+          <div class="proc-step__row">
+            <p class="proc-step__num" aria-hidden="true">02.</p>
+            <div class="proc-step__body">
+              <h3 class="proc-step__title">Business Analysis</h3>
+              <p class="proc-step__desc">AI-assisted specs your team reviews.</p>
+            </div>
+          </div>
+          <div class="proc-step__tick"></div>
+        </li>
+
+        <li class="proc-step proc-step--3">
+          <div class="proc-step__row">
+            <p class="proc-step__num" aria-hidden="true">03.</p>
+            <div class="proc-step__body">
+              <h3 class="proc-step__title">UI/UX <br>Design</h3>
+              <p class="proc-step__desc">Flows tested before code.</p>
+            </div>
+          </div>
+          <div class="proc-step__tick"></div>
+        </li>
+
+        <li class="proc-step proc-step--4 proc-step--low">
+          <div class="proc-step__row">
+            <p class="proc-step__num" aria-hidden="true">04.</p>
+            <div class="proc-step__body">
+              <h3 class="proc-step__title">AI-Assisted Development</h3>
+              <p class="proc-step__desc">Two-week sprints, every change reviewed.</p>
+            </div>
+          </div>
+          <div class="proc-step__tick"></div>
+        </li>
+
+        <li class="proc-step proc-step--5">
+          <div class="proc-step__row">
+            <p class="proc-step__num" aria-hidden="true">05.</p>
+            <div class="proc-step__body">
+              <h3 class="proc-step__title">Quality <br>Assurance</h3>
+              <p class="proc-step__desc">Manual and automated tests on real devices.</p>
+            </div>
+          </div>
+          <div class="proc-step__tick"></div>
+        </li>
+
+        <li class="proc-step proc-step--6 proc-step--low">
+          <div class="proc-step__row">
+            <p class="proc-step__num" aria-hidden="true">06.</p>
+            <div class="proc-step__body">
+              <h3 class="proc-step__title">Deployment</h3>
+              <p class="proc-step__desc">Launch with monitoring in place.</p>
+            </div>
+          </div>
+          <div class="proc-step__tick"></div>
+        </li>
+
+        <li class="proc-step proc-step--7">
+          <div class="proc-step__row">
+            <p class="proc-step__num" aria-hidden="true">07.</p>
+            <div class="proc-step__body">
+              <h3 class="proc-step__title">Hypercare <br>and Growth</h3>
+              <p class="proc-step__desc">Typically 2 months of hypercare, then new features.</p>
+            </div>
+          </div>
+          <div class="proc-step__tick"></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= Why HackerKernel =================
+         Doc section 12 (new). A dark band in the brand's text colour, so it
+         reads as a pause between Process and Testimonials. -->
+    <section class="why-sec" id="why-us" aria-labelledby="why-title">
+      <div class="why-sec__head">
+        <div class="sec-badge why-sec__badge"><b>#</b>WhyUs</div>
+        <h2 class="sec-title why-sec__title" id="why-title">Why Companies <em>Choose HackerKernel</em></h2>
+      </div>
+
+      <ul class="why-cards">
+        <li class="why-card">
+          <div class="why-card__top">
+            <span class="why-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3"/><rect x="7.5" y="7.5" width="9" height="9" rx="2"/><path d="M10.5 10.5h3v3h-3z"/></svg></span>
+            <span class="why-card__num" aria-hidden="true">01</span>
+          </div>
+          <h3 class="why-card__title">AI in the Product and the Process</h3>
+          <p class="why-card__text">We ship AI features that work in production, and use AI to deliver sooner.</p>
+        </li>
+        <li class="why-card">
+          <div class="why-card__top">
+            <span class="why-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14 14.3c.6-.2 1.3-.3 2-.3 2.3 0 4.2 1.6 4.8 4.5"/></svg></span>
+            <span class="why-card__num" aria-hidden="true">02</span>
+          </div>
+          <h3 class="why-card__title">One Partner for Products and People</h3>
+          <p class="why-card__text">Start with a project, add developers or grow into a dedicated team.</p>
+        </li>
+        <li class="why-card">
+          <div class="why-card__top">
+            <span class="why-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span>
+            <span class="why-card__num" aria-hidden="true">03</span>
+          </div>
+          <h3 class="why-card__title">US Company, India Engineering Hub</h3>
+          <p class="why-card__text">Contract with our Delaware office; work with engineers who overlap your hours.</p>
+        </li>
+        <li class="why-card">
+          <div class="why-card__top">
+            <span class="why-card__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="why-card__num" aria-hidden="true">04</span>
+          </div>
+          <h3 class="why-card__title">Secure and Verifiable</h3>
+          <p class="why-card__text">ISO 27001 certified, a certified Salesforce partner, with public reviews on LinkedIn, Upwork and Google.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================= Testimonials =================
+         Doc section 13. The video is a facade: a poster and play button that
+         swap in the youtube-nocookie iframe on click (Script.js: "Testimonial
+         video"), so no YouTube code loads until asked for. VideoObject schema
+         is in the head's JSON-LD. "Read All Reviews" (/reviews/) stays on
+         this section until that page exists. -->
+    <section class="say-sec" id="testimonials" aria-labelledby="say-title">
+      <!-- heading on the left, video on the right -->
+      <div class="say-top">
+        <div class="say-sec__head">
+          <div class="sec-head__top">
+            <div class="sec-badge sec-badge--white"><b>#</b>Clients</div>
+            <h2 class="sec-title" id="say-title">What Our <em>Clients Say</em></h2>
+          </div>
+          <p class="say-sec__lede">Founders and business owners on working with Husain and his team at HackerKernel.</p>
         </div>
 
-        <div class="proc-step proc-step--2 proc-step--low">
-          <div class="proc-step__row">
-            <p class="proc-step__num">02.</p>
-            <div class="proc-step__body">
-              <p class="proc-step__title">Business Analysis &amp; Idea Molding</p>
-              <p class="proc-step__desc">Turning data into direction.</p>
+        <div class="say-video" data-yt="djdyhiros3k">
+          <img class="say-video__backdrop" src="https://i.ytimg.com/vi/djdyhiros3k/maxresdefault.jpg" alt="" aria-hidden="true" loading="lazy">
+          <img class="say-video__poster" src="https://i.ytimg.com/vi/djdyhiros3k/maxresdefault.jpg" alt="Charles Yuille of Finnest in a client review meeting with HackerKernel" loading="lazy" width="1280" height="720">
+          <div class="say-video__shade"></div>
+          <button class="say-video__play" type="button" aria-label="Play the MortgageAI client review video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>
+          </button>
+          <div class="say-video__meta">
+            <span class="say-video__tag">MortgageAI client review</span>
+            <span class="say-video__time">10:13</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- two rows drift opposite ways; Script.js stamps out copies (aria-hidden) for a seamless loop -->
+      <div class="say-wall">
+        <div class="say-row say-row--1" data-marquee>
+          <figure class="say-card">
+            <figcaption class="say-card__who">
+              <span class="say-card__av" aria-hidden="true">RS</span>
+              <span class="say-card__id"><span class="say-card__name">Richard Schober</span><span class="say-card__role">Founder &amp; Owner, DFW Strong Roofing, USA</span></span>
+            </figcaption>
+            <blockquote class="say-card__quote"><p>&ldquo;I&rsquo;ve worked with Husain for over two years on multiple mobile and web application development projects, and he has consistently delivered high-quality, scalable solutions.&rdquo;</p></blockquote>
+            <svg class="say-card__mark" viewBox="0 0 40.96 40.96" aria-hidden="true"><path d="M15.6 20.4801H4.22399V20.4641C4.22399 17.3361 5.77599 14.4401 8.37599 12.7041L15.512 7.94411C16.448 7.32011 16.696 6.06411 16.072 5.12811C15.68 4.54411 15.04 4.22411 14.376 4.22411C13.992 4.22411 13.6 4.33611 13.248 4.56811L6.11199 9.32811C2.39199 11.8081 0.159994 15.9761 0.159994 20.4641V35.9201C0.159994 36.3681 0.519994 36.7361 0.975994 36.7361H15.6C16.048 36.7361 16.416 36.3761 16.416 35.9201V21.2961C16.416 20.8401 16.056 20.4801 15.6 20.4801ZM39.984 20.4801H28.608V20.4641C28.608 17.3361 30.16 14.4401 32.76 12.7041L39.896 7.94411C40.832 7.32011 41.08 6.06411 40.456 5.12811C40.064 4.54411 39.424 4.22411 38.76 4.22411C38.376 4.22411 37.984 4.33611 37.632 4.56811L30.496 9.32811C26.76 11.8161 24.536 15.9761 24.536 20.4641V35.9201C24.536 36.3681 24.896 36.7361 25.352 36.7361H39.984C40.432 36.7361 40.8 36.3761 40.8 35.9201V21.2961C40.8 20.8401 40.432 20.4801 39.984 20.4801Z" fill="currentColor"/></svg>
+          </figure>
+          <figure class="say-card">
+            <figcaption class="say-card__who">
+              <span class="say-card__av" aria-hidden="true">SS</span>
+              <span class="say-card__id"><span class="say-card__name">Steve Stone</span><span class="say-card__role">SIOR, Commercial Real Estate, USA</span></span>
+            </figcaption>
+            <blockquote class="say-card__quote"><p>&ldquo;He and his team have been responsive and diligent, often times working later in the day to meet deadlines.&rdquo;</p></blockquote>
+            <svg class="say-card__mark" viewBox="0 0 40.96 40.96" aria-hidden="true"><path d="M15.6 20.4801H4.22399V20.4641C4.22399 17.3361 5.77599 14.4401 8.37599 12.7041L15.512 7.94411C16.448 7.32011 16.696 6.06411 16.072 5.12811C15.68 4.54411 15.04 4.22411 14.376 4.22411C13.992 4.22411 13.6 4.33611 13.248 4.56811L6.11199 9.32811C2.39199 11.8081 0.159994 15.9761 0.159994 20.4641V35.9201C0.159994 36.3681 0.519994 36.7361 0.975994 36.7361H15.6C16.048 36.7361 16.416 36.3761 16.416 35.9201V21.2961C16.416 20.8401 16.056 20.4801 15.6 20.4801ZM39.984 20.4801H28.608V20.4641C28.608 17.3361 30.16 14.4401 32.76 12.7041L39.896 7.94411C40.832 7.32011 41.08 6.06411 40.456 5.12811C40.064 4.54411 39.424 4.22411 38.76 4.22411C38.376 4.22411 37.984 4.33611 37.632 4.56811L30.496 9.32811C26.76 11.8161 24.536 15.9761 24.536 20.4641V35.9201C24.536 36.3681 24.896 36.7361 25.352 36.7361H39.984C40.432 36.7361 40.8 36.3761 40.8 35.9201V21.2961C40.8 20.8401 40.432 20.4801 39.984 20.4801Z" fill="currentColor"/></svg>
+          </figure>
+          <figure class="say-card">
+            <figcaption class="say-card__who">
+              <span class="say-card__av" aria-hidden="true">AP</span>
+              <span class="say-card__id"><span class="say-card__name">Dr. Abhishek Pareek</span><span class="say-card__role">CEO, Atal Incubation Centre, India</span></span>
+            </figcaption>
+            <blockquote class="say-card__quote"><p>&ldquo;He takes good care of his customers requirements and adds value to what is expected.&rdquo;</p></blockquote>
+            <svg class="say-card__mark" viewBox="0 0 40.96 40.96" aria-hidden="true"><path d="M15.6 20.4801H4.22399V20.4641C4.22399 17.3361 5.77599 14.4401 8.37599 12.7041L15.512 7.94411C16.448 7.32011 16.696 6.06411 16.072 5.12811C15.68 4.54411 15.04 4.22411 14.376 4.22411C13.992 4.22411 13.6 4.33611 13.248 4.56811L6.11199 9.32811C2.39199 11.8081 0.159994 15.9761 0.159994 20.4641V35.9201C0.159994 36.3681 0.519994 36.7361 0.975994 36.7361H15.6C16.048 36.7361 16.416 36.3761 16.416 35.9201V21.2961C16.416 20.8401 16.056 20.4801 15.6 20.4801ZM39.984 20.4801H28.608V20.4641C28.608 17.3361 30.16 14.4401 32.76 12.7041L39.896 7.94411C40.832 7.32011 41.08 6.06411 40.456 5.12811C40.064 4.54411 39.424 4.22411 38.76 4.22411C38.376 4.22411 37.984 4.33611 37.632 4.56811L30.496 9.32811C26.76 11.8161 24.536 15.9761 24.536 20.4641V35.9201C24.536 36.3681 24.896 36.7361 25.352 36.7361H39.984C40.432 36.7361 40.8 36.3761 40.8 35.9201V21.2961C40.8 20.8401 40.432 20.4801 39.984 20.4801Z" fill="currentColor"/></svg>
+          </figure>
+        </div>
+        <div class="say-row say-row--2" data-marquee>
+          <figure class="say-card">
+            <figcaption class="say-card__who">
+              <span class="say-card__av" aria-hidden="true">CC</span>
+              <span class="say-card__id"><span class="say-card__name">Carter Calhoun</span><span class="say-card__role">Director of Development, El Nido Family Centers, USA</span></span>
+            </figcaption>
+            <blockquote class="say-card__quote"><p>&ldquo;With HackerKernel, Husain leads a tremendous talent pool, and is capable of implementing complex projects with attention to detail and adherence to budgets.&rdquo;</p></blockquote>
+            <svg class="say-card__mark" viewBox="0 0 40.96 40.96" aria-hidden="true"><path d="M15.6 20.4801H4.22399V20.4641C4.22399 17.3361 5.77599 14.4401 8.37599 12.7041L15.512 7.94411C16.448 7.32011 16.696 6.06411 16.072 5.12811C15.68 4.54411 15.04 4.22411 14.376 4.22411C13.992 4.22411 13.6 4.33611 13.248 4.56811L6.11199 9.32811C2.39199 11.8081 0.159994 15.9761 0.159994 20.4641V35.9201C0.159994 36.3681 0.519994 36.7361 0.975994 36.7361H15.6C16.048 36.7361 16.416 36.3761 16.416 35.9201V21.2961C16.416 20.8401 16.056 20.4801 15.6 20.4801ZM39.984 20.4801H28.608V20.4641C28.608 17.3361 30.16 14.4401 32.76 12.7041L39.896 7.94411C40.832 7.32011 41.08 6.06411 40.456 5.12811C40.064 4.54411 39.424 4.22411 38.76 4.22411C38.376 4.22411 37.984 4.33611 37.632 4.56811L30.496 9.32811C26.76 11.8161 24.536 15.9761 24.536 20.4641V35.9201C24.536 36.3681 24.896 36.7361 25.352 36.7361H39.984C40.432 36.7361 40.8 36.3761 40.8 35.9201V21.2961C40.8 20.8401 40.432 20.4801 39.984 20.4801Z" fill="currentColor"/></svg>
+          </figure>
+          <figure class="say-card">
+            <figcaption class="say-card__who">
+              <span class="say-card__av" aria-hidden="true">SJ</span>
+              <span class="say-card__id"><span class="say-card__name">Siddhant Jain</span><span class="say-card__role">Fast2SMS, India</span></span>
+            </figcaption>
+            <blockquote class="say-card__quote"><p>&ldquo;I must say they&rsquo;re reliable &amp; experienced in this field.&rdquo;</p></blockquote>
+            <svg class="say-card__mark" viewBox="0 0 40.96 40.96" aria-hidden="true"><path d="M15.6 20.4801H4.22399V20.4641C4.22399 17.3361 5.77599 14.4401 8.37599 12.7041L15.512 7.94411C16.448 7.32011 16.696 6.06411 16.072 5.12811C15.68 4.54411 15.04 4.22411 14.376 4.22411C13.992 4.22411 13.6 4.33611 13.248 4.56811L6.11199 9.32811C2.39199 11.8081 0.159994 15.9761 0.159994 20.4641V35.9201C0.159994 36.3681 0.519994 36.7361 0.975994 36.7361H15.6C16.048 36.7361 16.416 36.3761 16.416 35.9201V21.2961C16.416 20.8401 16.056 20.4801 15.6 20.4801ZM39.984 20.4801H28.608V20.4641C28.608 17.3361 30.16 14.4401 32.76 12.7041L39.896 7.94411C40.832 7.32011 41.08 6.06411 40.456 5.12811C40.064 4.54411 39.424 4.22411 38.76 4.22411C38.376 4.22411 37.984 4.33611 37.632 4.56811L30.496 9.32811C26.76 11.8161 24.536 15.9761 24.536 20.4641V35.9201C24.536 36.3681 24.896 36.7361 25.352 36.7361H39.984C40.432 36.7361 40.8 36.3761 40.8 35.9201V21.2961C40.8 20.8401 40.432 20.4801 39.984 20.4801Z" fill="currentColor"/></svg>
+          </figure>
+          <figure class="say-card">
+            <figcaption class="say-card__who">
+              <span class="say-card__av say-card__av--logo" aria-hidden="true"><img src="assets/tech/upwork.svg" alt=""></span>
+              <span class="say-card__id"><span class="say-card__name">Upwork client</span><span class="say-card__role"><span class="say-card__stars" aria-label="Rated 5.0 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0</span></span>
+            </figcaption>
+            <blockquote class="say-card__quote"><p>&ldquo;Communication was great and everything was delivered as promised!&rdquo;</p></blockquote>
+            <svg class="say-card__mark" viewBox="0 0 40.96 40.96" aria-hidden="true"><path d="M15.6 20.4801H4.22399V20.4641C4.22399 17.3361 5.77599 14.4401 8.37599 12.7041L15.512 7.94411C16.448 7.32011 16.696 6.06411 16.072 5.12811C15.68 4.54411 15.04 4.22411 14.376 4.22411C13.992 4.22411 13.6 4.33611 13.248 4.56811L6.11199 9.32811C2.39199 11.8081 0.159994 15.9761 0.159994 20.4641V35.9201C0.159994 36.3681 0.519994 36.7361 0.975994 36.7361H15.6C16.048 36.7361 16.416 36.3761 16.416 35.9201V21.2961C16.416 20.8401 16.056 20.4801 15.6 20.4801ZM39.984 20.4801H28.608V20.4641C28.608 17.3361 30.16 14.4401 32.76 12.7041L39.896 7.94411C40.832 7.32011 41.08 6.06411 40.456 5.12811C40.064 4.54411 39.424 4.22411 38.76 4.22411C38.376 4.22411 37.984 4.33611 37.632 4.56811L30.496 9.32811C26.76 11.8161 24.536 15.9761 24.536 20.4641V35.9201C24.536 36.3681 24.896 36.7361 25.352 36.7361H39.984C40.432 36.7361 40.8 36.3761 40.8 35.9201V21.2961C40.8 20.8401 40.432 20.4801 39.984 20.4801Z" fill="currentColor"/></svg>
+          </figure>
+        </div>
+      </div>
+
+      <div class="say-sec__foot">
+        <a class="pill-btn say-sec__btn" href="case-study.html">
+          <span class="pill-btn__label">Read All Reviews</span>
+          <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= FAQs (doc section 14) =================
+         The travel-tech FAQ design (.tv-faq / .tv-q), reused as is; .home-faq
+         only swaps its fixed 1240 frame for the homepage's fluid gutters.
+         Questions and answers are plain HTML so search engines read them, and
+         mirror the FAQPage schema in the head word for word. Script.js's
+         #tv-faq-list accordion keeps one row open. -->
+    <section class="tv-faq home-faq" id="faq" aria-labelledby="faq-title">
+      <div class="tv-faq__inner">
+
+        <div class="tv-faq__col">
+          <div class="tv-faq__head">
+            <div class="sec-badge sec-badge--white"><b>#</b>FAQ</div>
+            <div class="tv-faq__headtext">
+              <h2 class="tv-faq__title" id="faq-title">Frequently Asked <em>Questions</em></h2>
+              <p class="tv-faq__lede">Have questions? We&rsquo;ve compiled answers to the queries we get most often. Explore our FAQs to learn more about how HackerKernel delivers reliable, high-performance solutions.</p>
             </div>
           </div>
-          <div class="proc-step__tick"></div>
+
+          <div class="tv-faq__foot">
+            <div class="tv-faq__still">
+              <p class="tv-faq__stilltitle">Still have a question?</p>
+              <p class="tv-faq__stilltext">Can&rsquo;t find the answer to your question? Our team of experts is ready to guide you through every step.</p>
+            </div>
+
+            <!-- the navbar "Let's Talk" button, same parts and hover; like it, opens the chatbot -->
+            <button class="nav-links__cta cta-link faq-cta" type="button" data-chat aria-controls="chatbot">
+              <span class="nav-links__cta-row">
+                Chat with Expert
+                <span class="nav-links__cta-icon" aria-hidden="true">
+                  <img class="nav-links__cta-ring" src="assets/lt-cta-ring.svg" alt="">
+                  <i class="nav-links__cta-disc"></i>
+                  <img class="nav-links__cta-arrow" src="assets/lt-cta-arrow.svg" alt="">
+                </span>
+              </span>
+              <i class="nav-links__cta-line" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
 
-        <div class="proc-step proc-step--3">
-          <div class="proc-step__row">
-            <p class="proc-step__num">03.</p>
-            <div class="proc-step__body">
-              <p class="proc-step__title">UI/UX<br>Designing</p>
-              <p class="proc-step__desc">Designing intuitive and engaging experiences.</p>
-            </div>
-          </div>
-          <div class="proc-step__tick"></div>
-        </div>
-
-        <div class="proc-step proc-step--4 proc-step--low">
-          <div class="proc-step__row">
-            <p class="proc-step__num">04.</p>
-            <div class="proc-step__body">
-              <p class="proc-step__title">Product Development</p>
-              <p class="proc-step__desc">Bringing designs to life with code.</p>
-            </div>
-          </div>
-          <div class="proc-step__tick"></div>
-        </div>
-
-        <div class="proc-step proc-step--5">
-          <div class="proc-step__row">
-            <p class="proc-step__num">05.</p>
-            <div class="proc-step__body">
-              <p class="proc-step__title">Quality<br>Analysis</p>
-              <p class="proc-step__desc">Testing for perfection at every step.</p>
-            </div>
-          </div>
-          <div class="proc-step__tick"></div>
-        </div>
-
-        <div class="proc-step proc-step--6 proc-step--low">
-          <div class="proc-step__row">
-            <p class="proc-step__num">06.</p>
-            <div class="proc-step__body">
-              <p class="proc-step__title">Final<br>Deployment</p>
-              <p class="proc-step__desc">Turning vision into reality on launch day.</p>
-            </div>
-          </div>
-          <div class="proc-step__tick"></div>
-        </div>
-
-        <div class="proc-step proc-step--7">
-          <div class="proc-step__row">
-            <p class="proc-step__num">07.</p>
-            <div class="proc-step__body">
-              <p class="proc-step__title">Client<br>Support</p>
-              <p class="proc-step__desc">Reliable support, long-term partnership.</p>
-            </div>
-          </div>
-          <div class="proc-step__tick"></div>
+        <div class="tv-faq__list" id="tv-faq-list">
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">What does an AI product engineering company do?</span>
+              <span class="tv-q__answer"><span class="tv-q__answer-in">We design, build and scale complete software products with AI built in, such as agents, chatbots, document processing and automation workflows, and we use AI tools in our own delivery so you reach users sooner.</span></span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">Do you work with startups or enterprises?</span>
+              <span class="tv-q__answer"><span class="tv-q__answer-in">Both. Founders come to us for MVPs. Established companies come to add AI to existing products, modernise systems, implement Salesforce or extend their engineering teams.</span></span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">Which automation platforms do you work with?</span>
+              <span class="tv-q__answer"><span class="tv-q__answer-in">n8n, Zapier and Make.com, plus custom code where a platform falls short. We also migrate workflows between platforms.</span></span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">What is the difference between staff augmentation and a dedicated team?</span>
+              <span class="tv-q__answer"><span class="tv-q__answer-in">With staff augmentation, individual HackerKernel developers join your team under your leads. A dedicated team is a complete unit that works only on your product, managed by our project manager.</span></span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">How does the 10-day free trial work?</span>
+              <span class="tv-q__answer"><span class="tv-q__answer-in">It applies to staff augmentation. Your developer works with your team for 10 days at no cost, then you decide whether to continue.</span></span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">Who owns the code?</span>
+              <span class="tv-q__answer"><span class="tv-q__answer-in">You do. Every engagement is covered by an NDA, and all code, designs and data belong to you.</span></span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- ================= Footer ================= -->
-    <footer class="footer" id="contact">
-      <div class="footer__inner">
-        <div class="footer__top">
-          <div class="footer__brand">
-            <a class="logo" href="index.html">
-              <img class="logo__mark" src="assets/hk-logo.png" alt="HackerKernel">
-              <span class="logo__text"><span>Hacker</span><span>Kernel</span></span>
-            </a>
-            <p class="footer__tagline">Discover the power of our secure Services</p>
-          </div>
+    <!-- ================= Final CTA (doc section 15) =================
+         "Discuss Your Project" is the doc's /contact/ link: on this site that
+         is the Let's Talk drawer, like the page's other contact CTAs.
+         "Hire Developers" (/hire/) goes to the Staff Augmentation page. -->
+    <section class="end-cta" id="start" aria-labelledby="end-cta-title">
+      <div class="end-cta__panel">
+        <span class="end-cta__rings" aria-hidden="true"><i></i><i></i><i></i></span>
 
-          <div class="footer__cols">
-            <div class="footer__col">
-              <h4>About us</h4>
-              <ul>
-                <li><a href="#services">Features</a></li>
-                <li><a href="#contact">Let&rsquo;s Talk</a></li>
-              </ul>
-            </div>
-
-            <div class="footer__col footer__col--wide">
-              <h4>Services</h4>
-              <ul>
-                <li><a href="ai-solution.html">Ai Solutions</a></li>
-                <li><a href="salesforce.html">Salesforce</a></li>
-                <li><a href="staff-augmentation.html">Staff Augumentation</a></li>
-                <li><a href="#services">Mobile Development</a></li>
-                <li><a href="#services">Web Development</a></li>
-              </ul>
-            </div>
-
-            <div class="footer__col">
-              <h4>Social</h4>
-              <ul>
-                <li><a href="https://www.instagram.com/hackerkernel" target="_blank" rel="noopener">Instagram</a></li>
-                <li><a href="https://www.facebook.com/hackerkernel" target="_blank" rel="noopener">Facebook</a></li>
-                <li><a href="https://www.linkedin.com/company/hackerkernel" target="_blank" rel="noopener">Linkedin</a></li>
-              </ul>
-            </div>
-          </div>
+        <div class="end-cta__copy">
+          <h2 class="end-cta__title" id="end-cta-title">Tell Us What <em>You Are Building</em></h2>
+          <p class="end-cta__text">Share your idea or the developers you need. We reply within one business day with clear next steps.</p>
         </div>
 
-        <div class="footer__bar">
-          <p>copyright 2026 Hackerkernel All Rights Reserved</p>
-          <p class="footer__cookies">This page uses cookies. See cookies details here
-            <img src="assets/footer-underline.svg" alt="">
-          </p>
+        <div class="end-cta__actions">
+          <button class="pill-btn end-cta__btn" type="button" data-talk data-intent="Build a product" aria-controls="talk-form">
+            <span class="pill-btn__label">Discuss Your Project</span>
+            <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+          </button>
+          <a class="nav-links__cta cta-link end-cta__link cta-link--light" href="staff-augmentation.html">
+            <span class="nav-links__cta-row">
+              Hire Developers
+              <span class="nav-links__cta-icon" aria-hidden="true">
+                <img class="nav-links__cta-ring" src="assets/lt-cta-ring.svg" alt="">
+                <i class="nav-links__cta-disc"></i>
+                <img class="nav-links__cta-arrow" src="assets/lt-cta-arrow.svg" alt="">
+              </span>
+            </span>
+            <i class="nav-links__cta-line" aria-hidden="true"></i>
+          </a>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= Footer (doc section 17 / Navigation tab §8) =================
+         Every page carries this same copy; change it here and on the other
+         pages together. Links to pages that exist in this build use their .html file; the rest
+         use the doc's sitemap URLs, ready for the live site. The doc's top band
+         ("Have a project in mind?") is left out here only: on the homepage the
+         Final CTA directly above already carries those two buttons. -->
+    <footer class="site-foot" id="contact">
+      <div class="site-foot__top">
+        <div class="site-foot__brand">
+          <a class="logo" href="index.html">
+            <img class="logo__mark" src="assets/hk-logo.png" alt="HackerKernel">
+            <span class="logo__text"><span>Hacker</span><span>Kernel</span></span>
+          </a>
+          <p class="site-foot__tagline">AI-enabled product engineering for businesses worldwide.</p>
+          <a class="site-foot__mail" href="mailto:hello@hackerkernel.com">hello@hackerkernel.com</a>
+        </div>
+
+        <address class="site-foot__office">
+          <span class="site-foot__country">USA</span>
+          <span>131 Continental Dr, Suite 305, Newark, DE 19713</span>
+          <a href="tel:+16624434057">+1-662-443-4057</a>
+        </address>
+
+        <address class="site-foot__office">
+          <span class="site-foot__country">India</span>
+          <span>IT Park, B37, Abbas Nagar, Gandhi Nagar, Bhopal, MP 462036</span>
+          <span>Sales <a href="tel:+918962239913">+91 896-223-9913</a></span>
+          <span>Jobs <a href="tel:+918982017052">+91 898-201-7052</a></span>
+        </address>
+      </div>
+
+      <div class="site-foot__cols">
+          <nav class="site-foot__col" aria-labelledby="foot-col-1">
+            <h3 class="site-foot__head" id="foot-col-1">AI Services</h3>
+            <ul>
+              <li><a class="site-foot__link" href="/services/ai-development/">AI Development</a></li>
+              <li><a class="site-foot__link" href="/services/generative-ai-development/">Generative AI</a></li>
+              <li><a class="site-foot__link" href="/services/ai-agent-development/">AI Agents</a></li>
+              <li><a class="site-foot__link" href="/services/ai-chatbot-development/">AI Chatbots</a></li>
+              <li><a class="site-foot__link" href="/services/rag-development/">RAG</a></li>
+              <li><a class="site-foot__link" href="/services/ai-workflow-automation/">AI Workflow Automation</a></li>
+              <li><a class="site-foot__link" href="/services/automation-workflows/">Automation Workflows</a></li>
+              <li><a class="site-foot__link" href="ai-solution.html">AI Solutions</a></li>
+            </ul>
+          </nav>
+          <nav class="site-foot__col" aria-labelledby="foot-col-2">
+            <h3 class="site-foot__head" id="foot-col-2">Services</h3>
+            <ul>
+              <li><a class="site-foot__link" href="/services/product-engineering/">Product Engineering</a></li>
+              <li><a class="site-foot__link" href="/services/custom-software-development/">Custom Software</a></li>
+              <li><a class="site-foot__link" href="/services/saas-development/">SaaS</a></li>
+              <li><a class="site-foot__link" href="/services/mvp-development/">MVP</a></li>
+              <li><a class="site-foot__link" href="/services/mobile-app-development/">Mobile Apps</a></li>
+              <li><a class="site-foot__link" href="/services/web-app-development/">Web Apps</a></li>
+              <li><a class="site-foot__link" href="/services/ecommerce-development/">eCommerce</a></li>
+              <li><a class="site-foot__link" href="salesforce.html">Salesforce</a></li>
+              <li><a class="site-foot__link" href="/services/">All services</a></li>
+            </ul>
+          </nav>
+          <nav class="site-foot__col" aria-labelledby="foot-col-3">
+            <h3 class="site-foot__head" id="foot-col-3">Hire Developers</h3>
+            <ul>
+              <li><a class="site-foot__link" href="staff-augmentation.html">Staff Augmentation</a></li>
+              <li><a class="site-foot__link" href="/dedicated-development-team/">Dedicated Team</a></li>
+              <li><a class="site-foot__link" href="/offshore-development-center/">ODC</a></li>
+              <li><a class="site-foot__link" href="/hire/ai-developers/">AI</a></li>
+              <li><a class="site-foot__link" href="/hire/python-developers/">Python</a></li>
+              <li><a class="site-foot__link" href="/hire/react-developers/">React</a></li>
+              <li><a class="site-foot__link" href="/hire/nodejs-developers/">Node.js</a></li>
+              <li><a class="site-foot__link" href="/hire/flutter-developers/">Flutter</a></li>
+              <li><a class="site-foot__link" href="/hire/react-native-developers/">React Native</a></li>
+              <li><a class="site-foot__link" href="/hire/">All roles</a></li>
+            </ul>
+          </nav>
+          <nav class="site-foot__col" aria-labelledby="foot-col-4">
+            <h3 class="site-foot__head" id="foot-col-4">Industries</h3>
+            <ul>
+              <li><a class="site-foot__link" href="/industries/fintech/">Fintech</a></li>
+              <li><a class="site-foot__link" href="/industries/healthcare/">Healthcare</a></li>
+              <li><a class="site-foot__link" href="/industries/edtech/">EdTech</a></li>
+              <li><a class="site-foot__link" href="/industries/real-estate/">Real Estate</a></li>
+              <li><a class="site-foot__link" href="/industries/retail/">Retail</a></li>
+              <li><a class="site-foot__link" href="travel-tech.html">Travel</a></li>
+              <li><a class="site-foot__link" href="/industries/marketplace/">Marketplace</a></li>
+              <li><a class="site-foot__link" href="/industries/">All industries</a></li>
+            </ul>
+          </nav>
+          <nav class="site-foot__col" aria-labelledby="foot-col-5">
+            <h3 class="site-foot__head" id="foot-col-5">Technologies</h3>
+            <ul>
+              <li><a class="site-foot__link" href="/technologies/flutter-development/">Flutter</a></li>
+              <li><a class="site-foot__link" href="/technologies/react-native-development/">React Native</a></li>
+              <li><a class="site-foot__link" href="/technologies/react-development/">React</a></li>
+              <li><a class="site-foot__link" href="/technologies/nextjs-development/">Next.js</a></li>
+              <li><a class="site-foot__link" href="/technologies/nodejs-development/">Node.js</a></li>
+              <li><a class="site-foot__link" href="/technologies/laravel-development/">Laravel</a></li>
+              <li><a class="site-foot__link" href="/technologies/python-development/">Python</a></li>
+            </ul>
+          </nav>
+          <nav class="site-foot__col" aria-labelledby="foot-col-6">
+            <h3 class="site-foot__head" id="foot-col-6">Company</h3>
+            <ul>
+              <li><a class="site-foot__link" href="about.html">About</a></li>
+              <li><a class="site-foot__link" href="/how-we-build/">How We Build</a></li>
+              <li><a class="site-foot__link" href="case-study.html">Case Studies</a></li>
+              <li><a class="site-foot__link" href="/reviews/">Reviews</a></li>
+              <li><a class="site-foot__link" href="/startups/">Startups</a></li>
+              <li><a class="site-foot__link" href="/enterprise/">Enterprises</a></li>
+              <li><a class="site-foot__link" href="/guides/">Guides</a></li>
+              <li><a class="site-foot__link" href="career.html">Careers</a></li>
+              <li><button class="site-foot__link" type="button" data-talk aria-controls="talk-form">Contact</button></li>
+            </ul>
+          </nav>
+      </div>
+
+      <ul class="site-foot__trust" aria-label="Certifications and ratings">
+        <li class="site-foot__badge">
+          <span class="site-foot__badge-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 8.2 7 9.5 4.1-1.3 7-5.2 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          ISO 27001 certified
+        </li>
+        <li class="site-foot__badge">
+          <span class="site-foot__badge-ico" aria-hidden="true"><img src="assets/tech/salesforce.svg" alt=""></span>
+          Certified Salesforce partner
+        </li>
+        <li class="site-foot__badge">
+          <span class="site-foot__badge-ico" aria-hidden="true"><img src="assets/tech/upwork.svg" alt=""></span>
+          Upwork <span class="site-foot__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0
+        </li>
+        <!-- TODO: Google rating widget (doc trust row) — needs the embed code or the rating to show -->
+      </ul>
+
+      <div class="site-foot__bar">
+        <p class="site-foot__legal">&copy; 2026 Compile Technologies Pvt Ltd (HackerKernel)</p>
+        <ul class="site-foot__policies">
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+        </ul>
+        <!-- TODO: add YouTube and Upwork profile links (doc bottom bar) once the URLs are confirmed -->
+        <ul class="site-foot__social" aria-label="HackerKernel on social media">
+          <li><a href="https://www.linkedin.com/company/hackerkernel" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V16M8 7.8v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.3-2.6s2.2.9 2.2 2.6V16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></li>
+          <li><a href="https://www.instagram.com/hackerkernel" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></a></li>
+        </ul>
       </div>
     </footer>
 
