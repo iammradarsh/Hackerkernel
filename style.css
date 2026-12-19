@@ -2312,6 +2312,78 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   white-space: nowrap;
 }
 
+/* ---------- hover: lift, red shadow, the network art brightens, icon and
+   title go brand red, and a red bar draws in along the bottom edge.
+   Pointer devices only, so a tap on the mobile rail never sticks in it. */
+.ind-card {
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1),
+              box-shadow 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ind-card > img.bg {
+  transition: opacity 0.45s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ind-card__head img {
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.ind-card__head p,
+.ind-card__desc { transition: color 0.3s ease; }
+
+.ind-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--primary-color);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ind-card:hover,
+  .ind-card:focus-visible {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px -30px rgba(237, 49, 58, 0.38),
+                0 0 25px 0 rgba(0, 0, 0, 0.05);
+  }
+
+  .ind-card:hover > img.bg,
+  .ind-card:focus-visible > img.bg {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  /* lift only: a colour filter would also fill the icons' white cut-outs
+     (Healthcare's pulse line, Media's reel holes) and flatten them */
+  .ind-card:hover .ind-card__head img,
+  .ind-card:focus-visible .ind-card__head img { transform: translateY(-3px) scale(1.08); }
+
+  .ind-card:hover .ind-card__head p,
+  .ind-card:focus-visible .ind-card__head p { color: var(--primary-color); }
+
+  .ind-card:hover .ind-card__desc,
+  .ind-card:focus-visible .ind-card__desc { color: var(--text-color); }
+
+  .ind-card:hover::after,
+  .ind-card:focus-visible::after { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ind-card,
+  .ind-card > img.bg,
+  .ind-card__head img,
+  .ind-card::after { transition-duration: 0.01ms; }
+  .ind-card:hover,
+  .ind-card:focus-visible { transform: none; }
+  .ind-card:hover > img.bg,
+  .ind-card:focus-visible > img.bg { transform: none; }
+}
+
 .ind-card__desc {
   position: absolute;
   left: 24px;
