@@ -835,12 +835,137 @@
     if (talkClose) talkClose.addEventListener('click', function () { setTalk(false); });
   }
 
-  /* ---------- Navbar "Let's Talk" CTA opens the chatbot modal ----------
-     The CTA keeps its fallback href, so the click has to be cancelled here
-     rather than turned into a button. Works on both mobile and desktop. */
-  var chatCta = document.querySelector('.nav-links__cta');
+  /* ---------- Navigation: mega menus and the Company dropdown ----------
+     Navigation tab §1: menus open on hover after a 150 ms intent delay and on
+     click/Enter of the chevron, Esc closes and hands focus back to it, and one
+     menu is open at a time. The label itself stays a plain link to its hub.
+     Hover only counts on a fine pointer; touch uses the chevron. */
+  (function () {
+    var items = document.querySelectorAll('.nav-item--menu');
+    if (!items.length) return;
 
-  if (chatCta) {
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    var current = null;
+    var DELAY = 150;
+
+    function toggleOf(item) { return item.querySelector('.nav-item__toggle'); }
+
+    function close(item) {
+      if (!item) return;
+      item.classList.remove('is-open');
+      toggleOf(item).setAttribute('aria-expanded', 'false');
+      if (current === item) current = null;
+    }
+
+    function open(item) {
+      if (current && current !== item) close(current);
+      item.classList.add('is-open');
+      toggleOf(item).setAttribute('aria-expanded', 'true');
+      current = item;
+    }
+
+    Array.prototype.forEach.call(items, function (item) {
+      var timer = null;
+      var later = function (fn) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(fn, DELAY);
+      };
+
+      item.addEventListener('mouseenter', function () {
+        if (!finePointer.matches) return;
+        later(function () { open(item); });
+      });
+
+      item.addEventListener('mouseleave', function () {
+        if (!finePointer.matches) return;
+        later(function () { close(item); });
+      });
+
+      toggleOf(item).addEventListener('click', function (e) {
+        e.stopPropagation();
+        window.clearTimeout(timer);
+        if (item.classList.contains('is-open')) close(item); else open(item);
+      });
+
+      /* tabbing out of an open menu closes it */
+      item.addEventListener('focusout', function (e) {
+        if (!item.contains(e.relatedTarget)) close(item);
+      });
+
+      /* a panel link that opens the drawer (Company › Contact) closes the menu */
+      Array.prototype.forEach.call(item.querySelectorAll('[data-talk]'), function (btn) {
+        btn.addEventListener('click', function () { close(item); });
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !current) return;
+      var t = toggleOf(current);
+      close(current);
+      t.focus();
+    });
+
+    document.addEventListener('click', function (e) {
+      if (current && !current.contains(e.target)) close(current);
+    });
+  })();
+
+  /* ---------- Services and Hire menus: group tabs ----------
+     Hover (fine pointer) or click picks a group; arrow keys move between
+     groups the way a vertical tab list does. Only the chosen tab is in the
+     tab order, so Tab goes from it straight into that group's links. */
+  (function () {
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    /* each menu (Services, Hire Developers) is its own tab set */
+    Array.prototype.forEach.call(document.querySelectorAll('.svc'), function (menu) {
+    var tabs = menu.querySelectorAll('.svc__tab');
+
+    function select(tab) {
+      Array.prototype.forEach.call(tabs, function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var pane = document.getElementById(t.getAttribute('aria-controls'));
+        if (pane) pane.classList.toggle('is-active', on);
+      });
+    }
+
+    Array.prototype.forEach.call(tabs, function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('mouseenter', function () { if (finePointer.matches) select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        var next = tabs[(i + step + tabs.length) % tabs.length];
+        select(next);
+        next.focus();
+      });
+    });
+    });
+  })();
+
+  /* ---------- Navigation: where the reader is ----------
+     The header is the same markup on every page, so the current page is
+     marked here: its own link, and the top item whose menu holds it. */
+  (function () {
+    var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    /* detail pages are not in the menu; they light their section */
+    if (here.indexOf('case-study-detail') === 0) here = 'case-study.html';
+    if (here === 'job-details.html') here = 'career.html';
+    Array.prototype.forEach.call(document.querySelectorAll('.nav-item'), function (item) {
+      var hits = item.querySelectorAll('a[href="' + here + '"]');
+      if (!hits.length) return;
+      item.classList.add('is-current');
+      Array.prototype.forEach.call(hits, function (a) { a.setAttribute('aria-current', 'page'); });
+    });
+  })();
+
+  /* ---------- [data-chat] opens the chatbot modal ----------
+     The navbar CTA used to; it is "Book a Call" now, so any other button
+     can take the attribute. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-chat]'), function (chatCta) {
     chatCta.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -848,21 +973,6 @@
       if (typeof setTalk === 'function') setTalk(false);
       if (typeof setChat === 'function') setChat(true);
     });
-  }
-
-  /* ---------- Menu overlay "Get In Touch" button opens enquiry form ----------
-     The custom menu overlay on about.html and career.html has a "Get In Touch"
-     CTA that should open the form drawer */
-  Array.prototype.forEach.call(document.querySelectorAll('.menu-overlay .menu-cta .pill-btn'), function (btn) {
-    if (typeof setTalk === 'function') {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        /* the modal and the drawer both claim the screen — never both */
-        if (typeof setChat === 'function') setChat(false);
-        setTalk(true);
-      });
-    }
   });
 
   /* ---------- Chat Bot modal ----------
@@ -907,15 +1017,119 @@
   /* ---------- Hero CTA opens the same enquiry drawer as the side tab ----------
      The click is stopped here because the drawer's outside-click handler sits on
      document: without it the same click would open the form and close it again. */
-  var heroCta = document.querySelector('.hero__btn');
-
-  if (heroCta && typeof setTalk === 'function') {
+  /* [data-talk] marks the links to /contact/ (the navbar's "Book a Call"):
+     the form stands in until that page exists */
+  Array.prototype.forEach.call(document.querySelectorAll('.hero__btn, [data-talk]'), function (heroCta) {
+    if (typeof setTalk !== 'function') return;
     heroCta.addEventListener('click', function (e) {
       e.stopPropagation();
+      if (heroCta.tagName === 'A') e.preventDefault();
       /* the modal and the drawer both claim the screen — never both */
       if (typeof setChat === 'function') setChat(false);
       setTalk(true);
     });
+  });
+
+  /* ---------- Client logo rail: keep the tabbed-to logo on screen ----------
+     The rail drifts by transform, so the browser cannot scroll a focused card
+     into view. CSS pauses the drift on focus; this moves it to that card.
+     Keyboard focus only: a mouse press must not slide the card away. */
+  var brandTrack = document.querySelector('.brands__track');
+
+  if (brandTrack && brandTrack.getAnimations) {
+    brandTrack.addEventListener('focusin', function (e) {
+      var card = e.target.closest('.brand');
+      var drift = brandTrack.getAnimations()[0];
+      if (!card || !drift || !card.matches(':focus-visible')) return;
+      var loop = brandTrack.children[brandTrack.children.length / 2].offsetLeft - brandTrack.children[0].offsetLeft;
+      var time = Math.max(0, card.offsetLeft - 40) / loop * drift.effect.getComputedTiming().duration;
+      drift.currentTime = time;
+    });
+  }
+
+  /* ---------- Case Studies slider ----------
+     The rail scrolls natively; this only drives the arrows and the count. */
+  var caseRail = document.getElementById('case-slides');
+
+  if (caseRail) {
+    var caseNav = document.querySelector('.case-nav');
+    var casePrev = caseNav.querySelector('.arrow-btn--prev');
+    var caseNext = caseNav.querySelector('.arrow-btn--next');
+    var caseCount = caseNav.querySelector('.case-nav__count');
+    var caseTotal = caseRail.children.length;
+    var caseStep = function () { return caseRail.children[1].offsetLeft - caseRail.children[0].offsetLeft; };
+    var caseAt = function () { return Math.round(caseRail.scrollLeft / caseStep()); };
+
+    var caseSettle = function () {
+      clearTimeout(caseRest);
+      caseRest = setTimeout(function () { caseTo = null; }, 200);
+    };
+
+    var caseSync = function () {
+      var at = caseAt();
+      var label = (at + 1) + ' / ' + caseTotal;
+      if (caseCount.textContent !== label) caseCount.textContent = label;
+      casePrev.setAttribute('aria-disabled', at === 0 ? 'true' : 'false');
+      caseNext.setAttribute('aria-disabled', at === caseTotal - 1 ? 'true' : 'false');
+    };
+
+    /* where the rail is heading while it glides, so quick clicks add up
+       instead of being measured from a half-way position */
+    var caseTo = null;
+    var caseRest;
+
+    var caseGo = function (by) {
+      var to = Math.max(0, Math.min(caseTotal - 1, (caseTo === null ? caseAt() : caseTo) + by));
+      caseTo = to;
+      caseSettle();
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      caseRail.scrollTo({ left: to * caseStep(), behavior: calm ? 'auto' : 'smooth' });
+    };
+
+    casePrev.addEventListener('click', function () { caseGo(-1); });
+    caseNext.addEventListener('click', function () { caseGo(1); });
+    caseRail.addEventListener('scroll', function () { caseSettle(); caseSync(); }, { passive: true });
+    window.addEventListener('resize', caseSync);
+    caseSync();
+  }
+
+  /* ---------- Hero card plays the company video in a lightbox ----------
+     The iframe is built on open and removed on close, which is also what
+     stops playback. The dialog's own box is the player, so a click whose
+     target is the dialog itself landed on the backdrop. */
+  var videoCards = document.querySelectorAll('[data-youtube]');
+  var videoBox = document.getElementById('video-box');
+
+  if (videoCards.length && videoBox && typeof videoBox.showModal === 'function') {
+    var videoFrame = videoBox.querySelector('.video-box__frame');
+    var videoLink = videoBox.querySelector('.video-box__link');
+    var companyTitle = videoBox.getAttribute('aria-label');
+
+    /* the hero card, plus any case study slide with a client review */
+    Array.prototype.forEach.call(videoCards, function (videoCard) { videoCard.addEventListener('click', function () {
+      videoBox.setAttribute('aria-label', videoCard.getAttribute('data-video-title') || companyTitle);
+      videoLink.href = 'https://youtu.be/' + videoCard.getAttribute('data-youtube');
+      var player = document.createElement('iframe');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + videoCard.getAttribute('data-youtube') + '?autoplay=1&rel=0';
+      player.title = videoBox.getAttribute('aria-label');
+      player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.allowFullscreen = true;
+      videoFrame.appendChild(player);
+      videoBox.showModal();
+    }); });
+
+    var stopVideo = function () { videoFrame.textContent = ''; };
+    var closeVideo = function () { stopVideo(); videoBox.close(); };
+
+    videoBox.querySelector('.video-box__close').addEventListener('click', closeVideo);
+    videoBox.addEventListener('click', function (e) {
+      if (e.target === videoBox) closeVideo();
+    });
+    /* Esc: "cancel" is dispatched at once, while "close" is queued and can
+       lag by seconds — long enough to hear the video carry on */
+    videoBox.addEventListener('cancel', stopVideo);
+    videoBox.addEventListener('close', stopVideo);
   }
 
   /* ---------- AI solution page hero and CTA buttons open enquiry drawer ----------
@@ -1478,6 +1692,8 @@
 
     window.addEventListener('wheel', function (e) {
       if (e.ctrlKey || locked()) return;      /* leave pinch-zoom alone */
+      /* a sideways swipe is for a horizontal rail, never for the page */
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
 
       var delta = e.deltaY;
       if (e.deltaMode === 1) delta *= 16;                  /* lines -> px */

@@ -422,6 +422,687 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   .nav-links .nav-links__cta { display: none; }
 }
 
+/* ===========================================================
+   Desktop navigation, on every page: five items and the "Book a Call"
+   CTA, with three mega menus and the Company dropdown. Everything here
+   keys off .nav-menu / .mega / .drop.
+   =========================================================== */
+/* each item is one soft pill (label + its chevron), evenly spaced; the
+   pill tints on hover and stays lit while its menu is open */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: clamp(12px, 1.6vw, 28px);
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 100px;
+  transition: background-color 0.25s ease;
+}
+
+.nav-item--menu { padding-right: 6px; }
+
+.nav-links .nav-item__link { min-height: 0; padding: 0; }
+
+.nav-item__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 24px;
+  margin-left: 1px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--sub-text-color);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav-item__toggle svg {
+  width: 10px;
+  height: 10px;
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.nav-item__toggle:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 1px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-item:hover { background: rgba(56, 54, 54, 0.05); }
+}
+
+.nav-item.is-open { background: #fff; box-shadow: 0 6px 18px -10px rgba(56, 54, 54, 0.3); }
+.nav-item.is-open .nav-item__link,
+.nav-item.is-open .nav-item__toggle { color: var(--primary-ink); }
+.nav-item.is-open .nav-item__toggle svg { transform: rotate(180deg); }
+
+/* ---------- panels: shared ---------- */
+/* the row's own `.nav-links a` styling (flex, nowrap, padding) is for the
+   top links; inside a panel it is reset at the same weight, so each panel
+   class below can set its own */
+.nav-links :where(.mega, .drop) a,
+.nav-links :where(.mega, .drop) button {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  white-space: normal;
+  cursor: pointer;
+}
+
+/* fixed under the bar and centred on the content column, starting a touch
+   above the bar's bottom edge: the transparent top padding is the bridge the
+   pointer crosses from the label into the panel without it closing */
+.mega {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 60px;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  padding: 18px calc(var(--shell-inset) + var(--shell-gutter)) 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0.32s;
+}
+
+.drop {
+  position: absolute;
+  top: 100%;
+  left: -18px;
+  z-index: 3;
+  padding-top: 18px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 0.32s;
+}
+
+.nav-item.is-open .mega,
+.nav-item.is-open .drop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.mega__panel,
+.drop__panel {
+  width: 100%;
+  max-width: 1236px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 34px 70px -30px rgba(56, 54, 54, 0.35), 0 4px 18px rgba(56, 54, 54, 0.06);
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: normal;
+  color: var(--text-color);
+}
+
+.mega__panel { padding: 30px 30px 0; }
+.drop__panel { width: 300px; padding: 10px; }
+
+/* ---------- panel contents ---------- */
+.mega__grid { display: grid; gap: 28px; padding-bottom: 26px; }
+.mega__grid--services   { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); }
+.mega__grid--industries { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.9fr); }
+.mega__grid--hire       { grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr)); }
+
+.mega__stack { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.mega__group { min-width: 0; }
+
+.nav-links .mega__title {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-color);
+  transition: color 0.2s ease;
+}
+
+.mega__list { display: flex; flex-direction: column; gap: 2px; list-style: none; }
+.mega__group--wide .mega__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+
+.nav-links .mega__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;   /* `.nav-links a` centres its items */
+  gap: 2px;
+  width: calc(100% + 20px);
+  margin-left: -10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background-color 0.2s ease;
+}
+
+.mega__label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-color);
+  transition: color 0.2s ease;
+}
+
+.mega__desc { font-size: 12px; color: var(--sub-text-color); }
+
+/* industries: the section's own icon in a small disc beside label + line */
+.nav-links .mega__item--ico {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+.mega__item--ico .mega__ico { grid-row: 1 / span 2; }
+.mega__item--ico .mega__label,
+.mega__item--ico .mega__desc { grid-column: 2; }
+.mega__ico {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--shell-bg);
+  transition: background-color 0.2s ease, transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.mega__ico img { width: 18px; height: 18px; }
+.mega__item--ico + .mega__subs { margin-left: 18px; }
+.mega__ico svg { width: 18px; height: 18px; color: var(--text-color); transition: color 0.2s ease; }
+
+/* ---------- Company dropdown ----------
+   Two columns of icon items over a contact strip. Opens from the item's
+   right edge: Company is the last menu, and a left-anchored 520px panel
+   would run past the viewport. */
+/* under 1180 the description lines are hidden, so the label takes both icon rows */
+@media (max-width: 1180px) {
+  .drop__list .mega__item--ico .mega__label { grid-row: 1 / span 2; align-self: center; }
+}
+.drop:has(.drop__panel--company) { left: auto; right: -18px; }
+.nav-links .drop__panel--company { width: 580px; padding: 14px; }
+.drop__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+}
+.nav-links .drop__list .mega__item { width: 100%; margin-left: 0; padding: 10px; }
+.drop__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--shell-bg);
+}
+.drop__foot-copy { display: flex; flex-direction: column; gap: 2px; }
+.drop__foot-title { font-size: 14px; font-weight: 600; color: var(--text-color); }
+.drop__foot-text { font-size: 12px; color: var(--sub-text-color); }
+.nav-links .drop__cta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 100px;
+  background: var(--primary-color);
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+.drop__cta span { transition: transform 0.25s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-links .drop__list .mega__item--ico:hover .mega__ico { background: var(--primary-color); }
+  .nav-links .drop__list .mega__item--ico:hover .mega__ico svg { color: #fff; }
+  .nav-links .drop__cta:hover { background: var(--primary-ink); }
+  .nav-links .drop__cta:hover span { transform: translateX(3px); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-links .mega__item--ico:hover .mega__ico { background: #fff; transform: scale(1.06); }
+}
+
+.mega__group--roles .nav-links .mega__item,
+.nav-links .mega__group--roles .mega__item { padding: 6px 10px; }
+
+/* ---------- Hire menu ----------
+   Ways to Hire is a grey rail with icon tiles - the decision comes before
+   the role - and every role carries its stack's own logo. */
+.mega__group--ways {
+  align-self: start;
+  padding: 18px 16px 12px;
+  border-radius: 16px;
+  background: var(--shell-bg);
+}
+.mega__group--ways .mega__title { margin-left: 4px; }
+.nav-links .mega__group--ways .mega__item { width: 100%; margin-left: 0; padding: 10px; }
+.mega__group--ways .mega__ico { background: #fff; }
+/* top-aligned: the labels wrap to two lines here, and an icon centred on
+   label + tag + description floats beside the middle of the block */
+.nav-links .mega__group--ways .mega__item--ico { align-items: start; row-gap: 3px; }
+.mega__group--ways .mega__ico { margin-top: 1px; }
+.nav-links .mega__group--ways .mega__label { display: block; line-height: 1.3; padding-top: 1px; }
+.mega__group--ways .mega__tag { display: block; width: fit-content; margin: 5px 0 1px; }
+.mega__group--ways .mega__desc { line-height: 1.4; }
+.mega__tag {
+  padding: 2px 8px;
+  border-radius: 100px;
+  background: rgba(237, 49, 58, 0.1);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--primary-ink);
+}
+
+.nav-links .mega__item--logo { flex-direction: row; align-items: center; gap: 10px; }
+.mega__logo {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--shell-bg);
+  transition: background-color 0.2s ease, transform 0.25s ease;
+}
+.mega__logo img { width: 15px; height: 15px; object-fit: contain; }
+.mega__logo svg { width: 15px; height: 15px; color: var(--text-color); }
+.mega__item--logo .mega__label { line-height: 1.3; }
+.mega__tag { margin-left: 6px; white-space: nowrap; }
+
+/* ---------- Services menu: groups on the left, services on the right ----------
+   Five groups and 37 links do not fit side by side without every
+   description wrapping, so one group is shown at a time. The panes share
+   one grid cell, so the panel is as tall as the longest group and does not
+   jump as the reader moves down the list. */
+.svc {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 28px;
+  padding-bottom: 26px;
+}
+.svc__side { display: flex; flex-direction: column; gap: 16px; }
+.svc__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--shell-bg);
+}
+.nav-links .svc__tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-color);
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.svc__tab-label { flex: 1 1 auto; white-space: nowrap; }
+.svc__tab-go { width: 12px; height: 12px; color: var(--sub-text-color); opacity: 0; transform: translateX(-4px); transition: opacity 0.2s ease, transform 0.25s ease; }
+.nav-links .svc__tab[aria-selected="true"] {
+  background: #fff;
+  color: var(--primary-ink);
+  box-shadow: 0 6px 16px -10px rgba(56, 54, 54, 0.35);
+}
+.svc__tab[aria-selected="true"] .svc__tab-go { opacity: 1; transform: none; color: var(--primary-color); }
+.svc__tab[aria-selected="true"] .mega__tico { background: var(--primary-color); color: #fff; }
+.svc__tab .mega__tico { transition: background-color 0.2s ease, color 0.2s ease; }
+.nav-links .svc .mega__card { flex: 1 1 auto; }
+
+.svc__panes { display: grid; min-width: 0; }
+.svc__pane {
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding-top: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.25s ease, visibility 0s linear 0.2s;
+}
+.svc__pane.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.nav-links .svc__hub {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 14px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+.nav-links a.svc__hub span { color: var(--primary-color); transition: transform 0.25s ease; }
+.svc__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 16px; list-style: none; }
+.nav-links .svc__item { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px; border-radius: 10px; text-align: left; transition: background-color 0.2s ease; }
+.svc__label { font-size: 14px; font-weight: 500; color: var(--text-color); transition: color 0.2s ease; }
+.svc__desc { font-size: 12px; line-height: 1.4; color: var(--sub-text-color); }
+.svc__extra { margin: 14px 10px 0; padding-top: 16px; border-top: 1px solid #efefef; }
+.svc__extra .mega__team { margin: 0; padding: 0; border: 0; }
+.svc__extra-title { margin-bottom: 10px; font-size: 12px; font-weight: 600; color: var(--sub-text-color); }
+.svc__techs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.nav-links .svc__techs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 100px;
+  background: var(--shell-bg);
+  font-size: 13px;
+  color: var(--text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.svc__techs img { width: 16px; height: 16px; object-fit: contain; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-links .svc__tab[aria-selected="false"]:hover { background: rgba(255, 255, 255, 0.6); }
+  .nav-links .svc__item:hover { background: var(--shell-bg); }
+  .nav-links .svc__item:hover .svc__label { color: var(--primary-ink); }
+  .nav-links a.svc__hub:hover span { transform: translateX(3px); }
+  .nav-links .svc__techs a:hover { background: #fff; box-shadow: 0 0 0 1px var(--hairline); color: var(--primary-ink); }
+}
+@media (max-width: 1180px) {
+  .svc { grid-template-columns: 236px minmax(0, 1fr); gap: 20px; }
+  .nav-links .svc__tab { gap: 10px; padding: 10px; }
+  .svc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc__desc { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc__pane, .svc__tab-go { transition-duration: 0.01ms; }
+}
+
+/* Hire menu in the same frame: the hiring options read as icon cards in two
+   columns, the role groups as logo rows in three */
+.svc__grid--ways { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.nav-links .svc__grid--ways .mega__item { width: 100%; margin-left: 0; padding: 12px; align-items: start; }
+.svc__grid--ways .mega__ico { background: var(--shell-bg); }
+.nav-links .svc__grid--roles .mega__item--logo { width: 100%; margin-left: 0; padding: 9px 10px; }
+.svc--hire .svc__hub { margin-bottom: 12px; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-links .svc__grid--ways .mega__item:hover { background: var(--shell-bg); }
+  .nav-links .svc__grid--ways .mega__item--ico:hover .mega__ico { background: var(--primary-color); transform: none; }
+  .nav-links .svc__grid--ways .mega__item--ico:hover .mega__ico svg { color: #fff; }
+}
+/* Industries in the same frame: the case study holds the side column and
+   all ten industries stay in view as a two-column grid of icon rows, their
+   sub-pages as chips under the description */
+.svc--ind .svc__side { gap: 0; }
+.svc--ind { grid-template-columns: 280px minmax(0, 1fr); }
+.svc--ind .mega__card--case { flex: 1 1 auto; align-self: stretch; min-height: 0; }
+/* the product itself fills the top of the card instead of empty dark */
+.mega__card-media {
+  display: block;
+  flex: 1 1 auto;
+  width: calc(100% + 40px);
+  min-height: 140px;
+  margin: -20px -20px 10px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+  background: #2a2828;
+}
+.mega__card-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .nav-links .mega__card--case:hover .mega__card-media img { transform: scale(1.04); }
+}
+@media (max-width: 1180px) {
+  .svc--ind { grid-template-columns: 220px minmax(0, 1fr); }
+}
+.ind__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; list-style: none; }
+/* one card per industry: the row and its sub-page chips light up together,
+   and the chips start under the label, not under the icon */
+.ind__cell {
+  min-width: 0;
+  padding: 10px;
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+.nav-links .ind__grid .mega__item--ico { width: 100%; margin-left: 0; padding: 0; border-radius: 0; background: none; }
+.ind__subs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0 46px; list-style: none; }
+.nav-links .ind__subs a {
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: var(--shell-bg);
+  font-size: 12px;
+  color: var(--text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ind__cell:hover { background: var(--shell-bg); }
+  .nav-links .ind__grid .mega__item--ico:hover { background: none; }
+  .nav-links .ind__cell:hover .mega__ico { background: var(--primary-color); transform: none; }
+  .nav-links .ind__cell:hover .mega__ico img { filter: brightness(0) invert(1); }
+  .ind__cell:hover .mega__item--ico .mega__label { color: var(--primary-ink); }
+  .nav-links .ind__cell:hover .ind__subs a { background: #fff; }
+  /* outranks the white the card hover gives every chip */
+  .nav-links .ind__cell:hover .ind__subs a:hover { background: var(--primary-color); color: #fff; }
+}
+
+@media (max-width: 1180px) {
+  .svc__grid--roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nav-links .svc__tab { font-size: 13px; }
+}
+
+/* ---------- Services menu ----------
+   Column titles carry a small red-tinted icon tile; AI Development, the
+   lead offer, sits in the same grey rail as Ways to Hire; platform and
+   technology rows show their own logos instead of a description line. */
+.nav-links .mega__title--ico { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.mega__tico {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(237, 49, 58, 0.1);
+  color: var(--primary-color);
+}
+.mega__tico svg { width: 15px; height: 15px; }
+.mega__group--rail {
+  align-self: start;
+  padding: 20px 18px 18px;
+  border-radius: 16px;
+  background: var(--shell-bg);
+}
+.nav-links .mega__group--rail .mega__item { width: 100%; margin-left: 0; }
+.mega__group--rail .mega__team { border-top-color: #e2e2e2; }
+.nav-links .mega__group--rail .mega__chips a { background: #fff; }
+/* one column: two left "React Native" and "Node.js" too little room */
+.nav-links .mega__techs { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.nav-links .mega__techs .mega__item--logo { padding: 4px 10px; }
+.mega__techs .mega__label { white-space: nowrap; }
+.nav-links .mega__grid--services .mega__item--logo { padding: 6px 10px; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-links .mega__group--rail .mega__item:hover { background: #fff; }
+}
+.nav-links .mega__all { white-space: nowrap; }
+
+/* narrow panels: the menu is already "Hire Developers", so the roles drop
+   the repeated word and stay on one line */
+@media (max-width: 1180px) {
+  .mega__sfx { display: none; }
+  .mega__group--ways { padding: 14px 10px 8px; }
+  .nav-links .mega__group--ways .mega__item { padding: 8px 6px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links .mega__group--ways .mega__item:hover { background: #fff; }
+  .nav-links .mega__group--ways .mega__item--ico:hover .mega__ico { background: var(--primary-color); transform: none; }
+  .nav-links .mega__group--ways .mega__item--ico:hover .mega__ico svg { color: #fff; }
+  .nav-links .mega__item--logo:hover .mega__logo { background: #fff; transform: scale(1.08); }
+}
+
+/* industries: sub-pages indent under their parent on a hairline */
+.mega__subs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 6px 2px;
+  padding-left: 12px;
+  border-left: 1px solid var(--hairline);
+  list-style: none;
+}
+
+.nav-links .mega__subs a { padding: 3px 0; font-size: 12.5px; color: var(--sub-text-color); transition: color 0.2s ease; }
+
+/* AI Solutions by team, and the small technology links */
+.mega__team { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 12px; padding-top: 14px; border-top: 1px solid #efefef; }
+.nav-links .mega__teamlink { font-size: 13px; font-weight: 600; color: var(--primary-ink); }
+.mega__chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+.nav-links .mega__chips a { padding: 5px 11px; border-radius: 100px; background: var(--shell-bg); font-size: 12px; transition: background-color 0.2s ease, color 0.2s ease; }
+
+.mega__sub { margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--sub-text-color); }
+.mega__techs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; list-style: none; }
+.nav-links .mega__techs a { padding: 3px 0; font-size: 13px; color: var(--text-color); transition: color 0.2s ease; }
+
+/* feature / case-study card: flat dark, brand-red kicker */
+.nav-links .mega__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px 20px 56px;
+  border-radius: 16px;
+  background: var(--text-color);
+  color: #fff;
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.mega__card--case { align-self: start; min-height: 220px; }
+.mega__card-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary-color); }
+.mega__card-title { font-size: 24px; font-weight: 600; color: #fff; }
+.mega__card-text { font-size: 14px; line-height: 1.45; color: rgba(255, 255, 255, 0.75); }
+
+.mega__card-go {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #fff;
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* bottom bar of each mega panel */
+.mega__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 -30px;
+  padding: 14px 30px;
+  border-top: 1px solid #efefef;
+  background: #fafafa;
+  border-radius: 0 0 22px 22px;
+}
+
+.mega__foot:not(.mega__foot--trust) { justify-content: flex-end; }
+
+.nav-links .mega__all { font-size: 13.5px; font-weight: 600; color: var(--primary-ink); }
+.nav-links .mega__all span { display: inline-block; transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+.mega__trust { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; font-size: 12.5px; color: var(--sub-text-color); }
+.mega__trust li { display: flex; gap: 7px; align-items: center; }
+.mega__trust li::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary-color) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.3 2.3 4.7-4.9' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+.mega__trust { color: var(--text-color); }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links .mega__item:hover { background: var(--shell-bg); }
+  .nav-links .mega__item:hover .mega__label,
+  .nav-links .mega__title:hover,
+  .nav-links .mega__subs a:hover,
+  .nav-links .mega__techs a:hover { color: var(--primary-ink); }
+  .nav-links .mega__chips a:hover { background: var(--primary-color); color: #fff; }
+  .nav-links .mega__card:hover { transform: translateY(-3px); box-shadow: 0 22px 40px -22px rgba(237, 49, 58, 0.5); }
+  .nav-links .mega__card:hover .mega__card-go { transform: translateX(4px); }
+  .nav-links .mega__all:hover span { transform: translateX(4px); }
+}
+
+.nav-links :where(.mega, .drop) a:focus-visible,
+.nav-links :where(.mega, .drop) button:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 2px; border-radius: 8px; }
+
+/* ---------- fitting the row ----------
+   Five items and the CTA beside the wordmark: the CTA steps down first
+   (the Let's Talk Business tab offers the same), then the wordmark text. */
+@media (max-width: 1000px) {
+  .nav-item { padding: 0 9px; }
+  .nav-item--menu { padding-right: 4px; }
+}
+@media (min-width: 769px) and (max-width: 900px) { .navbar .logo__text { display: none; } }
+
+/* the page the reader is on, and the menu it sits under */
+.nav-item.is-current > .nav-item__link { color: var(--primary-ink); font-weight: 500; }
+.nav-links [aria-current="page"] :is(.mega__label, .svc__label) { color: var(--primary-ink); }
+
+@media (max-width: 1180px) {
+  .mega__panel { padding: 24px 22px 0; }
+  .mega__foot { margin: 0 -22px; padding: 12px 22px; }
+  .mega__grid { gap: 20px; }
+  .mega__grid--services { grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); }
+  .mega__desc { display: none; }   /* labels only once the columns get narrow */
+
+  /* the panel takes the bar's own narrow gutters, not the sections' 102px */
+  .mega { padding-inline: calc(var(--shell-inset) + clamp(14px, 4vw, 102px)); }
+}
+
+/* the side card is the one thing the narrow Industries panel can spare, and
+   the trial tag is repeated by the card and the foot of the Hire panel */
+@media (max-width: 1000px) {
+  .svc { grid-template-columns: 212px minmax(0, 1fr); }
+  .svc--ind { grid-template-columns: minmax(0, 1fr); }
+  .svc--ind .svc__side { display: none; }
+  .svc__tab-go { display: none; }
+  .svc__tab-label { white-space: normal; }
+  .svc__grid--ways .mega__tag { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega, .drop, .nav-item__toggle svg, .nav-links .mega__card, .mega__card-go { transition-duration: 0.01ms; }
+}
+
 /* ── "Let's Talk" — Figma "Buttons / 05", Default → Variant2 ──
    One smart-animate between the two variants: the 4px dot slides 17px right
    and inflates into the 48px disc while its fill goes #383636 → #f2f2f2, the
@@ -515,7 +1196,9 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
      icon's 3em dragged it ~25px right of the "L". Aligning the item itself
      sidesteps the specificity fight without re-ordering either rule. */
   align-self: flex-start;
-  width: 4.5625em;
+  /* the label plus 2px, whatever it says: the row less its 0.5em gap and
+     3em icon box. Figma's 73px was the same sum for "Let's Talk" */
+  width: calc(100% - 3.5em + 2px);
   height: 1px;
   background: var(--text-color);
   transition: width var(--cta-ease);
@@ -727,16 +1410,17 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
    =========================================================== */
 .hero {
   position: relative;
-  height: 651px;
+  height: 688px;
   overflow: visible;
 }
 
 .hero__copy {
   position: absolute;
   left: 112px;
-  top: 96px;
+  /* 12px above the Figma 96 to make room for .hero__note over the logo rail */
+  top: 84px;
   width: 808px;
-  height: 373px;
+  height: 396px;
 }
 
 .hero__bar {
@@ -782,6 +1466,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 .hero__stats {
   display: flex;
+  gap: 40px;
   align-items: center;
   line-height: 1.5;
 }
@@ -789,16 +1474,8 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 .hero__stat {
   display: flex;
   flex-direction: column;
-  gap: 20.102px;
+  gap: 4px;
   align-items: flex-start;
-}
-
-.hero__stat:first-child {
-  width: 113px;
-}
-
-.hero__stat:last-child {
-  width: 151px;
 }
 
 .hero__stat b {
@@ -811,7 +1488,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 }
 
 .hero__stat span {
-  width: 232px;
+  white-space: nowrap;
   font-family: var(--font-jakarta);
   font-size: 14px;
   font-weight: 500;
@@ -821,8 +1498,16 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 .hero__btn {
   position: absolute;
   left: 42px;
-  top: 325px;
-  width: 208px;
+  top: 320px;
+}
+
+.hero__note {
+  position: absolute;
+  left: 42px;
+  top: 378px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--sub-text-color);
 }
 
 /* Hero media — anchored to the right edge so it rides the panel instead of
@@ -866,6 +1551,16 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   overflow: hidden;
   background: #fff;
 }
+
+.hero__card-front:focus-visible,
+.hero__tag:focus-visible,
+.hero__salesforce:focus-visible {
+  outline: 3px solid var(--primary-ink);
+  outline-offset: 3px;
+}
+
+.hero__card-front .hero__play span { transition: background 0.2s ease; }
+.hero__card-front:hover .hero__play span { background: rgba(255, 255, 255, 0.65); }
 
 .hero__card-front > img {
   position: absolute;
@@ -934,7 +1629,13 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   line-height: normal;
   color: #fff;
   white-space: nowrap;
+  /* .hero__tags covers the video card and ignores the pointer; the chips
+     themselves are links, so they take it back */
+  pointer-events: auto;
+  transition: background 0.2s ease;
 }
+
+.hero__tag:hover { background: var(--primary-color); }
 
 .hero__tag--staff {
   position: absolute;
@@ -965,14 +1666,126 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   height: 77.582px;
 }
 
+.hero__salesforce img { width: 100%; height: 100%; }
+
+/* Between the phone stack (<=768) and ~1180 the 603px copy and the 428px media
+   do not both fit, and the text ran under the video card. The copy flows as a
+   narrower column and the media scales as one piece from its right edge. */
+@media (min-width: 769px) and (max-width: 1180px) {
+  .hero__copy {
+    left: 5vw;
+    top: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-items: flex-start;
+    width: auto;
+    height: auto;
+    padding-left: 28px;
+  }
+
+  .hero__text {
+    position: static;
+    width: auto;
+  }
+
+  .hero__title { font-size: clamp(38px, 4.8vw, 58px); }
+  .hero__desc { width: 45vw; }
+  .hero__stats { gap: 24px; }
+
+  .hero__btn {
+    position: relative;
+    left: 0;
+    top: 0;
+  }
+
+  .hero__note {
+    position: static;
+    margin-top: -12px;
+  }
+
+  .hero__media {
+    transform: scale(0.85);
+    transform-origin: right center;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .hero__stats { gap: 18px; }
+  .hero__stat span { font-size: 12px; }
+  .hero__media { transform: scale(0.66); }
+}
+
+/* ---------- Company video lightbox ---------- */
+.video-box {
+  width: min(960px, calc(100vw - 32px), calc((100vh - 140px) * 16 / 9));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.video-box::backdrop { background: rgba(24, 22, 22, 0.82); }
+
+.video-box__frame {
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-box__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-box__close {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 8px auto;
+  padding: 10px;
+  color: #fff;
+}
+
+.video-box__link {
+  display: table;
+  margin: 12px auto 0;
+  font-size: 14px;
+  color: #fff;
+  text-decoration: underline;
+}
+
+.video-box__close:focus-visible,
+.video-box__link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
 /* ===========================================================
    Brand logo slider
    =========================================================== */
+.brands__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 510px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--sub-text-color);
+}
+
 .brands {
   position: absolute;
   left: 0;
   right: 0;
-  top: 511px;
+  top: 548px;
   z-index: 5;
   height: 108px;
   /* overflow: hidden; */
@@ -984,17 +1797,18 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   gap: 28px;
   width: max-content;
   padding-left: 13px;
-  animation: brand-scroll 36s linear infinite;
+  animation: brand-scroll 62s linear infinite;
 }
 
-.brands:hover .brands__track {
+.brands:hover .brands__track,
+.brands:focus-within .brands__track {
   animation-play-state: paused;
 }
 
 @keyframes brand-scroll {
   from { transform: translateX(0); }
-  /* one full set: 7 cards + 7 gaps, so the second set lands where the first began */
-  to   { transform: translateX(calc(-1 * (261px * 7 + 28px * 7))); }
+  /* one full set: 12 cards + 12 gaps, so the second set lands where the first began */
+  to   { transform: translateX(calc(-1 * (261px * 12 + 28px * 12))); }
 }
 
 .brand {
@@ -1020,8 +1834,8 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 /* ---------- Client logos ----------
    Centred in the card rather than placed on the Figma offsets above; each
-   gets its own height because the marks run from a square tile (Horsed) to
-   a long wordmark (Fast2SMS), and one shared height made them look uneven. */
+   gets its own height because the marks run from a tall lockup (Lightfoot) to
+   a long wordmark (Contents.com), and one shared height made them look uneven. */
 .brand--logo {
   display: flex;
   align-items: center;
@@ -1038,13 +1852,37 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   -webkit-user-drag: none;
 }
 
-.brand--aztute img { height: 52px; }
-.brand--map img    { height: 54px; }
-.brand--cmw img    { height: 46px; }
-.brand--horsed img { height: 66px; border-radius: 6px; }
-.brand--oridos img { height: 38px; }
-.brand--sploot img { height: 36px; }
-.brand--f2s img    { height: 50px; }
+.brand--walmart img   { height: 34px; }
+.brand--cw img        { height: 48px; }
+.brand--argos img     { height: 44px; }
+.brand--aztute img    { height: 52px; }
+.brand--contents img  { height: 27px; }
+.brand--kpi6 img      { height: 50px; }
+.brand--cmw img       { height: 46px; }
+.brand--litho img     { height: 48px; }
+.brand--lightfoot img { height: 72px; }
+.brand--colab img     { height: 60px; }
+.brand--map img       { height: 54px; }
+
+.brand--logo { transition: box-shadow 0.2s ease; }
+.brand--logo:hover { box-shadow: 0 20px 50px 0 rgba(49, 49, 49, 0.14); }
+
+.brand--logo:focus-visible {
+  outline: 3px solid var(--primary-ink);
+  outline-offset: 3px;
+}
+
+/* a client name set in type, where the client publishes no usable logo */
+.brand__name {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text-color);
+  white-space: nowrap;
+}
+
+.brand--argos { gap: 12px; }
+.brand--argos .brand__name { color: #0e1f3e; }
 
 /* ===========================================================
    Our Services
@@ -1852,7 +2690,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
    =========================================================== */
 .case-sec {
   position: relative;
-  height: 1013px;
+  padding-bottom: 72px;
 }
 
 .case-sec__head {
@@ -1878,26 +2716,66 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   font-weight: 400;
   line-height: 1.2;
   color: var(--sub-text-color);
-  white-space: nowrap;
 }
 
 .case-sec__main {
-  position: absolute;
-  left: var(--shell-gutter);
-  right: var(--shell-gutter);
-  top: 223px;
+  position: relative;
+  margin: 0 var(--shell-gutter);
+  padding-top: 223px;
   display: flex;
   flex-direction: column;
   gap: 28px;
   align-items: center;
-  height: 734px;
 }
+
+.case-nav {
+  position: absolute;
+  right: 0;
+  top: 91px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.case-nav__count {
+  margin-right: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--sub-text-color);
+  white-space: nowrap;
+}
+
+.case-nav .arrow-btn:focus-visible,
+.case-slides:focus-visible,
+.case-feature__watch:focus-visible {
+  outline: 3px solid var(--primary-ink);
+  outline-offset: 2px;
+}
+
+.case-nav .arrow-btn[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+
+.case-slides {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 24px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.case-slides::-webkit-scrollbar { display: none; }
 
 .case-feature {
   position: relative;
-  flex: 0 0 auto;
-  width: 100%;
+  flex: 0 0 100%;
+  /* or a slide's own content can hold it wider than the rail */
+  min-width: 0;
   height: 428px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .case-feature__media {
@@ -1943,15 +2821,17 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   position: absolute;
   inset: 0;
   border-radius: 12px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.4) 100%);
 }
 
 .case-feature__chips {
   position: absolute;
   left: 22px;
-  top: 329.23px;
+  right: 12px;
+  bottom: 22px;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 }
@@ -1976,11 +2856,12 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 .case-feature__info {
   position: absolute;
   left: 536px;
+  right: 0;
   top: 19px;
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  width: 504px;
+  max-width: 504px;
 }
 
 .case-feature__bar {
@@ -2029,15 +2910,27 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 }
 
 .case-feature__desc {
-  width: 486px;
+  max-width: 486px;
   font-size: 18px;
   font-weight: 400;
   line-height: 1.2;
   color: var(--sub-text-color);
 }
 
-.case-feature__btn {
-  width: 159px;
+.case-feature__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  align-items: center;
+}
+
+.case-feature__watch {
+  padding: 10px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--primary-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* 92px = the 1040 - 948 inset the rule had in Figma, kept as the panel grows */
@@ -2081,8 +2974,8 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   top: 0;
   width: 100%;
   height: 248px;
-  -webkit-mask-image: var(--case-art);
-  mask-image: var(--case-art);
+  -webkit-mask-image: var(--case-mask, var(--case-art));
+  mask-image: var(--case-mask, var(--case-art));
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -2118,6 +3011,13 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   opacity: 0;
   transition: opacity 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
+
+/* the title sits on the picture, so part of the hover scrim stays on at rest */
+.case-card__img::after { opacity: 0.7; }
+
+/* a plain picture: the notch comes from --case-mask, so it can crop to fit */
+.case-card--photo .case-card__img::before { background-size: cover; }
+.case-card--photo:not(:hover):not(:focus-visible) .case-card__img::after { opacity: 0.25; }
 
 .case-card:hover .case-card__img::before,
 .case-card:focus-visible .case-card__img::before {
@@ -2188,6 +3088,51 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   line-height: 1.12;
   color: #fff;
   text-transform: uppercase;
+}
+
+/* the slide's copy and picture share what the fixed 511 + 504 no longer fits */
+@media (min-width: 769px) and (max-width: 1260px) {
+  .home .case-sec__main { margin: 0 clamp(36px, 6vw, 102px); }
+  .home .case-sec__head { left: clamp(36px, 6vw, 102px); width: calc(94% - 300px); }
+  .home .case-sec__lede { width: 100%; font-size: 19px; }
+
+  .home .case-feature {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    height: auto;
+  }
+
+  .home .case-feature__media {
+    position: relative;
+    flex: 0 0 47%;
+    height: auto;
+    aspect-ratio: 511 / 406;
+  }
+
+  .home .case-feature__plate { width: 74%; height: 82%; }
+
+  .home .case-feature__shot {
+    left: 3.3%;
+    top: 4.4%;
+    width: 96.7%;
+    height: 95.6%;
+  }
+
+  .home .case-feature__chips { left: 14px; bottom: 14px; gap: 6px; }
+  .home .case-feature__chips span { padding: 7px 12px; font-size: 12px; }
+
+  .home .case-feature__info {
+    position: static;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .home .case-feature__title { font-size: 24px; }
+  .home .case-feature__sub { font-size: 16px; }
+  .home .case-feature__desc { font-size: 16px; }
+  .home .case-cards { gap: 32px; }
+  .home .case-card__body p { font-size: 17px; }
 }
 
 /* ===========================================================
@@ -6449,6 +7394,15 @@ body.is-menu-open .talk-tab {
   object-fit: cover;
   max-width: none;
   pointer-events: none;
+}
+
+/* the sign hangs from the top edge, straight through the menu row. Fade the
+   rods in just under the bar, as the mobile layout already does */
+@media (min-width: 769px) {
+  .jd-board__bg {
+    -webkit-mask-image: linear-gradient(180deg, transparent 70px, #000 92px);
+            mask-image: linear-gradient(180deg, transparent 70px, #000 92px);
+  }
 }
 
 /* the -0.32px is Figma's own centring offset, kept so the badge,
@@ -11380,6 +12334,7 @@ body.is-apply-open {
 /* the drawer is built into every page; this is what keeps it out
    of the desktop render */
 .m-nav { display: none; }
+.m-bar-cta { display: none; }
 .lt-form__close { display: none; }
 
 @media (max-width: 768px) {
@@ -11420,6 +12375,32 @@ body.is-apply-open {
 
   .nav-burger::before { top: 15px; }
   .nav-burger::after { top: 26px; }
+
+  /* copy doc §7: Logo · [Book a Call] · burger. margin-left:auto keeps it on the
+     burger's side whatever the bar's own justify-content is */
+  .m-bar-cta {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    height: 34px;
+    margin-left: auto;
+    margin-right: 6px;
+    padding: 0 16px;
+    border-radius: 100px;
+    background: var(--primary-color);
+    font-family: var(--font-poppins);
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    transition: background-color 0.2s ease;
+  }
+
+  .m-bar-cta:active { background: var(--primary-ink); }
+}
+
+/* mark, wordmark, button and burger do not all fit a small phone */
+@media (max-width: 379px) {
+  .navbar .logo__text { display: none; }
 }
 
 /* ===========================================================
@@ -11675,7 +12656,7 @@ body.is-apply-open {
      full bleed, so the gutter lives on the two blocks above it rather
      than on the section. */
   /* 32px is the room the design leaves under the logo rail - on desktop it
-     falls out of the arithmetic (651 tall, rail parked at 511 + 108). Once the
+     falls out of the arithmetic (688 tall, rail parked at 548 + 108). Once the
      rail returns to the flow as the last row it becomes the hero's own bottom
      padding, or the strip butts straight into the white Services block. */
   .home .hero {
@@ -11710,7 +12691,7 @@ body.is-apply-open {
 
   .home .hero__text {
     position: static;
-    width: auto;
+    width: 100%;
     gap: 14px;
   }
 
@@ -11723,16 +12704,17 @@ body.is-apply-open {
     line-height: 1.4;
   }
 
-  .home .hero__stats { gap: 24px; }
+  .home .hero__stats { gap: clamp(12px, 4vw, 24px); }
 
-  .home .hero__stat,
-  .home .hero__stat:first-child,
-  .home .hero__stat:last-child {
-    width: auto;
-    gap: 2px;
+  .home .hero__stat { gap: 2px; }
+
+  /* three labels share a phone's width, so they wrap to two lines rather
+     than push the copy past the gutter */
+  .home .hero__stat span {
+    font-size: clamp(12px, 3vw, 14px);
+    line-height: 1.3;
+    white-space: normal;
   }
-
-  .home .hero__stat span { width: auto; }
 
   .home .hero__stat b { font-size: clamp(22px, 6vw, 28px); }
 
@@ -11743,9 +12725,14 @@ body.is-apply-open {
     position: relative;
     left: 0;
     top: 0;
-    width: 208px;
     max-width: 100%;
     height: 48px;
+  }
+
+  /* pulled up out of the column's 26px gap: it captions the button */
+  .home .hero__note {
+    position: static;
+    margin-top: -14px;
   }
 
   /* The media block keeps its 428x388 composition, re-expressed as
@@ -11831,6 +12818,12 @@ body.is-apply-open {
   /* ---------- Brand rail ----------
      Back into the flow as the hero's last row; the card size is left alone
      because every logo inside is placed on a 261x108 coordinate. */
+  .home .brands__title {
+    position: static;
+    margin: 6px var(--shell-gutter) -8px;
+    font-size: 14px;
+  }
+
   .home .brands {
     position: relative;
     left: auto;
@@ -12109,11 +13102,33 @@ body.is-apply-open {
 
   .home .case-sec__main {
     position: static;
-    height: auto;
     align-items: stretch;
     gap: 24px;
+    margin: 0;
     padding: 0 var(--shell-gutter);
   }
+
+  /* swipe leads here, so the arrows shrink and sit under the slide */
+  .home .case-nav {
+    position: static;
+    order: 1;
+    justify-content: flex-end;
+  }
+
+  .home .case-nav__count { margin-right: auto; font-size: 16px; }
+
+  .home .case-nav .arrow-btn { width: 48px; height: 48px; }
+
+  .home .case-nav .arrow-btn img {
+    left: 12px;
+    top: 12px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .home .case-sec__rule { order: 2; }
+  .home .case-cards { order: 3; }
+  .home .case-sec__all { order: 4; align-self: center; }
 
   .home .case-feature {
     display: flex;
@@ -12145,7 +13160,6 @@ body.is-apply-open {
 
   .home .case-feature__chips {
     left: 4.3%;
-    top: auto;
     bottom: 4%;
     gap: 6px;
   }
@@ -12157,7 +13171,7 @@ body.is-apply-open {
 
   .home .case-feature__info {
     position: static;
-    width: auto;
+    max-width: none;
   }
 
   .home .case-feature__title { font-size: clamp(22px, 5.8vw, 28px); }
@@ -12165,11 +13179,6 @@ body.is-apply-open {
   .home .case-feature__desc {
     width: auto;
     font-size: clamp(15px, 4vw, 18px);
-  }
-
-  .home .case-feature__btn {
-    width: 159px;
-    height: 48px;
   }
 
   .home .case-sec__rule { width: 100%; }
@@ -12654,20 +13663,16 @@ body.is-apply-open {
 
   .m-nav.is-open .m-nav__scrim { opacity: 1; }
 
+  /* copy doc §7: the menu opens full screen. Head and foot stay put; only
+     the section list between them scrolls. */
   .m-nav__panel {
     position: absolute;
-    right: 0;
-    top: 0;
-    bottom: 0;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    width: min(86vw, 360px);
-    padding: 14px 22px 28px;
+    width: 100%;
     background: #fff;
-    box-shadow: -18px 0 48px rgba(0, 0, 0, 0.18);
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    overflow: hidden;
     transform: translateX(100%);
     transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
@@ -12676,10 +13681,13 @@ body.is-apply-open {
 
   .m-nav__head {
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    min-height: 48px;
+    min-height: 64px;
+    padding: 8px 20px;
+    border-bottom: 1px solid #efefef;
   }
 
   .m-nav__close {
@@ -12697,7 +13705,7 @@ body.is-apply-open {
 
   .m-nav__close:hover,
   .m-nav__close:focus-visible {
-    background: #f4f4f4;
+    background: var(--shell-bg);
     color: var(--primary-color);
   }
 
@@ -12709,59 +13717,165 @@ body.is-apply-open {
   }
 
   .m-nav__links {
-    display: flex;
-    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 4px 20px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     font-family: var(--font-poppins);
   }
 
-  .m-nav__links a {
+  .m-nav__sec { border-bottom: 1px solid #efefef; }
+
+  .m-nav__toggle {
     display: flex;
     align-items: center;
-    min-height: 48px;
-    border-bottom: 1px solid #efefef;
-    font-size: clamp(16px, 4.6vw, 19px);
+    justify-content: space-between;
+    width: 100%;
+    min-height: 56px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 17px;
     font-weight: 500;
+    color: var(--text-color);
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .m-nav__toggle svg {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    padding: 9px;
+    border-radius: 50%;
+    background: var(--shell-bg);
+    color: var(--sub-text-color);
+    transition: transform 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .m-nav__sec.is-open .m-nav__toggle,
+  .m-nav__toggle[aria-current="page"] { color: var(--primary-color); }
+
+  .m-nav__sec.is-open .m-nav__toggle svg {
+    transform: rotate(180deg);
+    background: var(--primary-color);
+    color: #fff;
+  }
+
+  .m-nav__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .m-nav__sec.is-open .m-nav__body { grid-template-rows: 1fr; }
+
+  .m-nav__body-in {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s linear 0.35s;
+  }
+
+  .m-nav__sec.is-open .m-nav__body-in {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .m-nav__all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary-color);
+  }
+
+  .m-nav__all::after { content: '\2192'; margin-left: 6px; }
+
+  .m-nav__group { padding-bottom: 12px; }
+
+  .m-nav__sub {
+    margin: 4px 0 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9a9a9a;
+  }
+
+  .m-nav__group ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    column-gap: 16px;
+    list-style: none;
+  }
+
+  .m-nav__item {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 0;
+    font-size: 14.5px;
+    line-height: 1.3;
     color: var(--text-color);
     transition: color 0.2s ease;
   }
 
-  .m-nav__links a:active { color: var(--primary-color); }
-
-  /* menu.js marks the page the reader is already on — the list is long
-     enough that "you are here" is worth saying */
-  .m-nav__links a[aria-current="page"] {
-    color: var(--primary-color);
-    font-weight: 600;
-  }
+  .m-nav__item:active,
+  .m-nav__item[aria-current="page"] { color: var(--primary-color); }
 
   .m-nav__foot {
     display: flex;
+    flex: 0 0 auto;
     flex-direction: column;
-    gap: 22px;
-    align-items: flex-start;
-    margin-top: auto;
+    gap: 14px;
+    padding: 16px 20px calc(18px + env(safe-area-inset-bottom));
+    border-top: 1px solid #efefef;
+    background: #fff;
+    box-shadow: 0 -12px 24px -18px rgba(56, 54, 54, 0.35);
   }
 
-  .m-nav__cta {
-    width: 100%;
-    max-width: 260px;
-    height: 48px;
+  .m-nav__btns {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
   }
 
-  .m-nav__socials {
+  .m-nav__cta { width: 100%; height: 48px; }
+
+  .m-nav__hire {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 18px;
+    border: 1.5px solid var(--text-color);
+    border-radius: 100px;
     font-family: var(--font-poppins);
     font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    white-space: nowrap;
+  }
+
+  .m-nav__hire:active { border-color: var(--primary-color); color: var(--primary-color); }
+
+  .m-nav__reach {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    font-family: var(--font-poppins);
+    font-size: 13px;
     color: var(--sub-text-color);
   }
 
-  .m-nav__socials a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-  }
+  .m-nav__reach a { display: flex; align-items: center; min-height: 32px; }
 
   /* the panel is the scroller while it is open; the page behind holds
      its position */
@@ -12812,7 +13926,9 @@ body.is-apply-open {
 
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
   .m-nav__panel,
-  .m-nav__scrim { transition-duration: 0.01ms; }
+  .m-nav__scrim,
+  .m-nav__body,
+  .m-nav__toggle svg { transition-duration: 0.01ms; }
 }
 
 /* ===========================================================
