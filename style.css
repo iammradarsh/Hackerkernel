@@ -1859,7 +1859,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   -webkit-user-drag: none;
 }
 
-.brand--walmart img   { height: 34px; }
+.brand--walmart img   { height: 36px; max-width: 224px; }
 .brand--cw img        { height: 48px; }
 .brand--argos img     { height: 44px; }
 .brand--aztute img    { height: 52px; }
