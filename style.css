@@ -2278,6 +2278,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 .svc-card.is-active .svc-card__chips span:nth-child(2) { transition-delay: 55ms; }
 .svc-card.is-active .svc-card__chips span:nth-child(3) { transition-delay: 110ms; }
+.svc-card.is-active .svc-card__chips span:nth-child(4) { transition-delay: 165ms; }
 
 /* Touch: hand the rail to the platform. Native momentum plus scroll-snap beats
    any hand-rolled drag, so the track's transform steps aside and the viewport
@@ -2311,7 +2312,8 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   .services__arrows .arrow-btn img { transition-duration: 0.01ms; }
 
   .svc-card.is-active .svc-card__chips span:nth-child(2),
-  .svc-card.is-active .svc-card__chips span:nth-child(3) { transition-delay: 0s; }
+  .svc-card.is-active .svc-card__chips span:nth-child(3),
+  .svc-card.is-active .svc-card__chips span:nth-child(4) { transition-delay: 0s; }
 }
 
 /* ===========================================================
