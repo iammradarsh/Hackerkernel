@@ -6,7 +6,7 @@
 <radialGradient id="paint0_radial_4006_21121" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(173 132) rotate(-90) scale(132 346)">
 <stop stop-color="#ED313A"/>
 <stop offset="0.5" stop-color="#FFC966"/>
-<stop offset="1" stop-color="white"/>
+<stop offset="1" stop-color="#FFC966" stop-opacity="0"/>
 </radialGradient>
 </defs>
 </svg>

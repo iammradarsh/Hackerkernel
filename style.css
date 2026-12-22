@@ -47,6 +47,9 @@
 }
 
 :root {
+  /* light-only design: also keeps form controls and scrollbars light, and
+     with the <meta name="color-scheme"> opts out of Chrome's Auto Dark Mode */
+  color-scheme: only light;
   --primary-color: #ed313a;
   /* the brand red only reaches 4.12:1 on white, so it fails WCAG 1.4.3 the
      moment it carries body-sized text. This darker cast is the same hue at
