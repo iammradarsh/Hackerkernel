@@ -1803,8 +1803,8 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   gap: 28px;
   width: max-content;
   padding-left: 13px;
-  /* 41s for 8 cards keeps the old pace of 62s for 12 */
-  animation: brand-scroll 41s linear infinite;
+  /* 52s for 10 cards keeps the old pace of 62s for 12 */
+  animation: brand-scroll 52s linear infinite;
 }
 
 .brands:hover .brands__track,
@@ -1814,8 +1814,8 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 @keyframes brand-scroll {
   from { transform: translateX(0); }
-  /* one full set: 8 cards + 8 gaps, so the second set lands where the first began */
-  to   { transform: translateX(calc(-1 * (261px * 8 + 28px * 8))); }
+  /* one full set: 10 cards + 10 gaps, so the second set lands where the first began */
+  to   { transform: translateX(calc(-1 * (261px * 10 + 28px * 10))); }
 }
 
 .brand {
