@@ -1923,6 +1923,53 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   white-space: nowrap;
 }
 
+/* Nargoyle publishes no logo, so its name is set as a two-line lockup
+   rather than a line of body text: a tracked, bold name over a small,
+   widely spaced descriptor between hairlines. Type only, no invented mark. */
+.brand__word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #1d2a3f;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.brand__word-main {
+  font-family: var(--font-poppins);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  /* the tracking also trails the last letter; pull it back to centre */
+  margin-right: -0.16em;
+}
+
+.brand__word-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-poppins);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.42em;
+  color: #6b7486;
+}
+
+.brand__word-sub::before,
+.brand__word-sub::after {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.brand__word-sub::after { margin-left: -0.42em; }
+
 .brand--argos { gap: 12px; }
 .brand--argos .brand__name { color: #0e1f3e; }
 
