@@ -827,9 +827,14 @@
         if (!item.contains(e.relatedTarget)) close(item);
       });
 
-      /* a panel link that opens the drawer (Company › Contact) closes the menu */
-      Array.prototype.forEach.call(item.querySelectorAll('[data-talk]'), function (btn) {
-        btn.addEventListener('click', function () { close(item); });
+      /* Any link in a panel closes the menu: an in-page jump (or the talk
+         drawer) would otherwise leave the panel open over the place the
+         reader just went to. Hovering the label again reopens it. */
+      Array.prototype.forEach.call(item.querySelectorAll('.mega a, .drop a, [data-talk]'), function (link) {
+        link.addEventListener('click', function () {
+          window.clearTimeout(timer);
+          close(item);
+        });
       });
     });
 
@@ -840,9 +845,24 @@
       t.focus();
     });
 
-    document.addEventListener('click', function (e) {
+    /* Outside press closes. pointerdown, not click: iOS/iPadOS Safari never
+       dispatches a click for a tap on a plain, non-interactive area, so a
+       click listener on document left the menu stuck open on tablets. */
+    document.addEventListener('pointerdown', function (e) {
       if (current && !current.contains(e.target)) close(current);
+    }, true);
+
+    /* the panels are fixed under the bar; scrolling the page away, or the
+       window shrinking to the burger, should not leave one behind */
+    var lastY = window.scrollY;
+    window.addEventListener('scroll', function () {
+      if (current && Math.abs(window.scrollY - lastY) > 80) close(current);
+      if (!current) lastY = window.scrollY;
+    }, { passive: true });
+    window.addEventListener('resize', function () {
+      if (current && window.innerWidth <= 1024) close(current);
     });
+    window.addEventListener('blur', function () { if (current) close(current); });
   })();
 
   /* ---------- Services and Hire menus: group tabs ----------

@@ -1,4 +1,4 @@
-/* HackerKernel — shared mobile navigation (≤768px).
+/* HackerKernel — shared mobile and tablet navigation (≤1024px).
 
    One component for every page. The drawer and the burger that opens it are
    built here rather than pasted into thirteen documents, so there is exactly
@@ -276,6 +276,6 @@
   /* rotating to a desktop width with the drawer open would strand the scroll
      lock on a body that no longer has a panel over it */
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 768) setOpen(false, false);
+    if (window.innerWidth > 1024) setOpen(false, false);
   });
 })();

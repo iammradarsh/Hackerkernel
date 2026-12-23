@@ -579,6 +579,13 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   transition-delay: 0s;
 }
 
+/* .mega is a full-width fixed strip; only the panel in it is the menu. If
+   the strip took the pointer, clicking or hovering the empty page beside the
+   panel counted as "inside" and the menu never closed. The 8px between the
+   label and the panel is crossed inside the 150ms close delay. */
+.nav-item.is-open .mega { pointer-events: none; }
+.nav-item.is-open .mega__panel { pointer-events: auto; }
+
 .mega__panel,
 .drop__panel {
   width: 100%;
@@ -1106,7 +1113,6 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   .nav-item { padding: 0 9px; }
   .nav-item--menu { padding-right: 4px; }
 }
-@media (min-width: 769px) and (max-width: 900px) { .navbar .logo__text { display: none; } }
 
 /* the page the reader is on, and the menu it sits under */
 .nav-item.is-current > .nav-item__link { color: var(--primary-ink); font-weight: 500; }
@@ -2156,8 +2162,9 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   transition: color 0.25s ease, border-color 0.25s ease;
 }
 
-/* each service carries a thin line icon in a soft red tile; on hover the
-   tile fills red, tilts a touch and the icon turns white */
+/* each service carries a thin line icon in a soft red tile. On hover the
+   tile turns white (a hairline ring and a soft shadow keep it visible on
+   the white panel), the icon stays red and the tile tilts a touch. */
 .svx__ico {
   display: grid;
   flex: none;
@@ -2167,7 +2174,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   border-radius: 12px;
   background: #fff2f2;
   color: var(--primary-color);
-  transition: background-color 0.3s ease, color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .svx__ico svg {
@@ -2197,8 +2204,9 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 .svx__list a:hover .svx__ico,
 .svx__list a:focus-visible .svx__ico {
-  background: var(--primary-color);
-  color: #fff;
+  background: #fff;
+  color: var(--primary-color);
+  box-shadow: inset 0 0 0 1px rgba(237, 49, 58, 0.22), 0 8px 18px -10px rgba(237, 49, 58, 0.55);
   transform: rotate(-6deg);
 }
 
@@ -13697,7 +13705,9 @@ body.is-apply-open {
 .m-bar-cta { display: none; }
 .lt-form__close { display: none; }
 
-@media (max-width: 768px) {
+/* 1024, not 768: between the two the five links, the wordmark and
+   "Book a Call" do not fit on one row, so tablets get the burger too */
+@media (max-width: 1024px) {
 
   /* Both desktop navigations stand down. The inline link row has no room
      beside the wordmark, and the split-panel overlay is a 57.8% / 42.2%
@@ -14951,7 +14961,54 @@ body.is-apply-open {
     padding: 0 24px;
   }
 
-  /* ---------- Mobile navigation drawer ---------- */
+  /* ---------- Stacking: content over decoration ----------
+     Several sections carry an absolutely positioned decorative layer - the
+     box-line grid and its white vignette, the world map, the corner mesh.
+     On desktop the content out-paints them simply by being absolutely
+     positioned itself and later in the DOM. Returning that content to the
+     flow drops it into the block layer, i.e. *behind* the decoration, which
+     is what washed the AI copy out to near-white. Lifting each content
+     block back over its decoration is the whole fix.
+
+     Last in the file on purpose: these same blocks are set `position:
+     static` further up, and this has to be the declaration that wins. */
+  .home .services__head,
+  .home .services__index,
+  .home .services__rule,
+  .home .services .svx,
+  .home .ai-sec__top,
+  .home .sf-sec .ai-sec__top,
+  .home .ai-sec__bottom,
+  .home .sf-sec .ai-sec__bottom,
+  .home .sf-diagram,
+  .home .ind-sec__head,
+  .home .ind-sec__viewport,
+  .home .test-sec__head,
+  .home .test-vids,
+  .home .test-sec__rule,
+  .home .reviews,
+  .home .proc-sec__head,
+  .home .proc-sec__stage,
+  .home .footer__inner {
+    position: relative;
+    z-index: 1;
+
+    /* every one of these blocks is absolutely positioned on desktop and
+       carries Figma offsets. `relative` keeps honouring them - left:102px
+       would push the whole use-case row a third of the way off the panel -
+       so the offsets are cleared in the same breath as the lift. */
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+}
+
+/* ---------- Mobile navigation drawer (phones and tablets, <=1024px) ----------
+   Unscoped: menu.js builds the same drawer into every page. It used to live
+   in the home page's 768 query; tablets get the burger too now, because the
+   desktop link row only fit 769-1024 by hiding the wordmark and the CTA. */
+@media (max-width: 1024px) {
   .m-nav {
     display: block;
     position: fixed;
@@ -15197,51 +15254,19 @@ body.is-apply-open {
   /* the panel is the scroller while it is open; the page behind holds
      its position */
   body.is-mnav-open { overflow: hidden; }
+}
 
-  /* ---------- Stacking: content over decoration ----------
-     Several sections carry an absolutely positioned decorative layer - the
-     box-line grid and its white vignette, the world map, the corner mesh.
-     On desktop the content out-paints them simply by being absolutely
-     positioned itself and later in the DOM. Returning that content to the
-     flow drops it into the block layer, i.e. *behind* the decoration, which
-     is what washed the AI copy out to near-white. Lifting each content
-     block back over its decoration is the whole fix.
-
-     Last in the file on purpose: these same blocks are set `position:
-     static` further up, and this has to be the declaration that wins. */
-  .home .services__head,
-  .home .services__index,
-  .home .services__rule,
-  .home .services .svx,
-  .home .ai-sec__top,
-  .home .sf-sec .ai-sec__top,
-  .home .ai-sec__bottom,
-  .home .sf-sec .ai-sec__bottom,
-  .home .sf-diagram,
-  .home .ind-sec__head,
-  .home .ind-sec__viewport,
-  .home .test-sec__head,
-  .home .test-vids,
-  .home .test-sec__rule,
-  .home .reviews,
-  .home .proc-sec__head,
-  .home .proc-sec__stage,
-  .home .footer__inner {
-    position: relative;
-    z-index: 1;
-
-    /* every one of these blocks is absolutely positioned on desktop and
-       carries Figma offsets. `relative` keeps honouring them - left:102px
-       would push the whole use-case row a third of the way off the panel -
-       so the offsets are cleared in the same breath as the lift. */
+/* on a tablet the drawer is a side sheet over the scrimmed page, not a
+   full screen: 100% of a 1024 window is a lot of white for one list */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .m-nav__panel {
     left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
+    width: min(440px, 100%);
+    box-shadow: -30px 0 60px -30px rgba(24, 22, 22, 0.35);
   }
 }
 
-@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
   .m-nav__panel,
   .m-nav__scrim,
   .m-nav__body,
