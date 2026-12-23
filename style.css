@@ -1933,9 +1933,45 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   position: relative;
   /* the heading, (02) and rule stay pinned at their Figma spots; the tab
      box flows in below the rule, so the section grows with it */
-  padding: 338px var(--shell-gutter) 88px;
+  padding: 338px var(--shell-gutter) 52px;
   background: #fff;
+  /* above .ai-sec, so the torn edge can hang over its top */
+  z-index: 2;
 }
+
+/* ---------- Services → AI: torn paper ----------
+   The services sheet ends on a ripped edge (white sheet over a paler
+   fibre layer, with a soft shadow) that hangs 30px over the AI section.
+   Under it the AI section opens on the panel grey, fading to white
+   behind its heading, so the gap reads as one sheet laid over another. */
+.paper-tear {
+  position: absolute;
+  left: 0;
+  top: calc(100% - 22px);
+  width: 100%;
+  height: 64px;
+  pointer-events: none;
+  /* blur under the offset, so no shadow creeps above the svg's top edge */
+  filter: drop-shadow(0 8px 4px rgba(56, 54, 54, 0.09));
+}
+
+/* the same rip on the sheet's top edge, over the grey case studies panel:
+   flipped, so its shadow falls upward onto the grey. It is the section's
+   first child, so the corner mesh still paints over it. */
+.paper-tear--top {
+  top: -42px;
+  transform: scaleY(-1);
+}
+
+.paper-tear__sheet { fill: #fff; }
+.paper-tear__fibre { fill: #f7f4f2; }
+
+.services + .ai-sec {
+  background: linear-gradient(var(--shell-bg) 0, #fff 170px);
+}
+
+/* the rip takes up the old empty band, so the AI heading moves up into it */
+.services + .ai-sec .ai-sec__top { top: 26px; }
 
 .services__corner {
   position: absolute;
@@ -14215,8 +14251,13 @@ body.is-apply-open {
     display: flex;
     flex-direction: column;
     gap: 18px;
-    padding: 34px 0 72px;
+    padding: 34px 0 44px;
   }
+
+  /* drawn at 1000px wide, not squeezed to the phone: the shell clips the
+     rest, and the rip keeps the same tooth size it has on desktop */
+  .home .paper-tear { width: 1000px; height: 48px; top: calc(100% - 16px); }
+  .home .paper-tear--top { top: -32px; }
 
   /* 368x272 clears the desktop heading; at this width it would sit on it */
   .home .services__corner {
