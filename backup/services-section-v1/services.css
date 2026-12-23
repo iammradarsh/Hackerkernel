@@ -1,0 +1,506 @@
+/* Backup of the home page "Our Services" section styles, copied from
+   style.css before the redesign (December 2026, working tree on f02c98a).
+   Every rule whose selector names .services or .svc-card, with its media
+   query kept around it. Shared pieces (.sec-head, .sec-badge, .arrow-btn,
+   page variables) stay in style.css and are not repeated here. */
+
+.services {
+  position: relative;
+  height: 737px;
+  background: #fff;
+  /* overflow: hidden; */
+}
+
+.services__corner {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 368.177px;
+  height: 272px;
+  overflow: hidden;
+  filter: drop-shadow(-3.006px 7.514px 5.635px rgba(0, 0, 0, 0.05));
+}
+
+.services__corner img {
+  position: absolute;
+  left: -27.35%;
+  top: 0.3%;
+  width: 127.35%;
+  height: 114.87%;
+  max-width: none;
+}
+
+.services__head {
+  position: absolute;
+  left: 102px;
+  top: 28.23px;
+}
+
+.services__index {
+  position: absolute;
+  right: 127px;
+  top: 233px;
+}
+
+.services__rule {
+  position: absolute;
+  left: var(--shell-gutter);
+  right: var(--shell-gutter);
+  top: 309px;
+  height: 1px;
+  background: #d9d9d9;
+}
+
+.services__slider {
+  position: absolute;
+  left: var(--shell-gutter);
+  right: var(--shell-gutter);
+  top: 338px;
+  height: 352px;
+
+  /* ── Fold-left rail ──
+     The row never translates. Next folds the leftmost open card down to a third
+     of its width and parks it on the left; the cards after it are carried along
+     by the flex row as that width interpolates, so the next one arrives from the
+     right. Three folded strips measure one card, which is why six folds plus one
+     open card come to 1038 — the rail's own three-card width — and the last step
+     lands flush instead of overshooting into empty space.
+
+     Hover is independent of all this and never moves anything, so the highlight
+     cannot slide off the card the pointer is on. Only the arrows change layout. */
+  --svc-pitch: 346px;
+  --svc-fold: calc(var(--svc-pitch) / 3);
+  --svc-dur: 640ms;
+  --svc-ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Depth shading. In the design each card is wrapped in a frame offset by one
+     fold and nested seven deep, so a strip is tinted once for every level it is
+     buried under — darkest on the far left, lightening toward the open card,
+     which stays pure white. The ramp runs between two knobs: --svc-fold-bg is
+     the floor the leftmost strip reaches once the rail is fully folded, and
+     --svc-fold-lift is how far back toward white the shallowest strip climbs,
+     which at 62% puts it on #f0f0f0. The strips stay grey the whole way rather
+     than fading out to white, which is how the design reads. --svc-n and
+     --svc-max are written by the script; --svc-i is each card's own position. */
+  --svc-fold-bg: #e0e0e0;
+  --svc-fold-lift: 62%;
+  --svc-n: 0;
+  --svc-max: 1;
+}
+
+.services__arrows {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.services__arrows .arrow-btn img {
+  transition: opacity var(--svc-dur) var(--svc-ease);
+}
+
+.services__arrows .arrow-btn__live { opacity: 0; }
+
+.services__arrows .arrow-btn.is-live .arrow-btn__idle { opacity: 0; }
+
+.services__arrows .arrow-btn.is-live .arrow-btn__live { opacity: 1; }
+
+.services__arrows .arrow-btn[aria-disabled='true'] { cursor: default; }
+
+.services__viewport {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 108px;
+  /* 244 of card plus room underneath for the focused card's glow, so the
+     clip that hides the off-rail cards does not slice the shadow off */
+  height: 284px;
+  padding-bottom: 40px;
+  /* overflow: hidden; */
+}
+
+.services__track {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+}
+
+.svc-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--svc-w, var(--svc-pitch));
+  height: 244px;
+  background: var(--svc-bg, #fff);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -32px rgba(237, 49, 58, 0);
+  transition: width var(--svc-dur) var(--svc-ease),
+              background-color var(--svc-dur) var(--svc-ease),
+              box-shadow var(--svc-dur) var(--svc-ease);
+}
+
+.svc-card:nth-child(1) { --svc-i: 0; }
+
+.svc-card:nth-child(2) { --svc-i: 1; }
+
+.svc-card:nth-child(3) { --svc-i: 2; }
+
+.svc-card:nth-child(4) { --svc-i: 3; }
+
+.svc-card:nth-child(5) { --svc-i: 4; }
+
+.svc-card:nth-child(6) { --svc-i: 5; }
+
+.svc-card:nth-child(7) { --svc-i: 6; }
+
+.svc-card.is-collapsed {
+  --svc-w: var(--svc-fold);
+  --svc-depth: calc(var(--svc-n) - var(--svc-i));
+  --svc-bg: color-mix(in srgb,
+                      var(--svc-fold-bg)
+                      calc(100% - var(--svc-fold-lift) *
+                           (var(--svc-max) - var(--svc-depth)) / var(--svc-max)),
+                      #fff);
+}
+
+.svc-card.is-collapsed::after { background: #fff; }
+
+.svc-card.is-collapsed .svc-card__tag { opacity: 0; }
+
+.svc-card::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--hairline);
+  transition: background-color var(--svc-dur) var(--svc-ease);
+}
+
+.svc-card.is-active {
+  box-shadow: 0 30px 60px -32px rgba(237, 49, 58, 0.35);
+  z-index: 2;
+}
+
+.svc-card.is-active::after { background: rgba(237, 49, 58, 0.28); }
+
+.svc-card__wave {
+  position: absolute;
+  left: 0;
+  top: 242px;
+  width: 100%;
+  height: 132px;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--svc-dur) var(--svc-ease),
+              opacity var(--svc-dur) var(--svc-ease);
+}
+
+.svc-card.is-active .svc-card__wave {
+  opacity: 1;
+  transform: translate3d(0, -130px, 0);
+}
+
+.svc-card__blob {
+  position: absolute;
+  left: calc(50% - 13.07px);
+  top: 177.03px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 527.039px;
+  height: 451.048px;
+  opacity: 0;
+  transform: translate3d(-50%, 0, 0);
+  transition: transform var(--svc-dur) var(--svc-ease),
+              opacity var(--svc-dur) var(--svc-ease);
+  pointer-events: none;
+}
+
+.svc-card.is-active .svc-card__blob {
+  opacity: 0.14;
+  transform: translate3d(-50%, -104px, 0);
+}
+
+.svc-card__blob img {
+  width: 454.355px;
+  height: 348.582px;
+  max-width: none;
+  transform: rotate(14.47deg);
+}
+
+.svc-card__icon {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 76px;
+  height: 76px;
+  border-radius: 100px;
+  background: #f8f8f8;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--svc-dur) var(--svc-ease),
+              background-color var(--svc-dur) var(--svc-ease),
+              box-shadow var(--svc-dur) var(--svc-ease);
+}
+
+.svc-card.is-active .svc-card__icon {
+  background: #fff;
+  box-shadow: 0 12px 26px -12px rgba(237, 49, 58, 0.45);
+  transform: translate3d(0, -3px, 0) scale(1.05);
+}
+
+.svc-card__icon img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+}
+
+.svc-card__icon img.wide {
+  width: 45px;
+}
+
+.svc-card__tag {
+  position: absolute;
+  right: 17px;
+  top: 48px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.075;
+  color: var(--sub-text-color);
+  text-align: right;
+  white-space: nowrap;
+  transition: color var(--svc-dur) var(--svc-ease),
+              opacity var(--svc-dur) var(--svc-ease);
+}
+
+.svc-card.is-active .svc-card__tag { color: var(--text-color); }
+
+.svc-card__heading {
+  position: absolute;
+  left: 18px;
+  top: 127.33px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-color);
+  white-space: nowrap;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--svc-dur) var(--svc-ease);
+}
+
+.svc-card.is-active .svc-card__heading {
+  transform: translate3d(0, -4px, 0);
+}
+
+.svc-card__chips {
+  position: absolute;
+  left: 18px;
+  top: 208px;
+  display: flex;
+  align-items: center;
+  gap: 5.629px;
+  width: 266.134px;
+}
+
+.svc-card__chips span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7.036px 15.479px;
+  border: 0.704px solid var(--sub-text-color);
+  border-radius: 70.361px;
+  background: #fff;
+  backdrop-filter: blur(7.036px);
+  -webkit-backdrop-filter: blur(7.036px);
+  font-size: 9.851px;
+  font-weight: 600;
+  line-height: 1.075;
+  color: var(--sub-text-color);
+  white-space: nowrap;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--svc-dur) var(--svc-ease),
+              border-color var(--svc-dur) var(--svc-ease),
+              color var(--svc-dur) var(--svc-ease);
+}
+
+.svc-card.is-active .svc-card__chips span {
+  border-color: var(--text-color);
+  color: var(--text-color);
+  transform: translate3d(0, -3px, 0);
+}
+
+.svc-card.is-active .svc-card__chips span:nth-child(2) { transition-delay: 55ms; }
+
+.svc-card.is-active .svc-card__chips span:nth-child(3) { transition-delay: 110ms; }
+
+.svc-card.is-active .svc-card__chips span:nth-child(4) { transition-delay: 165ms; }
+
+@media (hover: none) and (pointer: coarse) {
+  .services__viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .services__viewport::-webkit-scrollbar { display: none; }
+
+  .services__track { transform: none; }
+
+  .svc-card { scroll-snap-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services__track,
+  .svc-card,
+  .svc-card__wave,
+  .svc-card__blob,
+  .svc-card__icon,
+  .svc-card__heading,
+  .svc-card::after,
+  .svc-card__tag,
+  .svc-card__chips span,
+  .services__arrows .arrow-btn img { transition-duration: 0.01ms; }
+
+  .svc-card.is-active .svc-card__chips span:nth-child(2),
+  .svc-card.is-active .svc-card__chips span:nth-child(3),
+  .svc-card.is-active .svc-card__chips span:nth-child(4) { transition-delay: 0s; }
+}
+
+@media (max-width: 768px) {
+  .home .services {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 34px 0 72px;
+  }
+
+  .home .services__corner {
+    width: 150px;
+    height: 111px;
+  }
+
+  .home .services__head {
+    position: static;
+    padding: 0 var(--shell-gutter);
+  }
+
+  .home .services__index {
+    position: static;
+    right: auto;
+    padding: 0 var(--shell-gutter);
+    text-align: right;
+  }
+
+  .home .services__rule {
+    position: static;
+    margin: 0 var(--shell-gutter);
+  }
+
+  .home .services__slider {
+    position: static;
+    height: auto;
+    padding: 0 var(--shell-gutter);
+  }
+
+  .home .services__arrows { display: none; }
+
+  .home .services__viewport {
+    position: static;
+    height: auto;
+    padding-bottom: 0;
+    overflow: visible;
+  }
+
+  .home .services__track {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .home .services__track .svc-card { width: 100%; }
+
+  .home .services__track .svc-card.is-collapsed {
+    --svc-w: 100%;
+    --svc-bg: #fff;
+  }
+
+  .home .services__track .svc-card.is-collapsed .svc-card__tag { opacity: 1; }
+
+  .home .services__track .svc-card::after {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    height: 1px;
+  }
+
+  .home .services__track .svc-card:last-child::after { display: none; }
+
+  .home .services__head,
+  .home .services__index,
+  .home .services__rule,
+  .home .services__slider,
+  .home .ai-sec__top,
+  .home .sf-sec .ai-sec__top,
+  .home .ai-sec__bottom,
+  .home .sf-sec .ai-sec__bottom,
+  .home .sf-diagram,
+  .home .ind-sec__head,
+  .home .ind-sec__viewport,
+  .home .test-sec__head,
+  .home .test-vids,
+  .home .test-sec__rule,
+  .home .reviews,
+  .home .proc-sec__head,
+  .home .proc-sec__stage,
+  .home .footer__inner {
+    position: relative;
+    z-index: 1;
+
+    /* every one of these blocks is absolutely positioned on desktop and
+       carries Figma offsets. `relative` keeps honouring them - left:102px
+       would push the whole use-case row a third of the way off the panel -
+       so the offsets are cleared in the same breath as the lift. */
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+}
+
+@media (min-width: 1441px) {
+  .home .services,
+  .home .ai-sec,
+  .home .case-sec,
+  .home .ind-sec,
+  .home .test-sec,
+  .home .proc-sec,
+  .home .footer {
+    max-width: var(--home-max);
+    margin-inline: auto;
+  }
+
+  .home .services,
+  .home .ai-sec,
+  .home .proc-sec {
+    box-shadow:
+      calc(var(--home-max) * -2) 0 0 #fff,
+      calc(var(--home-max) * -1) 0 0 #fff,
+      var(--home-max) 0 0 #fff,
+      calc(var(--home-max) * 2) 0 0 #fff;
+  }
+}

@@ -29,148 +29,82 @@
 
   slider('ind-track', '#ind-prev', '#ind-next', 244, 4);
 
-  /* ---------- Services: fold-left rail ----------
-     The row never translates. Next folds the leftmost open card down to a third
-     of its width and leaves it parked on the left; the cards after it are carried
-     along by the flex row as that one width interpolates, so the following card
-     arrives from the right without anything being moved by hand. Prev unfolds the
-     last strip again.
+  /* ---------- Services: plain tabs ----------
+     The WAI-ARIA tabs pattern, vertical: one tab in the tab order at a time,
+     arrow keys and Home/End move between tabs and show their panel, and the
+     inactive panels are inert so their links drop out of the tab order. A
+     mouse also switches groups by resting on a tab for a moment; the short
+     delay stops a pointer crossing the list from flicking through every
+     panel on its way. The previous fold-left card rail is kept in
+     backup/services-section-v1/services.js. */
+  var svx = document.querySelector('[data-svx]');
 
-     Three folded strips measure one card, so six folds plus one open card come to
-     1038 — the rail's own three-card width — and the final step lands flush. That
-     also caps the travel: svcN runs 0..cards-1 and needs no other clamp.
+  if (svx) {
+    var svxTabs = Array.prototype.slice.call(svx.querySelectorAll('[role="tab"]'));
+    var svxPanels = svxTabs.map(function (tab) {
+      return document.getElementById(tab.getAttribute('aria-controls'));
+    });
+    var svxFine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    /* at 1024 and below the stylesheet turns the tabs into an accordion */
+    var svxStacked = window.matchMedia('(max-width: 1024px)');
+    var svxTimer = 0;
 
-     Hover is independent and moves nothing, so a highlight cannot slide off the
-     card the pointer is on. The arrows are the only thing that changes layout. */
-  var svcSlider = document.querySelector('.services__slider');
-  var svcTrack = document.getElementById('services-track');
-  var svcView = svcSlider && svcSlider.querySelector('.services__viewport');
+    var svxShow = function (i, focus) {
+      /* stacked, the panel closing above the tapped row would pull that row
+         up the screen; measure it before and after and scroll the
+         difference back, so the row stays under the finger */
+      var tab = svxTabs[i];
+      var before = svxStacked.matches ? tab.getBoundingClientRect().top : 0;
 
-  if (svcSlider && svcTrack && svcView) {
-    var SVC_PITCH = 346;                    /* open card width — the row has no gaps */
-    var SVC_FOLD = SVC_PITCH / 3;           /* folded strip; three make one card */
-
-    var svcCards = Array.prototype.slice.call(svcTrack.children);
-    var svcPrev = svcSlider.querySelector('.arrow-btn--prev');
-    var svcNext = svcSlider.querySelector('.arrow-btn--next');
-    var svcTouch = window.matchMedia('(hover: none) and (pointer: coarse)');
-
-    var svcLast = svcCards.length - 1;       /* one card always stays open */
-    var svcN = 0;                            /* how many are folded onto the left */
-    var svcAt = -1;                          /* highlighted card, -1 for none */
-
-    /* the deepest a strip can get, which is the shade the stylesheet ramps to */
-    svcTrack.style.setProperty('--svc-max', Math.max(svcLast, 1));
-
-    /* the design gives the arrow that has somewhere to go the primary red and
-       the other the body grey, so availability is a visual state, not a guess */
-    var svcArrows = function (at, span) {
-      if (svcPrev) {
-        svcPrev.classList.toggle('is-live', at > 0.5);
-        svcPrev.setAttribute('aria-disabled', at > 0.5 ? 'false' : 'true');
-      }
-      if (svcNext) {
-        svcNext.classList.toggle('is-live', at < span - 0.5);
-        svcNext.setAttribute('aria-disabled', at < span - 0.5 ? 'false' : 'true');
-      }
-    };
-
-    var svcRender = function () {
-      /* one class per card plus the fold count, and nothing else — the width and
-         the shade are both the stylesheet's business, so a click writes no
-         geometry at all. --svc-n is what lets each strip work out how deep in
-         the stack it sits, and so which grey the design gives it. */
-      svcTrack.style.setProperty('--svc-n', svcN);
-
-      for (var i = 0; i < svcCards.length; i++) {
-        svcCards[i].classList.toggle('is-collapsed', i < svcN);
+      for (var k = 0; k < svxTabs.length; k++) {
+        var on = k === i;
+        svxTabs[k].classList.toggle('is-active', on);
+        svxTabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+        svxTabs[k].tabIndex = on ? 0 : -1;
+        if (!svxPanels[k]) continue;
+        svxPanels[k].classList.toggle('is-active', on);
+        if (on) svxPanels[k].removeAttribute('inert');
+        else svxPanels[k].setAttribute('inert', '');
       }
 
-      /* on touch the platform owns the scroll, so read the arrows off it */
-      if (svcTouch.matches) svcArrows(svcView.scrollLeft, svcView.scrollWidth - svcView.clientWidth);
-      else svcArrows(svcN, svcLast);
-    };
-
-    var svcFocus = function (i) {
-      if (i === svcAt) return;
-      if (svcAt >= 0 && svcCards[svcAt]) svcCards[svcAt].classList.remove('is-active');
-      svcAt = i;
-      if (i >= 0) svcCards[i].classList.add('is-active');
-    };
-
-    var svcStep = function (delta) {
-      /* touch keeps the native scroll below, where folding a card to 115px would
-         only make an already narrow rail harder to read */
-      if (svcTouch.matches) {
-        if (svcView.scrollBy) svcView.scrollBy({ left: delta * SVC_PITCH, behavior: 'smooth' });
-        else svcView.scrollLeft += delta * SVC_PITCH;
-        return;
+      if (svxStacked.matches) {
+        var shift = tab.getBoundingClientRect().top - before;
+        if (shift) window.scrollBy(0, shift);
       }
 
-      svcN = Math.min(Math.max(svcN + delta, 0), svcLast);
-      svcRender();
+      if (focus) tab.focus({ preventScroll: svxStacked.matches });
     };
 
-    if (svcPrev) svcPrev.addEventListener('click', function () { svcStep(-1); });
-    if (svcNext) svcNext.addEventListener('click', function () { svcStep(1); });
+    svxTabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        clearTimeout(svxTimer);
+        svxShow(i);
+      });
 
-    /* one delegated pair rather than a listener per card; pointerover also
-       fires for the card's own children, and re-focusing the same index is a
-       no-op, so the extra events cost nothing */
-    svcTrack.addEventListener('pointerover', function (e) {
-      if (e.pointerType === 'touch') return;
-      var card = e.target.closest && e.target.closest('.svc-card');
-      if (card) svcFocus(svcCards.indexOf(card));
+      tab.addEventListener('pointerenter', function (e) {
+        /* hovering to open only side by side: stacked, it would reflow
+           the list under a moving pointer */
+        if (e.pointerType !== 'mouse' || !svxFine.matches || svxStacked.matches) return;
+        clearTimeout(svxTimer);
+        svxTimer = setTimeout(function () { svxShow(i); }, 120);
+      });
+
+      tab.addEventListener('pointerleave', function () { clearTimeout(svxTimer); });
+
+      tab.addEventListener('keydown', function (e) {
+        var n = svxTabs.length;
+        var to = -1;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') to = (i + 1) % n;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') to = (i - 1 + n) % n;
+        else if (e.key === 'Home') to = 0;
+        else if (e.key === 'End') to = n - 1;
+        if (to < 0) return;
+        e.preventDefault();
+        svxShow(to, true);
+      });
     });
 
-    svcView.addEventListener('pointerleave', function (e) {
-      if (e.pointerType === 'touch') return;
-      svcFocus(-1);
-    });
-
-    /* keyboard: tabbing to a card brings it fully into the rail first — unfolding
-       it if it is one of the strips, or folding whatever it takes if it sits off
-       the right-hand edge */
-    svcTrack.addEventListener('focusin', function (e) {
-      var card = e.target.closest && e.target.closest('.svc-card');
-      if (!card) return;
-
-      var i = svcCards.indexOf(card);
-      if (i < svcN) svcN = i;
-      while (svcN < svcLast &&
-             svcN * SVC_FOLD + (i - svcN + 1) * SVC_PITCH > svcView.clientWidth + 1) svcN++;
-
-      svcFocus(i);
-      svcRender();
-    });
-
-    svcTrack.addEventListener('focusout', function (e) {
-      if (!svcTrack.contains(e.relatedTarget)) svcFocus(-1);
-    });
-
-    /* Touch has no hover, so the first tap focuses a card and only the second
-       follows its link — otherwise the highlight would never be seen at all. */
-    svcTrack.addEventListener('click', function (e) {
-      if (!svcTouch.matches) return;
-
-      var card = e.target.closest && e.target.closest('.svc-card');
-      if (!card) return;
-
-      var i = svcCards.indexOf(card);
-      if (i === svcAt) return;
-
-      if (card.tagName === 'A') e.preventDefault();
-      svcFocus(i);
-    });
-
-    svcView.addEventListener('scroll', function () {
-      if (svcTouch.matches) svcArrows(svcView.scrollLeft, svcView.scrollWidth - svcView.clientWidth);
-    });
-
-    /* the rail is gutter-relative, so how many cards fit changes with the window */
-    window.addEventListener('resize', svcRender);
-
-    svcRender();
+    svxShow(0);
   }
 
   /* ---------- Marquee rows: stamp out copies for a seamless loop ----------
@@ -213,28 +147,29 @@
      settles back. Swaps overlap, so the wall reads as a live shuffle rather
      than a strip of fixed cards sliding past.
 
-     Placeholder copy — replace with real client quotes. */
+     The quotes are the client reviews on the live hackerkernel.com home page,
+     word for word; the longer ones are quoted in part, with an ellipsis where
+     words are left out. That site gives a location for each reviewer rather
+     than a job title, so the role line carries the location. Photos are the
+     ones that site shows, in assets/testimonials/reviews/. */
   var REVIEW_POOL = [
-    { who: 'john', name: 'John Doe', role: 'Marketing Manager', avatar: 'assets/avatar-1.png', mark: 'assets/quote-blue.svg',
-      quote: 'This platform is incredibly intuitive and efficient, streamlining our workflow and boosting productivity. A must-have for any team!' },
-    { who: 'john', name: 'John Doe', role: 'Marketing Manager', avatar: 'assets/avatar-1.png', mark: 'assets/quote-blue.svg',
-      quote: 'Onboarding took an afternoon rather than a quarter. The team shipped exactly what we scoped, and then some.' },
-    { who: 'john', name: 'John Doe', role: 'Marketing Manager', avatar: 'assets/avatar-1.png', mark: 'assets/quote-blue.svg',
-      quote: 'Campaign reporting used to cost us three days a month. It now takes about twenty minutes.' },
+    { who: 'siddhant', name: 'Siddhant Jain', role: 'Bhopal, India', avatar: 'assets/testimonials/reviews/siddhant-jain.jpg', mark: 'assets/quote-blue.svg',
+      quote: 'I had hired HackerKernel for redevelopment of Fast2SMS website &amp; mobile app. I must say they&rsquo;re reliable &amp; experienced in this field.' },
 
-    { who: 'emily', name: 'Emily Smith', role: 'Project Manager', avatar: 'assets/avatar-2.png', mark: 'assets/quote-green.svg',
-      quote: 'User-friendly and feature-rich, it has transformed our operations, making tasks seamless and efficient. Highly recommended for professionals!' },
-    { who: 'emily', name: 'Emily Smith', role: 'Project Manager', avatar: 'assets/avatar-2.png', mark: 'assets/quote-green.svg',
-      quote: 'Every milestone landed on the date we agreed, which already puts them ahead of the last three vendors we tried.' },
-    { who: 'emily', name: 'Emily Smith', role: 'Project Manager', avatar: 'assets/avatar-2.png', mark: 'assets/quote-green.svg',
-      quote: 'They flagged two problems in our spec before a line was written. That alone saved us a full sprint.' },
+    { who: 'javed', name: 'Javed', role: 'Illinois, USA', avatar: 'assets/testimonials/reviews/javed.jpg', mark: 'assets/quote-green.svg',
+      quote: 'Excellent Company with Good Hearted Team&hellip; nowadays this kind of teamwork is very rare.' },
+    { who: 'javed', name: 'Javed', role: 'Illinois, USA', avatar: 'assets/testimonials/reviews/javed.jpg', mark: 'assets/quote-green.svg',
+      quote: 'Thank you so much to the Management and Team of Software developers for giving us this wonderful service and support.' },
 
-    { who: 'michael', name: 'Michael Johnson', role: 'Sales Head', avatar: 'assets/avatar-3.png', mark: 'assets/quote-yellow.svg',
-      quote: 'A game-changer for our sales team! Easy to use, reliable, and packed with great features that enhance efficiency and collaboration.' },
-    { who: 'michael', name: 'Michael Johnson', role: 'Sales Head', avatar: 'assets/avatar-3.png', mark: 'assets/quote-yellow.svg',
-      quote: 'Pipeline visibility went from guesswork to a single dashboard the whole floor actually trusts.' },
-    { who: 'michael', name: 'Michael Johnson', role: 'Sales Head', avatar: 'assets/avatar-3.png', mark: 'assets/quote-yellow.svg',
-      quote: 'We closed the quarter eighteen percent up, and the handover notes meant nobody had to chase them for help.' }
+    { who: 'sati', name: 'Sati Sai', role: 'Africa', avatar: 'assets/testimonials/reviews/sati-sai.jpg', mark: 'assets/quote-yellow.svg',
+      quote: 'It was not easy to understand the code of the previous developer and to fix his bugs, but they successfully did it&hellip;' },
+    { who: 'sati', name: 'Sati Sai', role: 'Africa', avatar: 'assets/testimonials/reviews/sati-sai.jpg', mark: 'assets/quote-yellow.svg',
+      quote: 'My project was timing critical and they did not hesitate to do overtime to fit this requirement.' },
+    { who: 'sati', name: 'Sati Sai', role: 'Africa', avatar: 'assets/testimonials/reviews/sati-sai.jpg', mark: 'assets/quote-yellow.svg',
+      quote: 'I fully recommend them and I will continue working with them with pleasure.' },
+
+    { who: 'dorus', name: 'Dorus Rudisill', role: 'United States', avatar: 'assets/testimonials/reviews/dorus-rudisill.jpg', mark: 'assets/quote-blue.svg',
+      quote: 'They have proven to be the best we have work with. They are now my go-to for the tech side of my small business.' }
   ];
 
   var REVIEW_SETTLE = 640;      /* old face out, new face in, plus a little slack */
@@ -1610,10 +1545,25 @@
   /* ---------- Navbar backdrop appears once the page moves ---------- */
   var navbar = document.querySelector('.navbar');
   if (navbar) {
+    /* any block marked data-nav-dark (the black client-review band) turns the
+       bar's own text light while the bar sits over it; the bar is see-through,
+       so its dark links would otherwise vanish into the black. The test is the
+       bar's middle line, so the swap lands as the band's edge crosses it. */
+    var navDark = document.querySelectorAll('[data-nav-dark]');
     var syncNavbar = function () {
       navbar.classList.toggle('is-scrolled', window.pageYOffset > 8);
+      if (!navDark.length) return;
+      var mid = navbar.getBoundingClientRect();
+      mid = (mid.top + mid.bottom) / 2;
+      var over = false;
+      for (var i = 0; i < navDark.length && !over; i++) {
+        var box = navDark[i].getBoundingClientRect();
+        over = box.top <= mid && box.bottom >= mid;
+      }
+      navbar.classList.toggle('is-over-dark', over);
     };
     window.addEventListener('scroll', syncNavbar, { passive: true });
+    window.addEventListener('resize', syncNavbar);
     syncNavbar();
   }
 

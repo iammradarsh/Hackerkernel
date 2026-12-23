@@ -1,21 +1,28 @@
-# Video testimonials
+# Client video reviews
 
-The home-page testimonial rail plays its clips straight from this folder. Each
-`data-kind="video"` card in `index.html` names its file:
+The home page's red "Don't take our word for it." band shows three cards
+(`.tcard` in `index.html`). The video itself plays from YouTube through the
+shared `#video-box` player, so nothing is hosted here except the photos.
 
-| Card                              | File                        |
-| --------------------------------- | --------------------------- |
-| Robert — Co-Founder of Plump      | `robert-plump.mp4`          |
-| Esther Howard — SOFTIFIE          | `esther-softifie.mp4`       |
-| Courtney Henry — CH Beauty        | `courtney-chbeauty.mp4`     |
+Each card needs two photos, named after the client:
 
-Drop the files in and they start working — no code change needed. To add
-another video testimonial, copy a video card in the strip, point its
-`data-video` at the new file and set `.tvid__poster` to the still.
+| File                    | Used for                         | Size                          |
+| ----------------------- | -------------------------------- | ----------------------------- |
+| `<name>.jpg`            | the person on the thumbnail      | portrait, about 480 x 720     |
+| `<name>-head.jpg`       | the small headshot under it      | square, 160 x 160             |
 
-**Encoding** — H.264 / AAC in an `.mp4`, portrait 9:16 or thereabouts (the card
-is 204 × 366 and crops with `object-fit: cover`). Keep them short and small;
-they are fetched only when someone presses play.
+A photo with its background removed (a cut-out PNG) looks best on the
+thumbnail, because the card's own light background then shows behind the
+person.
 
-Until a file exists the card falls back to its poster image and the play button
-reappears, so a missing clip never leaves a dead black rectangle on the page.
+Current cards:
+
+| Card | Client                   | Video (YouTube id) |
+| ---- | ------------------------ | ------------------ |
+| 1    | Charles Yuille, Finnest  | `djdyhiros3k`      |
+| 2    | placeholder              | none               |
+| 3    | placeholder              | none               |
+
+To fill a placeholder (`.tcard--soon`), copy card 1's markup and change the
+name, position, company, country, logo, the two photos and the
+`data-youtube` id (it appears on both `.tcard__play` and `.tcard__hit`).

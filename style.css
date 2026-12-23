@@ -340,6 +340,35 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 .logo__text span:last-child {
   color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+/* ---------- Navbar over a dark band ----------
+   Script.js sets .is-over-dark while the see-through bar sits on a block
+   marked data-nav-dark. Only the bar's own ink flips: an open item and its
+   white panel keep their light-theme colours, so nothing inside a menu
+   changes. The red half of the logo and the red CTA label already read on
+   black. */
+.navbar.is-over-dark .logo__text span:last-child { color: #fff; }
+
+.navbar.is-over-dark .nav-menu > .nav-item:not(.is-open) > a,
+.navbar.is-over-dark .nav-menu > .nav-item:not(.is-open) > .nav-item__toggle {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.navbar.is-over-dark .nav-menu > .nav-item:not(.is-open) > a:hover { color: #ff7a80; }
+
+.navbar.is-over-dark .nav-links__cta-line { background: rgba(255, 255, 255, 0.7); }
+
+/* the CTA's resting dot and hover disc go red: a white disc would hide
+   the white arrow that the hover brings in */
+.navbar.is-over-dark .nav-links__cta-disc { background: var(--primary-color); }
+
+.navbar.is-over-dark .nav-links a:focus-visible,
+.navbar.is-over-dark .logo:focus-visible { outline-color: #fff; }
+
+@media (hover: hover) and (pointer: fine) {
+  .navbar.is-over-dark .nav-item:not(.is-open):hover { background: rgba(255, 255, 255, 0.08); }
 }
 
 /* Type scales with the panel instead of sitting at a fixed 12px: the row has
@@ -1896,9 +1925,10 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
    =========================================================== */
 .services {
   position: relative;
-  height: 737px;
+  /* the heading, (02) and rule stay pinned at their Figma spots; the tab
+     box flows in below the rule, so the section grows with it */
+  padding: 338px var(--shell-gutter) 88px;
   background: #fff;
-  /* overflow: hidden; */
 }
 
 .services__corner {
@@ -1943,51 +1973,421 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   background: #d9d9d9;
 }
 
-.services__slider {
-  position: absolute;
-  left: var(--shell-gutter);
-  right: var(--shell-gutter);
-  top: 338px;
-  height: 352px;
-
-  /* ── Fold-left rail ──
-     The row never translates. Next folds the leftmost open card down to a third
-     of its width and parks it on the left; the cards after it are carried along
-     by the flex row as that width interpolates, so the next one arrives from the
-     right. Three folded strips measure one card, which is why six folds plus one
-     open card come to 1038 — the rail's own three-card width — and the last step
-     lands flush instead of overshooting into empty space.
-
-     Hover is independent of all this and never moves anything, so the highlight
-     cannot slide off the card the pointer is on. Only the arrows change layout. */
-  --svc-pitch: 346px;
-  --svc-fold: calc(var(--svc-pitch) / 3);
-  --svc-dur: 640ms;
-  --svc-ease: cubic-bezier(0.32, 0.72, 0, 1);
-
-  /* Depth shading. In the design each card is wrapped in a frame offset by one
-     fold and nested seven deep, so a strip is tinted once for every level it is
-     buried under — darkest on the far left, lightening toward the open card,
-     which stays pure white. The ramp runs between two knobs: --svc-fold-bg is
-     the floor the leftmost strip reaches once the rail is fully folded, and
-     --svc-fold-lift is how far back toward white the shallowest strip climbs,
-     which at 62% puts it on #f0f0f0. The strips stay grey the whole way rather
-     than fading out to white, which is how the design reads. --svc-n and
-     --svc-max are written by the script; --svc-i is each card's own position. */
-  --svc-fold-bg: #e0e0e0;
-  --svc-fold-lift: 62%;
-  --svc-n: 0;
-  --svc-max: 1;
+/* ── Plain tabs ──
+   No boxes: six group names down the left on a thin grey track, the active
+   one marked by a red line and a red number; on the right the active
+   group's title, one line of description, its services as a two-column
+   list on hairlines, and a red "Explore" link. The panels all sit in one
+   grid cell, so the section keeps the tallest panel's height and never
+   jumps when the group changes. Inactive panels are inert (Script.js). */
+.svx {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  column-gap: 110px;
+  padding-top: 12px;
 }
 
-.services__arrows {
+.svx__tabs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+}
+
+.svx__tab {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  width: 100%;
+  padding: 15px 0 15px 24px;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: #aaa5a5;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+/* the grey track, and the red marker that slides along it */
+.svx__tab::before,
+.svx__tab::after {
+  content: '';
   position: absolute;
-  right: 0;
+  left: 0;
   top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ece9e9;
+}
+
+.svx__tab::after {
+  background: var(--primary-color);
+  transform: scaleY(0);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svx__num {
+  flex: none;
+  width: 22px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #c9c4c4;
+  transition: color 0.3s ease;
+}
+
+.svx__label {
+  position: relative;
+  white-space: nowrap;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* hover: a photo for the group slides out from behind the name, left to
+   right, and settles tilted just past the end of the text. It is
+   decoration only (aria-hidden, no pointer events), and fine pointers
+   only: touch has no hover to show it. */
+.svx__pic {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 136px;
+  height: 102px;
+  margin-left: 22px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #eee;
+  box-shadow: 0 22px 40px -18px rgba(26, 18, 18, 0.45);
+  opacity: 0;
+  transform: translate(-80px, -50%) rotate(0deg) scale(0.6);
+  transform-origin: left center;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svx__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .svx__tab:hover .svx__pic {
+    opacity: 1;
+    transform: translate(0, -50%) rotate(-7deg) scale(1);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .svx__pic { display: none; }
+}
+
+.svx__tab:hover { color: var(--text-color); }
+
+.svx__tab.is-active { color: var(--text-color); }
+.svx__tab.is-active::after { transform: none; }
+.svx__tab.is-active .svx__num { color: var(--primary-color); }
+
+.svx__tab:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.svx__panels {
+  display: grid;
+}
+
+.svx__panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.3s;
+}
+
+.svx__panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.svx__title {
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-color);
+}
+
+.svx__desc {
+  max-width: 600px;
+  margin-top: 12px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--sub-text-color);
+}
+
+.svx__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  margin-top: 26px;
+  list-style: none;
+}
+
+.svx__list a {
   display: flex;
   align-items: center;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid #ece9e9;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-color);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+/* each service carries a thin line icon in a soft red tile; on hover the
+   tile fills red, tilts a touch and the icon turns white */
+.svx__ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #fff2f2;
+  color: var(--primary-color);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svx__ico svg {
+  width: 20px;
+  height: 20px;
+}
+
+.svx__name {
+  flex: 1;
+  min-width: 0;
+}
+
+/* the trailing arrow */
+.svx__list a > svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: #bdb8b8;
+  transition: color 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svx__list a:hover,
+.svx__list a:focus-visible {
+  color: var(--primary-color);
+  border-color: rgba(237, 49, 58, 0.45);
+}
+
+.svx__list a:hover .svx__ico,
+.svx__list a:focus-visible .svx__ico {
+  background: var(--primary-color);
+  color: #fff;
+  transform: rotate(-6deg);
+}
+
+.svx__list a:hover > svg,
+.svx__list a:focus-visible > svg {
+  color: var(--primary-color);
+  transform: translate(2px, -2px);
+}
+
+.svx__more {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  z-index: 3;
+  margin-top: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.svx__more svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svx__more:hover svg,
+.svx__more:focus-visible svg { transform: translate(2px, -2px); }
+
+.svx__list a:focus-visible,
+.svx__more:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Closing line: a hairline, the question, the hero's dark pill ── */
+.svx-cta {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 72px;
+  padding-top: 36px;
+  border-top: 1px solid var(--hairline);
+}
+
+.svx-cta__title {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-color);
+}
+
+.svx-cta__title em {
+  font-style: normal;
+  color: var(--primary-color);
+}
+
+.svx-cta__text {
+  max-width: 600px;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--sub-text-color);
+}
+
+/* .pill-btn is a block-level flex box; here it hugs its label */
+.svx-cta__btn {
+  flex: none;
+  width: max-content;
+}
+
+/* ── Tablet and phone: an accordion ──
+   Side by side, the panel would be squeezed to a sliver, so at 1024 and
+   below each service's list opens directly under its own row. The markup
+   does not change: the tab list and the panel stack become
+   display: contents, their children join one column, and `order` slots
+   each panel in after its tab. Only the active panel is shown; tapping
+   another row opens it (Script.js keeps the tapped row where it was on
+   screen, so the closing panel above it does not pull it away). */
+@media (max-width: 1024px) {
+  .svx {
+    display: flex;
+    flex-direction: column;
+    padding-top: 4px;
+  }
+
+  .svx__tabs,
+  .svx__panels { display: contents; }
+
+  .svx__tab:nth-child(1) { order: 1; }  .svx__panel:nth-child(1) { order: 2; }
+  .svx__tab:nth-child(2) { order: 3; }  .svx__panel:nth-child(2) { order: 4; }
+  .svx__tab:nth-child(3) { order: 5; }  .svx__panel:nth-child(3) { order: 6; }
+  .svx__tab:nth-child(4) { order: 7; }  .svx__panel:nth-child(4) { order: 8; }
+  .svx__tab:nth-child(5) { order: 9; }  .svx__panel:nth-child(5) { order: 10; }
+  .svx__tab:nth-child(6) { order: 11; } .svx__panel:nth-child(6) { order: 12; }
+  .svx__tab:nth-child(7) { order: 13; } .svx__panel:nth-child(7) { order: 14; }
+  .svx__tab:nth-child(8) { order: 15; } .svx__panel:nth-child(8) { order: 16; }
+  .svx-cta { order: 99; }
+
+  /* each row: number, name, and a chevron that turns red and up when open */
+  .svx__tab {
+    align-items: center;
+    gap: 14px;
+    padding: 20px 36px 20px 0;
+    border-bottom: 1px solid #ece9e9;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23a19c9c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 4px center / 20px no-repeat;
+  }
+
+  .svx__tab.is-active {
+    border-bottom-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 15 6-6 6 6' fill='none' stroke='%23ed313a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+
+  .svx__tab::before,
+  .svx__tab::after { display: none; }
+
+  .svx__label {
+    white-space: normal;
+    font-size: 22px;
+  }
+
+  /* no hover to show it, and no room beside the name */
+  .svx__pic { display: none; }
+
+  .svx__panel {
+    grid-area: auto;
+    display: none;
+    padding: 0 0 28px 36px;
+    border-bottom: 1px solid #ece9e9;
+    transform: none;
+  }
+
+  .svx__panel.is-active {
+    display: block;
+    animation: svx-open 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* the row above already names the group */
+  .svx__title { display: none; }
+
+  .svx__desc {
+    margin-top: 0;
+    font-size: 16px;
+  }
+
+  .svx__list {
+    column-gap: 32px;
+    margin-top: 18px;
+  }
+
+  .svx__more { margin-top: 22px; }
+
+  /* the last row's hairline already closes the list */
+  .svx-cta { margin-top: 40px; padding-top: 0; border-top: 0; }
+}
+
+@keyframes svx-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  .svx__tab { gap: 12px; padding: 18px 32px 18px 0; }
+  .svx__label { font-size: 19px; }
+  .svx__panel { padding: 0 0 24px 0; }
+  .svx__desc { font-size: 15px; }
+  .svx__list { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
+  .svx__list a { font-size: 15.5px; }
+  .svx__ico { width: 36px; height: 36px; border-radius: 10px; }
+  .svx__ico svg { width: 18px; height: 18px; }
+
+  .svx-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    margin-top: 32px;
+  }
+
+  .svx-cta__title { font-size: 25px; }
+  .svx-cta__text { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svx__panel.is-active { animation: none; }
+  .svx__tab, .svx__tab::after, .svx__num, .svx__panel, .svx__pic,
+  .svx__list a, .svx__list svg, .svx__ico, .svx__more svg { transition: none; }
+  .svx__panel { transform: none; }
 }
 
 .arrow-btn {
@@ -2013,307 +2413,6 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 .arrow-btn:hover {
   background: #f6f6f6;
-}
-
-/* The design draws the arrow that has somewhere to go in the primary red and
-   the one that does not in the body grey — so each button carries both icons
-   and cross-fades between them as the rail reaches an end. */
-.services__arrows .arrow-btn img {
-  transition: opacity var(--svc-dur) var(--svc-ease);
-}
-
-.services__arrows .arrow-btn__live { opacity: 0; }
-.services__arrows .arrow-btn.is-live .arrow-btn__idle { opacity: 0; }
-.services__arrows .arrow-btn.is-live .arrow-btn__live { opacity: 1; }
-.services__arrows .arrow-btn[aria-disabled='true'] { cursor: default; }
-
-.services__viewport {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 108px;
-  /* 244 of card plus room underneath for the focused card's glow, so the
-     clip that hides the off-rail cards does not slice the shadow off */
-  height: 284px;
-  padding-bottom: 40px;
-  /* overflow: hidden; */
-}
-
-.services__track {
-  display: flex;
-  align-items: flex-start;
-  width: max-content;
-}
-
-/* ── Service card ──
-   The divider is drawn by ::after rather than a border so the card's padding box
-   stays a true 346px: the right-anchored tag and everything sized off the card
-   (the wave, the blob's 50%) then land on the Figma number instead of 1px inside
-   it. The resting shadow carries a fully transparent outer layer so the two
-   lists have matching lengths and the glow can interpolate rather than snap. */
-.svc-card {
-  position: relative;
-  flex: 0 0 auto;
-  width: var(--svc-w, var(--svc-pitch));
-  height: 244px;
-  background: var(--svc-bg, #fff);
-  overflow: hidden;
-  box-shadow: 0 30px 60px -32px rgba(237, 49, 58, 0);
-  transition: width var(--svc-dur) var(--svc-ease),
-              background-color var(--svc-dur) var(--svc-ease),
-              box-shadow var(--svc-dur) var(--svc-ease);
-}
-
-/* Each card carries its own position so the shade can be worked out in CSS
-   rather than written per card by the script. */
-.svc-card:nth-child(1) { --svc-i: 0; }
-.svc-card:nth-child(2) { --svc-i: 1; }
-.svc-card:nth-child(3) { --svc-i: 2; }
-.svc-card:nth-child(4) { --svc-i: 3; }
-.svc-card:nth-child(5) { --svc-i: 4; }
-.svc-card:nth-child(6) { --svc-i: 5; }
-.svc-card:nth-child(7) { --svc-i: 6; }
-
-/* Folded: a third of a card, contents simply clipped where the design's own
-   left-anchored offsets put them — icon whole, heading and chips cut off. The
-   tag is the one exception: right-anchored, it would land on top of the icon, so
-   it fades out.
-
-   The shade is how deep the strip sits in the stack: 1 for the one that just
-   folded, counting up to the far left. Every strip re-shades on the same click,
-   so they interpolate in lockstep and the order never inverts mid-fold — the
-   newest strip starts at white and ends the lightest of them. */
-.svc-card.is-collapsed {
-  --svc-w: var(--svc-fold);
-  --svc-depth: calc(var(--svc-n) - var(--svc-i));
-  --svc-bg: color-mix(in srgb,
-                      var(--svc-fold-bg)
-                      calc(100% - var(--svc-fold-lift) *
-                           (var(--svc-max) - var(--svc-depth)) / var(--svc-max)),
-                      #fff);
-}
-
-.svc-card.is-collapsed::after { background: #fff; }
-
-.svc-card.is-collapsed .svc-card__tag { opacity: 0; }
-
-.svc-card::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 1px;
-  height: 100%;
-  background: var(--hairline);
-  transition: background-color var(--svc-dur) var(--svc-ease);
-}
-
-.svc-card.is-active {
-  box-shadow: 0 30px 60px -32px rgba(237, 49, 58, 0.35);
-  z-index: 2;
-}
-
-.svc-card.is-active::after { background: rgba(237, 49, 58, 0.28); }
-
-/* Parked one card-height below the fold in the design, ready to rise: a radial
-   wash of primary red through amber into white. Stretches with the card so the
-   glow keeps filling the full width as it opens. */
-.svc-card__wave {
-  position: absolute;
-  left: 0;
-  top: 242px;
-  width: 100%;
-  height: 132px;
-  opacity: 0;
-  transform: translate3d(0, 0, 0);
-  transition: transform var(--svc-dur) var(--svc-ease),
-              opacity var(--svc-dur) var(--svc-ease);
-}
-
-/* 242 + 132 - 130 = 244, so it settles flush with the card's bottom edge */
-.svc-card.is-active .svc-card__wave {
-  opacity: 1;
-  transform: translate3d(0, -130px, 0);
-}
-
-.svc-card__blob {
-  position: absolute;
-  left: calc(50% - 13.07px);
-  top: 177.03px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 527.039px;
-  height: 451.048px;
-  opacity: 0;
-  transform: translate3d(-50%, 0, 0);
-  transition: transform var(--svc-dur) var(--svc-ease),
-              opacity var(--svc-dur) var(--svc-ease);
-  pointer-events: none;
-}
-
-/* the blob is a solid warm gradient, so it only ever reads as a faint bloom
-   behind the icon and heading — the wave carries the colour */
-.svc-card.is-active .svc-card__blob {
-  opacity: 0.14;
-  transform: translate3d(-50%, -104px, 0);
-}
-
-.svc-card__blob img {
-  width: 454.355px;
-  height: 348.582px;
-  max-width: none;
-  transform: rotate(14.47deg);
-}
-
-.svc-card__icon {
-  position: absolute;
-  left: 18px;
-  top: 18px;
-  width: 76px;
-  height: 76px;
-  border-radius: 100px;
-  background: #f8f8f8;
-  overflow: hidden;
-  transform: translate3d(0, 0, 0);
-  transition: transform var(--svc-dur) var(--svc-ease),
-              background-color var(--svc-dur) var(--svc-ease),
-              box-shadow var(--svc-dur) var(--svc-ease);
-}
-
-.svc-card.is-active .svc-card__icon {
-  background: #fff;
-  box-shadow: 0 12px 26px -12px rgba(237, 49, 58, 0.45);
-  transform: translate3d(0, -3px, 0) scale(1.05);
-}
-
-.svc-card__icon img {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 32px;
-  height: 32px;
-  transform: translate(-50%, -50%);
-}
-
-.svc-card__icon img.wide {
-  width: 45px;
-}
-
-/* right-anchored, so it drifts outward with the card as the card opens */
-.svc-card__tag {
-  position: absolute;
-  right: 17px;
-  top: 48px;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.075;
-  color: var(--sub-text-color);
-  text-align: right;
-  white-space: nowrap;
-  transition: color var(--svc-dur) var(--svc-ease),
-              opacity var(--svc-dur) var(--svc-ease);
-}
-
-.svc-card.is-active .svc-card__tag { color: var(--text-color); }
-
-.svc-card__heading {
-  position: absolute;
-  left: 18px;
-  top: 127.33px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--text-color);
-  white-space: nowrap;
-  transform: translate3d(0, 0, 0);
-  transition: transform var(--svc-dur) var(--svc-ease);
-}
-
-.svc-card.is-active .svc-card__heading {
-  transform: translate3d(0, -4px, 0);
-}
-
-.svc-card__chips {
-  position: absolute;
-  left: 18px;
-  top: 208px;
-  display: flex;
-  align-items: center;
-  gap: 5.629px;
-  width: 266.134px;
-}
-
-.svc-card__chips span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7.036px 15.479px;
-  border: 0.704px solid var(--sub-text-color);
-  border-radius: 70.361px;
-  background: #fff;
-  backdrop-filter: blur(7.036px);
-  -webkit-backdrop-filter: blur(7.036px);
-  font-size: 9.851px;
-  font-weight: 600;
-  line-height: 1.075;
-  color: var(--sub-text-color);
-  white-space: nowrap;
-  transform: translate3d(0, 0, 0);
-  transition: transform var(--svc-dur) var(--svc-ease),
-              border-color var(--svc-dur) var(--svc-ease),
-              color var(--svc-dur) var(--svc-ease);
-}
-
-/* the delays live on the active rule only, so the chips lift in sequence and
-   drop back together — a stagger on the way out reads as lag, not polish */
-.svc-card.is-active .svc-card__chips span {
-  border-color: var(--text-color);
-  color: var(--text-color);
-  transform: translate3d(0, -3px, 0);
-}
-
-.svc-card.is-active .svc-card__chips span:nth-child(2) { transition-delay: 55ms; }
-.svc-card.is-active .svc-card__chips span:nth-child(3) { transition-delay: 110ms; }
-.svc-card.is-active .svc-card__chips span:nth-child(4) { transition-delay: 165ms; }
-
-/* Touch: hand the rail to the platform. Native momentum plus scroll-snap beats
-   any hand-rolled drag, so the track's transform steps aside and the viewport
-   itself scrolls; the script switches to tap-to-focus. */
-@media (hover: none) and (pointer: coarse) {
-  .services__viewport {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .services__viewport::-webkit-scrollbar { display: none; }
-
-  .services__track { transform: none; }
-
-  .svc-card { scroll-snap-align: start; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .services__track,
-  .svc-card,
-  .svc-card__wave,
-  .svc-card__blob,
-  .svc-card__icon,
-  .svc-card__heading,
-  .svc-card::after,
-  .svc-card__tag,
-  .svc-card__chips span,
-  .services__arrows .arrow-btn img { transition-duration: 0.01ms; }
-
-  .svc-card.is-active .svc-card__chips span:nth-child(2),
-  .svc-card.is-active .svc-card__chips span:nth-child(3),
-  .svc-card.is-active .svc-card__chips span:nth-child(4) { transition-delay: 0s; }
 }
 
 /* ===========================================================
@@ -2862,6 +2961,57 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   color: var(--accent);
 }
 
+/* the client's own logo beside the counter. The marks are drawn for a white
+   ground, so each sits on a white badge rather than on the brand gradient.
+   It shares the title's row, so it adds no height to the fixed-height card.
+   Argos publishes only its icon and Nargoyle no logo: their names are set in
+   type, as in the trust strip. */
+.proj-card__meta {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.proj-card__meta .proj-card__count { padding-top: 0; }
+
+.proj-card__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.35);
+}
+
+.proj-card__logo img {
+  width: auto;
+  max-width: 150px;
+  height: 28px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.proj-card__logo--aztute img   { height: 34px; }
+.proj-card__logo--argos img    { height: 28px; }
+.proj-card__logo--map img      { height: 36px; }
+.proj-card__logo--contents img { height: 18px; }
+.proj-card__logo--cmw img      { height: 30px; }
+
+.proj-card__logo-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text-color);
+  white-space: nowrap;
+}
+
+.proj-card__logo--argos .proj-card__logo-name { font-size: 12px; color: #0e1f3e; }
+
 .proj-card__desc {
   max-width: 520px;
   margin-top: 20px;
@@ -3101,6 +3251,19 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
   .proj-card__title { font-size: clamp(24px, 7vw, 30px); }
   .proj-card__count { padding-top: 2px; font-size: 15px; }
+
+  /* on a phone the title needs the whole width: logo and counter take their
+     own row above it (the card is auto-height here, so the row costs nothing) */
+  .proj-card__top { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
+  .proj-card__meta { justify-content: space-between; }
+  .proj-card__logo { height: 38px; padding: 0 10px; }
+  .proj-card__logo img { max-width: 92px; height: 20px; }
+  .proj-card__logo--aztute img { height: 24px; }
+  .proj-card__logo--map img { height: 26px; }
+  .proj-card__logo--contents img { height: 13px; }
+  .proj-card__logo--cmw img { height: 22px; }
+  .proj-card__logo-name { font-size: 11px; }
+  .proj-card__logo--argos .proj-card__logo-name { font-size: 10px; }
   .proj-card__desc { margin-top: 14px; font-size: 14px; }
 
   .proj-card__bottom {
@@ -4261,6 +4424,757 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 @media (prefers-reduced-motion: reduce) {
   .review,
   .review__face { transition: none; }
+}
+
+/* ── Client video reviews: a red band of three cards above the review wall ──
+   The section used to be a fixed 1231px Figma frame with every block
+   absolutely placed. It now flows: the band, then the drifting wall, which
+   keeps its own fixed height because its two rows are absolutely placed
+   inside it. */
+.home .test-sec {
+  height: auto;
+  padding-bottom: 72px;
+}
+
+/* the wall sits below the band, on the panel's own grey */
+.home .test-sec > .reviews {
+  position: relative;
+  top: auto;
+  margin-top: 64px;
+}
+
+/* ---- the written reviews, in the section's colours ----
+   White cards on the grey, each keeping its own quote-mark colour, and a
+   red edge while a card swaps its review. Scoped to the home section: the case study detail
+   pages and Travel Tech reuse this wall and keep their own look. */
+.home .test-sec .review {
+  border: 1px solid #ece8e8;
+  box-shadow: 0 18px 34px -22px rgba(56, 54, 54, 0.28),
+              0 2px 6px rgba(56, 54, 54, 0.05);
+}
+
+.home .test-sec .review.is-swapping {
+  border-color: rgba(237, 49, 58, 0.4);
+  box-shadow: 0 24px 40px -20px rgba(56, 54, 54, 0.32),
+              0 0 0 3px rgba(237, 49, 58, 0.07);
+}
+
+.home .test-sec .review__head > img { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #ece8e8; }
+.home .test-sec .review__body { line-height: 1.32; }
+
+/* the looser line height needs the room back: 3 lines + the head fit the
+   fixed 171px card at 24px of vertical padding, not the base 32px */
+.home .test-sec .review__face { padding: 24px; }
+
+
+
+/* full-bleed red: the band reaches past a capped (>1440) section to the
+   shell's edge, and .page-shell's clip trims it there */
+.tband {
+  position: relative;
+  margin-inline: calc(50% - 50vw);
+  padding: 92px max(var(--shell-gutter), calc(50vw - 618px)) 100px;
+  color: #fff;
+  /* the brand black, with a low red glow so it reads as HackerKernel and not
+     as a plain dark slab; the red play buttons carry the colour */
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgba(237, 49, 58, 0.22) 0%, rgba(237, 49, 58, 0) 70%),
+    radial-gradient(40% 60% at 100% 100%, rgba(237, 49, 58, 0.1) 0%, rgba(237, 49, 58, 0) 70%),
+    #111112;
+  overflow: hidden;
+}
+
+/* the site's faint grid, washed into the black. It hangs off the stage (the
+   heading and the cards), not the whole band, so it fades out above the
+   trust badges at every width. It is drawn here, not taken from
+   box-line.png: that image only has lines across its left three-quarters,
+   so the band looked lopsided. Tiles are centred on the band; the mask
+   fades them evenly to the sides and out below the cards. */
+.tband {
+  --tband-pt: 92px;
+}
+
+.tband__stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.tband__stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--tband-pt) * -1);
+  bottom: -32px;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px) 50% 0 / 64px 64px,
+    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px) 50% 0 / 64px 64px;
+  -webkit-mask:
+    radial-gradient(ellipse 80% 90% at 50% 40%, #000 45%, transparent 100%),
+    linear-gradient(#000 62%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask:
+    radial-gradient(ellipse 80% 90% at 50% 40%, #000 45%, transparent 100%) intersect,
+    linear-gradient(#000 62%, transparent 100%);
+  pointer-events: none;
+}
+
+.tband__head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 52px;
+  text-align: center;
+}
+
+.tband__head .sec-badge {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.tband__head .sec-badge b { color: var(--primary-color); }
+
+.tband__title {
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tband__title em {
+  font-style: normal;
+  color: var(--primary-color);
+}
+
+.tband__lede {
+  max-width: 620px;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.tband__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* ---- the card. Its top-right corner is cut away by a mask, so the band
+   shows through, and the play button floats in that gap: it is a sibling
+   of the masked body, not part of it. The mask is the card minus a 100px
+   corner box, plus an SVG of that box with the notch and its two fillets.
+   drop-shadow on the wrapper, because a mask clips a box-shadow. ---- */
+.tcard {
+  --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0H12A16 16 0 0 1 28 16V36A36 36 0 0 0 64 72H84A16 16 0 0 1 100 88V100H0Z'/%3E%3C/svg%3E");
+  position: relative;
+  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.55));
+  transition: transform 0.3s ease;
+}
+
+/* the rim. A dark thumbnail on the black band has no edge of its own, so a
+   1px light line traces the card: this layer is the card's silhouette grown
+   by 1px and cut by the same mask, sitting behind the body. Grown outward,
+   its notch lands 1px further out too, so the line follows the cut-out as
+   well. Brightest at the top, like light catching the edge. */
+.tcard::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 19px;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.2) 38%, rgba(255, 255, 255, 0.12) 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) left top / calc(100% - 100px) 100% no-repeat,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - 100px) no-repeat,
+    var(--notch) right top / 100px 100px no-repeat;
+          mask:
+    linear-gradient(#000 0 0) left top / calc(100% - 100px) 100% no-repeat,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - 100px) no-repeat,
+    var(--notch) right top / 100px 100px no-repeat;
+  pointer-events: none;
+}
+
+.tcard__body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #2a2727;
+  color: #fff;
+  -webkit-mask:
+    linear-gradient(#000 0 0) left top / calc(100% - 100px) 100% no-repeat,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - 100px) no-repeat,
+    var(--notch) right top / 100px 100px no-repeat;
+          mask:
+    linear-gradient(#000 0 0) left top / calc(100% - 100px) 100% no-repeat,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - 100px) no-repeat,
+    var(--notch) right top / 100px 100px no-repeat;
+}
+
+/* centred on the notch's round end (64,36 in the 100px box): 8px clear of it */
+.tcard__play {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.1) 60%), #d9262f;
+  box-shadow: inset 0 0 0 4px var(--primary-color),
+              inset 0 0 0 5.5px rgba(255, 255, 255, 0.9),
+              0 8px 22px -6px rgba(237, 49, 58, 0.55);
+  transition: transform 0.25s ease;
+}
+
+.tcard__play svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+  fill: currentColor;
+}
+
+.tcard__play:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---- thumbnail: a title card built in HTML ---- */
+/* the thumbnail runs the full card and the glass strip floats over its foot,
+   so the photo carries on behind the frosted panel */
+.tcard__thumb {
+  --who-h: 84px;
+  position: relative;
+  grid-area: 1 / 1 / 3 / 2;
+  aspect-ratio: 16 / 11.8;
+  overflow: hidden;
+  /* the card is a dark red surface, not a black one: the brand glow from the
+     top-left corner (as on the case-study cards) is what lifts it off the
+     band's neutral #111112 */
+  background: radial-gradient(120% 120% at 0% 0%, #4a1a1d 0%, #2b2323 55%, #262222 100%);
+}
+
+/* the scrim: deep on the left where the copy sits, clear over the face */
+.tcard__thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  /* the same red corner glow laid over a photo too, so every card shares the
+     surface whether or not it has a picture yet */
+  background: radial-gradient(90% 110% at 0% 0%, rgba(237, 49, 58, 0.26) 0%, rgba(237, 49, 58, 0) 60%),
+              linear-gradient(90deg, rgba(28, 18, 19, 0.9) 0%, rgba(28, 18, 19, 0.62) 34%, rgba(28, 18, 19, 0) 62%),
+              linear-gradient(0deg, rgba(28, 18, 19, 0.6) 0%, rgba(28, 18, 19, 0) 45%);
+  pointer-events: none;
+}
+
+.tcard__copy {
+  position: absolute;
+  top: 20px;
+  bottom: calc(var(--who-h) + 14px);
+  left: 22px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: 56%;
+  pointer-events: none;
+}
+
+.tcard__big,
+.tcard__sub {
+  font-family: 'Open Sans', var(--font-jakarta), sans-serif;
+  font-stretch: 75%;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.tcard__big {
+  font-size: clamp(30px, 2.8vw, 40px);
+  line-height: 0.92;
+  color: var(--primary-color);
+}
+
+.tcard__sub {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* client logos are drawn for white, so they ride on a small white badge */
+.tcard__logo {
+  align-self: flex-start;
+  width: auto;
+  max-width: 150px;
+  height: 40px;
+  margin-top: auto;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+  object-fit: contain;
+}
+
+/* the photo fills the whole thumbnail; it is framed so the face sits in the
+   right half, clear of the copy (the scrim above keeps the copy legible) */
+.tcard__person {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: right 30% / cover no-repeat;
+}
+
+.tcard__sil {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  z-index: 1;
+  width: 46%;
+  height: 86%;
+  fill: #3d3838;
+}
+
+/* the whole thumbnail plays too; the notch button is the one in the tab order */
+.tcard__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---- who: a frosted glass strip over the photo's foot ----
+   backdrop-filter reads only what is inside the card (its ancestor's
+   drop-shadow filter makes the card the backdrop root), which is exactly
+   the photo behind it. */
+.tcard__who {
+  position: relative;
+  z-index: 5;
+  grid-area: 2 / 1 / 3 / 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--who-h, 84px);
+  margin: 0 8px 8px;
+  padding: 12px 12px 12px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.07) 100%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+          backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px -12px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.tcard__head {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.tcard__id {
+  flex: 1;
+  min-width: 0;
+}
+
+.tcard__name {
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.tcard__role {
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+/* no photo yet: the usual blank profile picture, a head-and-shoulders
+   silhouette cropped by the tile like a real photo would be */
+.tcard__head--blank {
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+}
+
+.tcard__head--blank svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: rgba(255, 255, 255, 0.42);
+}
+
+/* location: the site's pill (the 100px radius the menu chips and tags use),
+   in glass to match the strip, led by a red pin disc */
+.tcard__loc {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.tcard__loc svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 5px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  fill: #fff;
+}
+
+/* a card still waiting for its client: present, but nothing to play */
+.tcard--soon .tcard__play { cursor: default; opacity: 0.6; }
+
+/* ---- hover (and keyboard focus, so the two never disagree) ----
+   A playable card rises on a red glow, its rim warms to red, the photo
+   eases in, the glass strip lifts, and the play button swells with a ring
+   pulsing out of it. A card still waiting for its client only warms its
+   rim: there is nothing behind it to invite a click. */
+.tcard::before { transition: opacity 0.35s ease; }
+
+/* the warm rim: a second copy of the rim layer, in red, faded in over the
+   white one, so it traces the notch exactly as the white line does */
+.tcard::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 19px;
+  background: linear-gradient(170deg, rgba(255, 92, 99, 0.95) 0%, rgba(237, 49, 58, 0.55) 45%, rgba(237, 49, 58, 0.3) 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) left top / calc(100% - 100px) 100% no-repeat,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - 100px) no-repeat,
+    var(--notch) right top / 100px 100px no-repeat;
+          mask:
+    linear-gradient(#000 0 0) left top / calc(100% - 100px) 100% no-repeat,
+    linear-gradient(#000 0 0) left bottom / 100% calc(100% - 100px) no-repeat,
+    var(--notch) right top / 100px 100px no-repeat;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.tcard { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease; }
+.tcard__person { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.tcard__who { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, border-color 0.35s ease; }
+.tcard__play { transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease; }
+
+.tcard__play::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(237, 49, 58, 0.55);
+  pointer-events: none;
+}
+
+@keyframes tcard-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(237, 49, 58, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(237, 49, 58, 0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tcard:not(.tcard--soon):hover {
+    transform: translateY(-8px);
+    filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 28px rgba(237, 49, 58, 0.22));
+  }
+
+  .tcard:hover::after { opacity: 1; }
+  .tcard--soon:hover::after { opacity: 0.45; }
+
+  .tcard:not(.tcard--soon):hover .tcard__person { transform: scale(1.06); }
+
+  .tcard:not(.tcard--soon):hover .tcard__who {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.26);
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .tcard:not(.tcard--soon):hover .tcard__play {
+    transform: scale(1.1);
+    box-shadow: inset 0 0 0 4px var(--primary-color),
+                inset 0 0 0 5.5px #fff,
+                0 10px 26px -6px rgba(237, 49, 58, 0.8);
+  }
+
+  .tcard:not(.tcard--soon):hover .tcard__play::after { animation: tcard-pulse 1.4s ease-out infinite; }
+}
+
+/* keyboard: the play button is the card's one tab stop */
+.tcard:has(.tcard__play:focus-visible) { transform: translateY(-8px); }
+.tcard:has(.tcard__play:focus-visible)::after { opacity: 1; }
+.tcard:has(.tcard__play:focus-visible) .tcard__person { transform: scale(1.06); }
+
+/* ---- trust badges, under the video cards ----
+   An open strip, not tiles: each platform stands straight on the band,
+   centred, with a hairline between neighbours. Its name in the platform's
+   colour, the score, and what the score rests on. A star rating is five
+   masked stars filled to the exact score (--r), so 4.6 shows 4.6 stars.
+   Platforms with a public profile are links; the rest are plain. */
+.trust {
+  position: relative;
+  margin-top: 72px;
+}
+
+.trust__label {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 34px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.trust__label::before,
+.trust__label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.16));
+}
+
+.trust__label::after {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+}
+
+.trust__list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  list-style: none;
+}
+
+.trust__list > li + li {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* the first of each row starts flush with the cards above */
+.trust__list > li:first-child .trust__item { padding-left: 0; }
+
+.trust__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  height: 100%;
+  padding: 4px 16px 4px 28px;
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a.trust__item:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.trust__note {
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.trust__item:hover { transform: translateY(-3px); }
+  a.trust__item:hover .trust__note { color: #fff; }
+}
+
+.trust__brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  height: 24px;
+}
+
+.trust__brand svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.trust__word {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* each platform in its own colour, lifted where needed to read on black */
+.trust__item--clutch .trust__word::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--primary-color);
+}
+
+.trust__item--upwork .trust__word    { color: #6fda44; }
+.trust__item--goodfirms .trust__word { color: #5aa2ff; }
+.trust__item--justdial .trust__word  { color: #ff8a1f; }
+.trust__item--iso .trust__brand      { color: var(--primary-color); }
+.trust__item--iso .trust__word       { color: #fff; }
+
+.trust__score {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 34px;
+}
+
+.trust__score b {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.trust__score--text {
+  gap: 6px;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.trust__score--text svg {
+  width: 20px;
+  height: 20px;
+  color: #ffc83d;
+}
+
+.trust__stars {
+  --r: 5;
+  flex: none;
+  width: 76px;
+  height: 14px;
+  background: linear-gradient(90deg, #ffc83d calc(var(--r) / 5 * 100%), rgba(255, 255, 255, 0.2) 0);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E") left center / 15.2px 14px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E") left center / 15.2px 14px repeat-x;
+}
+
+.trust__note {
+  margin-top: auto;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* three a row: no hairline before the first of each row */
+@media (max-width: 1180px) {
+  .trust__list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 34px; }
+  .trust__list > li:nth-child(3n + 1) { border-left: 0; }
+  .trust__list > li .trust__item { padding-left: 28px; }
+  .trust__list > li:nth-child(3n + 1) .trust__item { padding-left: 0; }
+}
+
+/* two a row on phones */
+@media (max-width: 768px) {
+  .trust { margin-top: 48px; }
+  .trust__label { gap: 12px; margin-bottom: 24px; font-size: 11px; letter-spacing: 0.1em; }
+  .trust__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .trust__list > li:nth-child(n) { border-left: 1px solid rgba(255, 255, 255, 0.1); }
+  .trust__list > li:nth-child(odd) { border-left: 0; }
+  .trust__list > li:nth-child(n) .trust__item { padding-left: 18px; }
+  .trust__list > li:nth-child(odd) .trust__item { padding-left: 0; }
+  .trust__item { gap: 8px; padding: 2px 8px 2px 18px; }
+  .trust__word { font-size: 15px; }
+  .trust__score { min-height: 28px; }
+  .trust__score b { font-size: 26px; }
+  .trust__score--text { font-size: 16px; }
+  .trust__stars { width: 66px; height: 12px; -webkit-mask-size: 13.2px 12px; mask-size: 13.2px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trust__item, .trust__note { transition: none; }
+}
+
+/* tablet and phone: the three cards become a swipe rail, the way the
+   reference runs its own */
+@media (max-width: 1024px) {
+  .tband { --tband-pt: 72px; padding-top: 72px; padding-bottom: 80px; }
+
+  .tband__grid {
+    display: flex;
+    gap: 20px;
+    margin-inline: calc(var(--shell-gutter) * -1);
+    padding: 0 var(--shell-gutter) 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--shell-gutter);
+    scrollbar-width: none;
+  }
+
+  .tband__grid::-webkit-scrollbar { display: none; }
+
+  .tcard {
+    flex: 0 0 360px;
+    scroll-snap-align: start;
+    /* drop-shadow is clipped by the rail's overflow; a tighter one survives */
+    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.5));
+  }
+}
+
+@media (max-width: 768px) {
+  /* the id outranks the older ≤768 .home .test-sec block further down */
+  .home #testimonials { gap: 0; padding-top: 0; padding-bottom: 40px; }
+  .home #testimonials > .reviews { margin-top: 32px; }
+
+  .tband { --tband-pt: 56px; padding-top: 56px; padding-bottom: 60px; }
+  .tband__head { margin-bottom: 32px; }
+  .tband__grid { gap: 14px; }
+
+  .tcard { flex-basis: min(84vw, 340px); }
+  .tcard__thumb { aspect-ratio: 16 / 12.8; --who-h: 78px; }
+  .tcard__logo { height: 34px; padding: 5px 9px; }
+  .tcard__big { font-size: clamp(28px, 8.6vw, 34px); }
+  .tcard__who { gap: 12px; padding: 14px 14px 16px; }
+  .tcard__head { width: 46px; height: 46px; }
+  .tcard__name { font-size: 15.5px; }
+  .tcard__role { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcard,
+  .tcard__play,
+  .tcard__person,
+  .tcard__who { transition: none; }
+  .tcard__play::after { animation: none !important; }
+  .tcard:hover,
+  .tcard:has(.tcard__play:focus-visible) { transform: none !important; }
+  .tcard:hover .tcard__person,
+  .tcard:has(.tcard__play:focus-visible) .tcard__person { transform: none !important; }
 }
 
 .review__head {
@@ -13317,50 +14231,7 @@ body.is-apply-open {
     margin: 0 var(--shell-gutter);
   }
 
-  .home .services__slider {
-    position: static;
-    height: auto;
-    padding: 0 var(--shell-gutter);
-  }
-
-  /* the arrows drive a rail that no longer exists */
-  .home .services__arrows { display: none; }
-
-  .home .services__viewport {
-    position: static;
-    height: auto;
-    padding-bottom: 0;
-    overflow: visible;
-  }
-
-  .home .services__track {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-  }
-
-  .home .services__track .svc-card { width: 100%; }
-
-  .home .services__track .svc-card.is-collapsed {
-    --svc-w: 100%;
-    --svc-bg: #fff;
-  }
-
-  .home .services__track .svc-card.is-collapsed .svc-card__tag { opacity: 1; }
-
-  /* the divider separated columns; stacked, it separates rows */
-  .home .services__track .svc-card::after {
-    left: 0;
-    right: 0;
-    top: auto;
-    bottom: 0;
-    width: auto;
-    height: 1px;
-  }
-
-  /* a row separator with no row after it is a line under the section, which
-     is what made the new bottom space read as a gap rather than a margin */
-  .home .services__track .svc-card:last-child::after { display: none; }
+  .home .services .svx { padding: 0 var(--shell-gutter); }
 
   /* ---------- AI Solution / Salesforce Solutions ---------- */
   .home .ai-sec {
@@ -14341,7 +15212,7 @@ body.is-apply-open {
   .home .services__head,
   .home .services__index,
   .home .services__rule,
-  .home .services__slider,
+  .home .services .svx,
   .home .ai-sec__top,
   .home .sf-sec .ai-sec__top,
   .home .ai-sec__bottom,
