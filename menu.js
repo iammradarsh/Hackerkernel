@@ -27,9 +27,9 @@
      addressed by that page, not by a home-page anchor, so a service with its
      own page is always reached through it.
 
-     `#contact` is the exception: every page but industry-detail.html carries
-     its own, so it is resolved against the document rather than hard-coded to
-     the home footer. */
+     `#contact` is the exception: every page carries its own, so it is
+     resolved against the document rather than hard-coded to the home footer
+     (the fallback covers a future page that forgets the anchor). */
   var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   var contact = document.getElementById('contact') ? '#contact' : 'index.html#contact';
 

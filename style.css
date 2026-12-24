@@ -5523,11 +5523,55 @@ a.trust__item:focus-visible {
   gap: 32px;
   align-items: flex-start;
   flex: 1 1 auto;
-  min-width: 0;
   font-family: var(--font-jakarta);
   font-size: 16px;
   line-height: 24px;
   white-space: nowrap;
+}
+
+/* The cols used to carry min-width:0, so on a narrow tablet they were
+   squeezed past their own links and Social hung off the right edge. Now
+   they keep their natural minimum (each column's longest link) and the
+   brand gives way instead: it starts at the tagline's 287px and narrows,
+   the tagline wrapping, no further than the logo. Row layout only — in the
+   stacked layouts below, a flex basis would turn into a height. */
+@media (min-width: 901px) {
+  .footer__brand {
+    flex: 0 1 287px;
+    min-width: 160px;
+  }
+
+  .footer__tagline {
+    width: auto;
+    max-width: 287px;
+  }
+}
+
+/* 769-900: the shell still carries its 102px gutters here, which leaves
+   ~514px — not enough for the brand and three columns side by side. The
+   brand goes on top and the three columns get the full row, the way the
+   staff augmentation page's own tablet sheet already lays it out. The
+   fixed 371/278px heights are desktop measurements of the one-row layout,
+   so they come off and the content sets the height. */
+@media (min-width: 769px) and (max-width: 900px) {
+  .footer {
+    height: auto;
+    padding-bottom: 34px;
+  }
+
+  .footer__inner {
+    position: static;
+    height: auto;
+    gap: 30px;
+    padding: 40px var(--shell-gutter) 0;
+  }
+
+  .footer__top {
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  .footer__brand { height: auto; }
 }
 
 .footer__col {
@@ -5536,11 +5580,18 @@ a.trust__item:focus-visible {
   gap: 16px;
   align-items: flex-start;
   width: 180px;
+  /* 180px is Figma's width at 1280+, not a floor. Between ~769 and ~1180
+     the row runs out of room, and with these two fixed and Services allowed
+     down to 1px, Services was squeezed narrower than "Staff Augmentation"
+     and Social painted straight over it. Now the fixed columns give up their
+     slack first, and no column ever shrinks below its own longest link. */
+  flex: 0 1 180px;
+  min-width: max-content;
 }
 
 .footer__col--wide {
   flex: 1 0 0;
-  min-width: 1px;
+  min-width: max-content;
   width: auto;
 }
 
@@ -22359,20 +22410,21 @@ body.is-chatbot-open { overflow: hidden; }
     font-size: clamp(15px, 4vw, 16px);
   }
 
-  /* three columns on one nowrap line need ~540px. Two up, with Services -
-     the five-item column - allowed to take the full width it needs. */
+  /* One stacked column, as on every other page. This used to go two up, but
+     at phone width half a column can't hold "Staff Augmentation" or "Mobile
+     Development": both wrapped, ran into each other, and the footer no
+     longer matched the rest of the site. */
   .csl-page .footer__cols {
-    flex-wrap: wrap;
-    gap: 24px;
+    flex-direction: column;
+    gap: 20px;
     white-space: normal;
   }
 
   .csl-page .footer__col,
   .csl-page .footer__col--wide {
-    flex: 1 1 calc(50% - 12px);
-    width: auto;
-    min-width: 140px;
-    gap: 4px;
+    width: 100%;
+    flex: 0 0 auto;
+    gap: 6px;
   }
 
   /* the 8px list gap goes to the links themselves: 44px of target each,
@@ -23354,39 +23406,30 @@ body.is-chatbot-open { overflow: hidden; }
     font-size: clamp(15px, 4vw, 16px);
   }
 
-  /* three columns on one nowrap line need ~540px. Two up, with Services -
-     the five-item column - allowed to take the full width it needs. */
+  /* One stacked column, as on every other page. This used to go two up, but
+     at phone width half a column can't hold "Staff Augmentation" or "Mobile
+     Development": both wrapped into each other even with extra link padding,
+     and the footer no longer matched the rest of the site. Full width, no
+     link wraps, so the 8px list gap can go to the links' 44px targets. */
   .tv-page .footer__cols {
-    flex-wrap: wrap;
-    gap: 24px;
+    flex-direction: column;
+    gap: 20px;
     white-space: normal;
   }
 
   .tv-page .footer__col,
   .tv-page .footer__col--wide {
-    flex: 1 1 calc(50% - 12px);
-    width: auto;
-    min-width: 140px;
-    gap: 4px;
+    width: 100%;
+    flex: 0 0 auto;
+    gap: 6px;
   }
 
-  /* Most of the 8px list gap goes to the links themselves: 44px of target
-     each, rather than 24px links with dead space between them.
-
-     The 4px that stays is doing real work. Two entries in Services -
-     "Staff Augumentation" and "Mobile Development" - wrap to two lines in a
-     half-width column, and a wrapped link is taller than the 44px floor, so
-     with `gap: 0` its second line sits flush against the next link's first
-     and the two read as one item. The gap plus the link's own padding is
-     what keeps them apart at any wrap. */
-  .tv-page .footer__col ul { gap: 4px; }
+  .tv-page .footer__col ul { gap: 0; }
 
   .tv-page .footer__col a {
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: 4px 0;
-    line-height: 1.35;
   }
 
   .tv-page .footer__bar {
