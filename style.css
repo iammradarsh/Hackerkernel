@@ -1204,6 +1204,14 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
               background-color var(--cta-ease);
 }
 
+/* The first hover used to stall ~60ms: the arrow rests at opacity 0, so Chrome
+   never painted its SVG until that hover, then had to decode, rasterise and
+   layerise it (and the ring) mid-transition. Promoting both up front pays that
+   at load. Not the disc: a will-change:transform layer can keep the raster
+   scale it started at, and it starts at 4px — it would end up blurry. */
+.nav-links__cta-ring,
+.nav-links__cta-arrow { will-change: transform, opacity; }
+
 .nav-links__cta-ring {
   width: 0.525em;
   height: 0.525em;
@@ -1334,19 +1342,24 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   transition: color 0.12s ease;
 }
 
-/* one white pill inset 2px, clipped back to a 44px disc at rest — hover opens
-   the clip leftwards so the disc grows into the full pill, leaving the 2px of
-   button showing all round as the outline of the final state */
+/* one white pill inset 2px, a 44px disc at rest — hover widens it leftwards
+   from its right edge so the disc grows into the full pill, leaving the 2px of
+   button showing all round as the outline of the final state.
+
+   This used to be a clip-path transition (inset from calc(100% - 44px) to 0).
+   Chrome hands clip-path animations to the compositor, and the first one on
+   the page could skip the sweep and land on full width in a single frame.
+   Width on an absolute box is just as cheap here — it reflows nothing else —
+   and a 136px radius gives the identical disc-then-pill shape. */
 .pill-btn__circle {
   position: absolute;
   top: 2px;
   right: 2px;
   bottom: 2px;
-  left: 2px;
+  width: 44px;
   border-radius: 136px;
   background: #fff;
-  clip-path: inset(0 0 0 calc(100% - 44px) round 136px);
-  transition: clip-path 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: width 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* right-anchored so the icon holds its place in the disc as the pill opens */
@@ -1360,7 +1373,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 .pill-btn:hover .pill-btn__circle,
 .pill-btn:focus-visible .pill-btn__circle {
-  clip-path: inset(0 round 136px);
+  width: calc(100% - 4px);
 }
 
 /* the delay lives on the hover state only, so the flip back to white on
@@ -22285,7 +22298,7 @@ body.is-chatbot-open { overflow: hidden; }
      any panel width rather than at one.
 
      It stays `relative`, never `static`: `.pill-btn` is the containing block
-     for `.pill-btn__circle`, which is absolute on `inset: 2px`. Drop the
+     for `.pill-btn__circle`, which is absolute 2px in from its edges. Drop the
      positioning and that white disc reparents to `.cs-work` and inflates to
      the full height of the section - a white sheet over every card, with the
      reload icon stranded in its top corner. */
@@ -22298,12 +22311,12 @@ body.is-chatbot-open { overflow: hidden; }
 
   /* The pill is 48px tall and 139px wide at rest, so the target is already
      over 44px - left at its design size rather than stretched full width,
-     which is what the white sweep's 44px disc clip is measured against. */
+     which is what the white sweep's 44px disc is measured against. */
 
   /* the sweep and the label flip are hover-only, and no hover state resolves
      on tap - press is the touch equivalent. Scoped to this page's button, so
      `.pill-btn` everywhere else is untouched. */
-  .csl-page .cs-more:active .pill-btn__circle { clip-path: inset(0 round 136px); }
+  .csl-page .cs-more:active .pill-btn__circle { width: calc(100% - 4px); }
 
   .csl-page .cs-more:active .pill-btn__label {
     color: var(--text-color);
