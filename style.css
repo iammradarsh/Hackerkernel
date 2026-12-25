@@ -1855,7 +1855,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   width: max-content;
   padding-left: 13px;
   /* 52s for 10 cards keeps the old pace of 62s for 12 */
-  animation: brand-scroll 52s linear infinite;
+  animation: brand-scroll 57.2s linear infinite;
 }
 
 .brands:hover .brands__track,
@@ -1865,8 +1865,9 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 @keyframes brand-scroll {
   from { transform: translateX(0); }
-  /* one full set: 10 cards + 10 gaps, so the second set lands where the first began */
-  to   { transform: translateX(calc(-1 * (261px * 10 + 28px * 10))); }
+  /* one full set: 11 cards + 11 gaps, so the second set lands where the first
+     began (the duration grows with the count, 5.2s a card, to keep the pace) */
+  to   { transform: translateX(calc(-1 * (261px * 11 + 28px * 11))); }
 }
 
 .brand {
@@ -3395,6 +3396,13 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 @media (min-width: 769px) and (max-height: 620px) {
   .proj-card__inner { min-height: 500px; }
 }
+
+/* Script.js sets this when a pinned card would run past the bottom of the
+   window (short window, zoomed browser): same plain list as the fallback
+   above, so every button can be scrolled to */
+.proj-stack.proj-stack--flat { gap: 28px; }
+.proj-stack--flat .proj-card { position: relative; top: auto; }
+.proj-stack--flat .proj-card__inner { transform: none; }
 
 /* under ~820px of window the card is below its 600px design height, so the
    spacing tightens to keep every card the same height in the stack (the

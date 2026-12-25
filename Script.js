@@ -1882,6 +1882,28 @@
   (function () {
     var cards = Array.prototype.slice.call(document.querySelectorAll('.proj-card'));
     if (!cards.length) return;
+
+    /* A card pins at its sticky top and stays there, so if its own height
+       runs past the bottom of the window, the part below the fold (the View
+       Case Study button and the Watch link) can never be scrolled to. The
+       CSS only guesses at that with a max-height query; a card's height
+       depends on its copy, the width and the browser zoom, so measure it:
+       when any pinned card would not fit, the stack becomes a plain list. */
+    var stack = cards[0].parentNode;
+    var fit = function () {
+      stack.classList.remove('proj-stack--flat');
+      var spill = cards.some(function (card) {
+        var cs = window.getComputedStyle(card);
+        if (cs.position !== 'sticky') return false;
+        return parseFloat(cs.top) + card.offsetHeight > window.innerHeight - 8;
+      });
+      stack.classList.toggle('proj-stack--flat', spill);
+    };
+
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var pins = [];
@@ -1921,6 +1943,7 @@
     paint();
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', function () { measure(); queue(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); queue(); });
   })();
 
   /* ---------- Eased page scrolling ----------
