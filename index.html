@@ -1154,32 +1154,72 @@
     </section>
 
     <!-- ================= Awards & Recognition =================
-         A big figure and the press that has covered HackerKernel. The ten
-         logos are the "Our Story" press icons on the live hackerkernel.com
-         (front_asset/assets/news_link/story-icon-1..10.png), so the figure
-         counts real coverage, not awards. Two publication names could not be
-         read off their icons (press-m, press-hash: data-pending, alt is a
-         stand-in); name them before launch. When real awards exist, add them
-         and change the figure and its label to match. -->
+         The press that has covered HackerKernel. The logos are the "Our
+         Story" press icons on the live hackerkernel.com (story-icon-1..10);
+         the article links are the ones that section opens. Each story card
+         was checked live on 25 Dec 2026 and carries the article's own
+         headline, except YourStory, which blocks automated reads: its
+         headline is taken from the article's address. Money Bhaskar's
+         article now returns 404 and Prabhat Khabar's link only opens the
+         paper's front page, so those, and the three with no link on the live
+         site, are named in "Also featured in" without a link. When real
+         awards exist, add them and change the figure and its label. -->
     <section class="aw-sec" id="awards" aria-labelledby="aw-title">
-      <div class="aw-sec__inner">
+      <div class="aw-sec__head">
         <div class="aw-sec__intro">
           <div class="sec-badge sec-badge--white"><b>#</b>Recognition</div>
           <h2 class="aw-sec__title" id="aw-title">Awards &amp; <em>Recognition</em></h2>
-          <p class="aw-sec__num"><span class="aw-sec__fig">10</span><span class="aw-sec__unit">media<br>features</span></p>
-          <p class="aw-sec__lede">Publications across India have written about HackerKernel and the products we build.</p>
+          <p class="aw-sec__lede">National publications have told the HackerKernel story: a Bhopal startup that began in 2015 with less than &#8377;5,000.</p>
         </div>
-        <ul class="aw-logos" aria-label="Featured in">
-          <li class="aw-logo"><img src="assets/press/yourstory.png" alt="YourStory" width="92" height="92" loading="lazy"></li>
-          <li class="aw-logo"><img src="assets/press/the-better-india.png" alt="The Better India" width="92" height="92" loading="lazy"></li>
-          <li class="aw-logo" data-pending><img src="assets/press/press-m.png" alt="Press feature" width="92" height="92" loading="lazy"></li>
-          <li class="aw-logo"><img src="assets/press/aaj-tak.png" alt="Aaj Tak" width="92" height="92" loading="lazy"></li>
-          <li class="aw-logo"><img src="assets/press/money-bhaskar.png" alt="Money Bhaskar" width="92" height="92" loading="lazy"></li>
-          <li class="aw-logo" data-pending><img src="assets/press/press-hash.png" alt="Press feature" width="92" height="92" loading="lazy"></li>
-          <li class="aw-logo"><img src="assets/press/peoples-samachar.png" alt="Peoples Samachar" width="92" height="92" loading="lazy"></li>
-          <li class="aw-logo"><img src="assets/press/sach-express.png" alt="Sach Express" width="92" height="92" loading="lazy"></li>
-          <li class="aw-logo"><img src="assets/press/startup-monk.png" alt="Startup Monk" width="92" height="92" loading="lazy"></li>
-          <li class="aw-logo"><img src="assets/press/inventiva.png" alt="Inventiva" width="92" height="92" loading="lazy"></li>
+        <p class="aw-sec__num"><span class="aw-sec__fig">10</span><span class="aw-sec__unit">media<br>features</span></p>
+      </div>
+
+      <ul class="aw-stories">
+        <li class="aw-story aw-story--lead">
+          <a class="aw-story__link" href="https://thebetterindia.com/158585/startup-bhopal-husain-hackerkernel/" target="_blank" rel="noopener">
+            <span class="aw-story__src"><span class="aw-story__logo"><img src="assets/press/the-better-india.png" alt="" width="92" height="92" loading="lazy"></span><span class="aw-story__pub">The Better India</span></span>
+            <span class="aw-story__title">&ldquo;Dropped Out of College, Trolled by Tech Gurus. At 21, Startup Has 1Cr Turnover&rdquo;</span>
+            <span class="aw-story__more">Read the story<span class="aw-story__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+          </a>
+        </li>
+        <li class="aw-story">
+          <a class="aw-story__link" href="https://yourstory.com/2018/08/18-year-old-coder-launches-startup-rs-5000-reports-revenues-rs-1-crore-3-years/" target="_blank" rel="noopener">
+            <span class="aw-story__src"><span class="aw-story__logo"><img src="assets/press/yourstory.png" alt="" width="92" height="92" loading="lazy"></span><span class="aw-story__pub">YourStory</span></span>
+            <span class="aw-story__title">&ldquo;18-year-old coder launches startup with Rs 5,000, reports revenues of Rs 1 crore in 3 years&rdquo;</span>
+            <span class="aw-story__more">Read the story<span class="aw-story__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+          </a>
+        </li>
+        <li class="aw-story">
+          <a class="aw-story__link" href="https://www.indiatimes.com/trending/once-trolled-by-tech-gurus-21-yo-techie-from-bhopal-now-has-a-startup-with-rs-1-crore-turnover/articleshow/129108105.html" target="_blank" rel="noopener">
+            <span class="aw-story__src"><span class="aw-story__logo"><img src="assets/press/indiatimes.png" alt="" width="92" height="92" loading="lazy"></span><span class="aw-story__pub">Indiatimes</span></span>
+            <span class="aw-story__title">&ldquo;Once Trolled By Tech Gurus, 21-YO Techie From Bhopal Now Has A Startup With Rs 1 Crore Turnover&rdquo;</span>
+            <span class="aw-story__more">Read the story<span class="aw-story__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+          </a>
+        </li>
+        <li class="aw-story">
+          <a class="aw-story__link" href="https://www.mensxp.com/social-hits/viral/47200-after-dropping-out-of-college-a-21-year-old-rsquo-s-startup-now-has-a-1-crore-turnover.html" target="_blank" rel="noopener">
+            <span class="aw-story__src"><span class="aw-story__logo"><img src="assets/press/mensxp.png" alt="" width="92" height="92" loading="lazy"></span><span class="aw-story__pub">MensXP</span></span>
+            <span class="aw-story__title">&ldquo;After Dropping Out Of College, A 21-Year-Old&rsquo;s Startup Now Has A 1 Crore Turnover&rdquo;</span>
+            <span class="aw-story__more">Read the story<span class="aw-story__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+          </a>
+        </li>
+        <li class="aw-story">
+          <a class="aw-story__link" href="https://www.aajtak.in/education/photo/education-18-year-old-husain-saify-coder-launches-startup-with-rs-5-000-reports-revenues-of-rs-1-crore-in-3-years-hackerkernel-tedu-586910-2018-08-30" target="_blank" rel="noopener">
+            <span class="aw-story__src"><span class="aw-story__logo"><img src="assets/press/aaj-tak.png" alt="" width="92" height="92" loading="lazy"></span><span class="aw-story__pub">Aaj Tak</span></span>
+            <span class="aw-story__title" lang="hi">&ldquo;5000 &#2360;&#2375; &#2358;&#2369;&#2352;&#2370; &#2325;&#2367;&#2351;&#2366; &#2341;&#2366; &#2348;&#2367;&#2332;&#2344;&#2375;&#2360;, 21 &#2360;&#2366;&#2354; &#2325;&#2366; &#2351;&#2375; &#2354;&#2337;&#2364;&#2325;&#2366; &#2320;&#2360;&#2375; &#2348;&#2344;&#2366; &#2325;&#2352;&#2379;&#2337;&#2364;&#2346;&#2340;&#2367;!&rdquo;</span>
+            <span class="aw-story__more">Read the story<span class="aw-story__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="aw-also">
+        <p class="aw-also__label">Also featured in</p>
+        <ul class="aw-also__logos">
+          <li><img src="assets/press/money-bhaskar.png" alt="Money Bhaskar" width="92" height="92" loading="lazy"></li>
+          <li><img src="assets/press/peoples-samachar.png" alt="Peoples Samachar" width="92" height="92" loading="lazy"></li>
+          <li><img src="assets/press/sach-express.png" alt="Sach Express" width="92" height="92" loading="lazy"></li>
+          <li><img src="assets/press/startup-monk.png" alt="Startup Monk" width="92" height="92" loading="lazy"></li>
+          <li><img src="assets/press/inventiva.png" alt="Inventiva" width="92" height="92" loading="lazy"></li>
         </ul>
       </div>
     </section>
