@@ -2951,7 +2951,12 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   --accent: var(--card-tint);
   position: sticky;
   top: calc(var(--proj-top) + var(--i, 0) * var(--proj-peek));
-  height: var(--proj-h);
+  /* a floor, not a fixed height: on a short screen --proj-h drops to 500px,
+     and a fixed height cut the View Case Study button off at the bottom
+     (the inner box hides its overflow). Now the card grows to fit instead. */
+  height: auto;
+  min-height: var(--proj-h);
+  display: flex;
 }
 
 .proj-card__inner {
@@ -2959,7 +2964,9 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   position: relative;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
   padding: var(--pad);
   overflow: hidden;   /* crops the tile strip at the card's right edge */
   border-radius: 18px;
@@ -3091,6 +3098,36 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   font-weight: 400;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.8);
+}
+
+/* tech / sector chips (copy doc v4: three per slide) — glass pills that take
+   the card's own tint, so each slide's chips match its colour */
+.proj-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  list-style: none;
+}
+
+.proj-card__chips li {
+  padding: 6px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.proj-card__chips li:first-child {
+  border-color: color-mix(in srgb, var(--card-tint) 55%, transparent);
+  color: var(--card-tint);
 }
 
 /* ---------- bottom: highlights left, CTA + tile strip right ---------- */
@@ -3334,6 +3371,8 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   .proj-card__logo-name { font-size: 11px; }
   .proj-card__logo--argos .proj-card__logo-name { font-size: 10px; }
   .proj-card__desc { margin-top: 14px; font-size: 14px; }
+  .proj-card__chips { gap: 6px; margin-top: 14px; }
+  .proj-card__chips li { padding: 5px 11px; font-size: 12px; }
 
   .proj-card__bottom {
     grid-template-columns: minmax(0, 1fr);
@@ -3355,6 +3394,19 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 @media (min-width: 769px) and (max-height: 620px) {
   .proj-card__inner { min-height: 500px; }
+}
+
+/* under ~820px of window the card is below its 600px design height, so the
+   spacing tightens to keep every card the same height in the stack (the
+   min-height above is only the fallback when even this does not fit) */
+@media (min-width: 769px) and (max-height: 820px) {
+  .proj-card__inner { --pad: clamp(24px, 2.6vw, 36px); }
+  .proj-card__desc { margin-top: 14px; }
+  .proj-card__chips { margin-top: 12px; }
+  .proj-card__bottom { padding-top: 16px; }
+  .proj-card__aside { gap: 9px; }
+  .proj-card__facts { gap: 5px; }
+  .proj-card__actions { gap: 10px 22px; margin-top: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
