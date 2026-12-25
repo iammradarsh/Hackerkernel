@@ -1267,6 +1267,91 @@
       </div>
     </section>
 
+    <!-- ================= Global Presence =================
+         The two offices, from the site's structured data (head, "address").
+         Phone and email are the ones the live hackerkernel.com footer lists;
+         the India office has no phone of its own on record yet, so its card
+         shows none (add a gp-office__link tel: line when there is one). The
+         local times are live: Script.js fills each [data-gp-tz] card's clock
+         and its day/night icon. The
+         pins sit on assets/world-map.png by percentage (--x, --y). -->
+    <section class="gp-sec" id="global-presence" aria-labelledby="gp-title" data-nav-dark>
+      <div class="gp-sec__map" aria-hidden="true">
+        <img src="assets/world-map.png" alt="">
+        <!-- the route between the offices, in the map image's own 1024x521
+             units: a dashed arc that flows, and a light that travels it -->
+        <svg class="gp-arc" viewBox="0 0 1024 521" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="gp-arc-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ed313a" stop-opacity="0.2"/>
+              <stop offset="0.5" stop-color="#ff6a70"/>
+              <stop offset="1" stop-color="#ed313a" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+          <path id="gp-route" class="gp-arc__line" d="M295 211.5 Q500 120 708.6 274"/>
+          <path class="gp-arc__flow" d="M295 211.5 Q500 120 708.6 274"/>
+          <circle class="gp-arc__comet" r="5">
+            <animateMotion dur="4.5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.45 0 0.55 1"><mpath href="#gp-route"/></animateMotion>
+          </circle>
+        </svg>
+        <span class="gp-pin" style="--x: 28.8%; --y: 40.6%"><i></i><b>Newark, USA</b></span>
+        <span class="gp-pin gp-pin--late" style="--x: 69.2%; --y: 52.6%"><i></i><b>Bhopal, India</b></span>
+      </div>
+
+      <div class="gp-sec__head">
+        <div class="sec-badge"><b>#</b>GlobalPresence</div>
+        <h2 class="gp-sec__title" id="gp-title">Our Global <em>Presence</em></h2>
+        <p class="gp-sec__lede">Offices in the USA and India, with working hours that overlap yours.</p>
+      </div>
+
+      <div class="gp-sec__grid">
+        <article class="gp-office" data-gp-tz="America/New_York">
+          <span class="gp-office__code" aria-hidden="true">US</span>
+          <div class="gp-office__top">
+            <span class="gp-office__chip"><svg class="gp-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g fill="#b22234"><rect y="0" width="30" height="1.54"/><rect y="3.08" width="30" height="1.54"/><rect y="6.15" width="30" height="1.54"/><rect y="9.23" width="30" height="1.54"/><rect y="12.3" width="30" height="1.54"/><rect y="15.38" width="30" height="1.54"/><rect y="18.46" width="30" height="1.54"/></g><rect width="12" height="10.77" fill="#3c3b6e"/></svg>United States</span>
+            <span class="gp-office__sky" aria-hidden="true"><svg class="gp-office__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="gp-office__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>
+          </div>
+          <p class="gp-office__time"><span class="gp-office__clock">--:--</span><span class="gp-office__ampm"></span><span class="gp-office__zone">ET</span></p>
+          <p class="gp-office__day">Local time</p>
+          <h3 class="gp-office__city">Newark, Delaware</h3>
+          <p class="gp-office__role">US office</p>
+          <address class="gp-office__addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zm0-9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>131 Continental Dr, Suite 305<br>Newark, DE 19713, USA</span></address>
+          <div class="gp-office__actions">
+            <a class="gp-btn gp-btn--solid" href="tel:+16624434057"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 4.2-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.2 1.3v2.6a2.1 2.1 0 0 1-2.3 2.1C10.7 19 5 13.3 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></svg>+1-662-443-4057</a>
+            <a class="gp-btn" href="https://www.google.com/maps/search/?api=1&amp;query=131%20Continental%20Dr%20Suite%20305%2C%20Newark%2C%20DE%2019713" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>Directions</a>
+          </div>
+        </article>
+        <article class="gp-office" data-gp-tz="Asia/Kolkata">
+          <span class="gp-office__code" aria-hidden="true">IN</span>
+          <div class="gp-office__top">
+            <span class="gp-office__chip"><svg class="gp-flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="6.67" fill="#ff9933"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width="0.6"/></svg>India</span>
+            <span class="gp-office__sky" aria-hidden="true"><svg class="gp-office__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="gp-office__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span>
+          </div>
+          <p class="gp-office__time"><span class="gp-office__clock">--:--</span><span class="gp-office__ampm"></span><span class="gp-office__zone">IST</span></p>
+          <p class="gp-office__day">Local time</p>
+          <h3 class="gp-office__city">Bhopal, Madhya Pradesh</h3>
+          <p class="gp-office__role">India office</p>
+          <address class="gp-office__addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zm0-9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>IT Park, B37, Abbas Nagar, Gandhi Nagar<br>Bhopal, Madhya Pradesh 462036, India</span></address>
+          <div class="gp-office__actions">
+            <a class="gp-btn" href="https://www.google.com/maps/search/?api=1&amp;query=IT%20Park%20B37%20Abbas%20Nagar%20Gandhi%20Nagar%20Bhopal%20462036" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>Directions</a>
+          </div>
+        </article>
+        <aside class="gp-contact">
+          <p class="gp-contact__kicker">Talk to us</p>
+          <p class="gp-contact__title">One team,<br>two time zones.</p>
+          <p class="gp-contact__text">Tell us what you are building and we will set up a call at a time that suits you.</p>
+          <ul class="gp-contact__rows">
+            <li><a href="mailto:hello@hackerkernel.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>hello@hackerkernel.com</a></li>
+            <li><a href="tel:+16624434057"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 4.2-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.2 1.3v2.6a2.1 2.1 0 0 1-2.3 2.1C10.7 19 5 13.3 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></svg>+1-662-443-4057</a></li>
+          </ul>
+          <a class="pill-btn gp-contact__btn" href="/contact/" data-talk aria-controls="talk-form">
+            <span class="pill-btn__label">Book a Free 30-Min Call</span>
+            <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+          </a>
+        </aside>
+      </div>
+    </section>
+
     <!-- ================= FAQ =================
          The Travel Tech page's FAQ component (.tv-faq / .tv-q), re-laid for the
          home page by .home-faq in style.css. Script.js opens one row at a time
@@ -1299,6 +1384,7 @@
                 <span class="tv-chat__mark">
                   <img src="assets/travel/fq-ring.svg" alt="">
                   <i></i>
+                  <img class="tv-chat__arrow" src="assets/lt-cta-arrow.svg" alt="">
                 </span>
               </span>
               <span class="tv-chat__rule"></span>

@@ -5555,6 +5555,526 @@ a.review__src:focus-visible { color: #ed313a; }
 }
 
 /* ===========================================================
+   Global Presence
+   =========================================================== */
+/* A dark band with the dotted world map behind it, inverted to light dots.
+   The map is alive: a soft light sweeps across the dots, each office pin
+   pulses, and a dashed arc flows from Newark to Bhopal with a light running
+   along it. Two office cards (live clock, day/night icon, actions) and a red
+   contact card sit over it. In flow off the shared gutter: three across,
+   the contact card under the offices from 1180 down, one column on a phone. */
+@property --gp-sweep {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -20%;
+}
+
+.gp-sec {
+  position: relative;
+  overflow: hidden;
+  padding: 96px var(--shell-gutter) 88px;
+  background:
+    radial-gradient(60% 70% at 85% 10%, rgba(237, 49, 58, 0.18), transparent 60%),
+    radial-gradient(50% 60% at 10% 100%, rgba(237, 49, 58, 0.08), transparent 60%),
+    #161414;
+  color: #fff;
+}
+
+.gp-sec__map {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: min(1180px, 92%);
+  aspect-ratio: 1024 / 521;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* the dots, lit by a band of light that drifts left to right */
+.gp-sec__map img {
+  width: 100%;
+  height: 100%;
+  filter: invert(1);
+  opacity: 0.42;
+  -webkit-mask-image: linear-gradient(100deg, rgba(0,0,0,0.45) calc(var(--gp-sweep) - 18%), #000 var(--gp-sweep), rgba(0,0,0,0.45) calc(var(--gp-sweep) + 18%));
+          mask-image: linear-gradient(100deg, rgba(0,0,0,0.45) calc(var(--gp-sweep) - 18%), #000 var(--gp-sweep), rgba(0,0,0,0.45) calc(var(--gp-sweep) + 18%));
+  animation: gp-sweep 9s linear infinite;
+}
+
+@keyframes gp-sweep {
+  from { --gp-sweep: -20%; }
+  to   { --gp-sweep: 120%; }
+}
+
+.gp-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gp-arc__line {
+  fill: none;
+  stroke: rgba(237, 49, 58, 0.28);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* dashes that flow from the US towards India */
+.gp-arc__flow {
+  fill: none;
+  stroke: url(#gp-arc-grad);
+  stroke-width: 2;
+  stroke-dasharray: 6 10;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: gp-flow 1.6s linear infinite;
+}
+
+@keyframes gp-flow { to { stroke-dashoffset: -32; } }
+
+.gp-arc__comet {
+  fill: #fff;
+  filter: drop-shadow(0 0 6px #ed313a) drop-shadow(0 0 14px rgba(237, 49, 58, 0.8));
+}
+
+.gp-pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+
+.gp-pin i {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(237, 49, 58, 0.25), 0 0 18px 4px rgba(237, 49, 58, 0.55);
+}
+
+.gp-pin i::before,
+.gp-pin i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--primary-color);
+  animation: gp-ping 2.4s ease-out infinite;
+}
+
+.gp-pin i::after { animation-delay: 1.2s; }
+.gp-pin--late i::before { animation-delay: 0.6s; }
+.gp-pin--late i::after  { animation-delay: 1.8s; }
+
+@keyframes gp-ping {
+  0%   { transform: scale(1);   opacity: 0.9; }
+  100% { transform: scale(4.4); opacity: 0; }
+}
+
+.gp-pin b {
+  position: absolute;
+  left: 16px;
+  top: -12px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  background: rgba(22, 20, 20, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.gp-sec__head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 640px;
+  margin-bottom: 220px;   /* lets the map and its pins read above the cards */
+}
+
+.gp-sec__title {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.gp-sec__title em { font-style: normal; color: var(--primary-color); }
+
+.gp-sec__lede {
+  font-size: 18px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.gp-sec__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1fr);
+  gap: 20px;
+}
+
+/* ---- office card: glass over the map, a big faint country code behind,
+   and a red rim that lights up on hover ---- */
+.gp-office {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px 26px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02) 60%);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+  transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+/* a red glow that follows the top edge */
+.gp-office::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(237, 49, 58, 0.9), transparent);
+  opacity: 0.5;
+  transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gp-office:hover {
+    transform: translateY(-6px);
+    border-color: rgba(237, 49, 58, 0.45);
+    box-shadow: 0 30px 60px -30px rgba(237, 49, 58, 0.45);
+  }
+  .gp-office:hover::before { opacity: 1; }
+  .gp-office:hover .gp-office__code { color: rgba(237, 49, 58, 0.14); transform: translateY(-6px); }
+}
+
+.gp-office__code {
+  position: absolute;
+  z-index: -1;
+  right: -6px;
+  bottom: -28px;
+  font-size: 150px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  transition: color 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gp-office__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.gp-office__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px 0 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gp-flag { width: 24px; height: 16px; border-radius: 3px; }
+
+/* sun by day, moon by night: Script.js sets .is-night on the card */
+.gp-office__sky {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 200, 61, 0.12);
+}
+
+.gp-office__sky svg { grid-area: 1 / 1; width: 18px; height: 18px; transition: opacity 0.4s ease, transform 0.6s ease; }
+.gp-office__sun { fill: #ffc83d; stroke: #ffc83d; stroke-width: 1.6; stroke-linecap: round; animation: gp-spin 18s linear infinite; }
+.gp-office__moon { fill: #cfd6ff; opacity: 0; transform: rotate(-30deg); }
+.gp-office.is-night .gp-office__sky { background: rgba(160, 175, 255, 0.12); }
+.gp-office.is-night .gp-office__sun { opacity: 0; transform: rotate(60deg); }
+.gp-office.is-night .gp-office__moon { opacity: 1; transform: none; }
+
+@keyframes gp-spin { to { transform: rotate(360deg); } }
+
+.gp-office__time {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.gp-office__clock {
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gp-office__ampm { font-size: 15px; font-weight: 600; }
+.gp-office__zone { font-size: 13px; font-weight: 600; color: var(--primary-color); }
+
+.gp-office__day {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.gp-office__city {
+  margin-top: 22px;
+  padding-top: 20px;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.gp-office__role {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.gp-office__addr {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 14.5px;
+  font-style: normal;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.gp-office__addr svg { flex: none; width: 18px; height: 18px; margin-top: 2px; fill: var(--primary-color); }
+
+.gp-office__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.gp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.gp-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gp-btn--solid { border-color: var(--primary-color); background: var(--primary-color); }
+
+.gp-btn:hover,
+.gp-btn:focus-visible { border-color: #fff; background: #fff; color: var(--text-color); }
+
+/* ---- contact card: the same dark glass as the offices, set apart by a
+   red glow in its corner, slow rings echoing the map pins, and the one red
+   button in the section ---- */
+.gp-contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  border: 1px solid rgba(237, 49, 58, 0.35);
+  border-radius: 22px;
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(237, 49, 58, 0.26), transparent 65%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 60%);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+}
+
+.gp-contact::before,
+.gp-contact::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -60px;
+  top: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px solid rgba(237, 49, 58, 0.45);
+  animation: gp-ring 6s ease-out infinite;
+  pointer-events: none;
+}
+
+.gp-contact::after { animation-delay: 3s; }
+
+@keyframes gp-ring {
+  0%   { transform: scale(0.35); opacity: 0.9; }
+  100% { transform: scale(1.5);  opacity: 0; }
+}
+
+.gp-contact__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.gp-contact__kicker::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  box-shadow: 0 0 10px 2px rgba(237, 49, 58, 0.6);
+}
+
+.gp-contact__title {
+  margin-top: 14px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.gp-contact__text {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.gp-contact__rows {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 20px;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gp-contact__rows li { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+
+.gp-contact__rows a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  transition: color 0.3s ease, padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gp-contact__rows a::after {
+  content: "\2197";
+  margin-left: auto;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.35);
+  transition: color 0.3s ease, transform 0.35s ease;
+}
+
+.gp-contact__rows a:hover,
+.gp-contact__rows a:focus-visible { padding-left: 8px; color: #ff8a8f; }
+.gp-contact__rows a:hover::after,
+.gp-contact__rows a:focus-visible::after { color: var(--primary-color); transform: translate(2px, -2px); }
+
+/* red icon discs, like the pins */
+.gp-contact__rows svg {
+  flex: none;
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgba(237, 49, 58, 0.16);
+  fill: none;
+  stroke: #ff6a70;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+/* the one red button in the section */
+.gp-contact__btn { margin-top: auto; background: var(--primary-color); }
+.gp-contact__rows + .gp-contact__btn { margin-top: 26px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gp-sec__map img,
+  .gp-arc__flow,
+  .gp-pin i::before,
+  .gp-pin i::after,
+  .gp-office__sun,
+  .gp-contact::before,
+  .gp-contact::after { animation: none; }
+  .gp-arc__comet { display: none; }
+  .gp-sec__map img { -webkit-mask-image: none; mask-image: none; }
+  .gp-office, .gp-office__code { transition: none; }
+}
+
+@media (max-width: 1180px) {
+  .gp-sec__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gp-contact { grid-column: 1 / -1; }
+  .gp-sec__head { margin-bottom: 160px; }
+  .gp-sec__map { top: 72px; }   /* keep the arc's crest under the subline */
+}
+
+@media (max-width: 1024px) {
+  .gp-sec { padding: 72px var(--shell-gutter) 72px; }
+}
+
+@media (max-width: 640px) {
+  .gp-sec { padding: 56px var(--shell-gutter) 56px; }
+  /* a 720px map, slid so the US and India pins (28.8% and 69.2% across)
+     both land in the gap between the heading and the first card */
+  .gp-sec__map { top: 100px; left: -167px; width: 720px; transform: none; }
+  .gp-pin b { display: none; }
+  .gp-sec__head { margin-bottom: 150px; }
+  .gp-sec__title { font-size: clamp(28px, 8vw, 34px); }
+  .gp-sec__lede { font-size: 15px; }
+  .gp-sec__grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .gp-office, .gp-contact { padding: 22px; }
+  .gp-office__clock { font-size: 40px; }
+  .gp-office__city { font-size: 20px; }
+  .gp-office__code { font-size: 120px; }
+  .gp-contact__title { font-size: 26px; }
+}
+
+/* ===========================================================
    Our Process
    =========================================================== */
 /* Figma stacks two fills on this frame: a white→#f4f4f4 radial, and an
@@ -13007,6 +13527,124 @@ body.is-menu-open .talk-tab {
   color: var(--sub-text-color);
 }
 
+/* ---- open / close animation ----
+   Travel Tech swaps the answer between display:none and block, which snaps.
+   Here the body is a two-row grid whose answer row runs 0fr -> 1fr, so the
+   row eases open to the answer's own height and back. Everything that the
+   base styles change between closed and open (row gap, alignment, padding,
+   title size) is held the same in both states, so only the height moves. */
+.home-faq .tv-q,
+.home-faq .tv-q.is-open { gap: 24px; align-items: flex-start; }
+
+.home-faq .tv-q__body,
+.home-faq .tv-q.is-open .tv-q__body {
+  display: grid;
+  grid-template-rows: auto 0fr;
+  row-gap: 0;
+  padding: 5px 0;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              row-gap 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-faq .tv-q.is-open .tv-q__body { grid-template-rows: auto 1fr; row-gap: 12px; }
+
+.home-faq .tv-q__title,
+.home-faq .tv-q.is-open .tv-q__title { font-size: 17.74px; transition: color 0.3s ease; }
+
+.home-faq .tv-q.is-open .tv-q__title { color: var(--primary-color); }
+
+.home-faq .tv-q__answer,
+.home-faq .tv-q.is-open .tv-q__answer {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home-faq .tv-q.is-open .tv-q__answer {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.08s;
+}
+
+/* the toggle turns red while its row is open */
+.home-faq .tv-q__toggle { transition: background-color 0.3s ease; }
+.home-faq .tv-q.is-open .tv-q__toggle { background: rgba(237, 49, 58, 0.12); }
+.home-faq .tv-q__toggle img { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* ---- "Chat with Expert": the navbar "Book a Call" hover, part for part
+   (.nav-links__cta, ~L1156). The 48px mark box is the nav's 3em icon box and
+   the dot sits 17px left of its centre, the nav's --cta-shift, so on hover
+   the ring shrinks into the centre, a 48px #f2f2f2 disc grows out of the dot,
+   the arrow fades in on it, and the underline draws back to 2.5em. ---- */
+.home-faq .tv-chat {
+  --cta-shift: 17px;
+  --cta-ease: 0.3s cubic-bezier(0, 0, 0.58, 1);
+  cursor: pointer;
+}
+
+.home-faq .tv-chat__mark img,
+.home-faq .tv-chat__mark i,
+.home-faq .tv-chat__mark .tv-chat__arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transition: transform var(--cta-ease), opacity var(--cta-ease),
+              background-color var(--cta-ease);
+}
+
+/* see the nav's note on the first-hover stall: promote the SVGs up front */
+.home-faq .tv-chat__mark img { will-change: transform, opacity; }
+
+.home-faq .tv-chat__mark img {
+  width: 8.4px;
+  height: 8.4px;
+  transform: translate(-50%, -50%) translateX(calc(-1 * var(--cta-shift)));
+}
+
+.home-faq .tv-chat__mark i {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--text-color);
+  /* 4px of the 48px disc */
+  transform: translate(-50%, -50%) translateX(calc(-1 * var(--cta-shift))) scale(0.08333);
+}
+
+.home-faq .tv-chat__mark .tv-chat__arrow {
+  width: 24px;
+  height: 24px;
+  opacity: 0;
+  transform: translate(-50%, -50%) translateX(calc(-1 * var(--cta-shift)));
+}
+
+.home-faq .tv-chat__rule {
+  width: 73px;
+  transition: width var(--cta-ease);
+}
+
+.home-faq .tv-chat:hover .tv-chat__mark img,
+.home-faq .tv-chat:focus-visible .tv-chat__mark img { transform: translate(-50%, -50%) scale(0.5); }
+.home-faq .tv-chat:hover .tv-chat__mark i,
+.home-faq .tv-chat:focus-visible .tv-chat__mark i { background: #f2f2f2; transform: translate(-50%, -50%) scale(1); }
+.home-faq .tv-chat:hover .tv-chat__mark .tv-chat__arrow,
+.home-faq .tv-chat:focus-visible .tv-chat__mark .tv-chat__arrow { opacity: 1; transform: translate(-50%, -50%); }
+.home-faq .tv-chat:hover .tv-chat__rule,
+.home-faq .tv-chat:focus-visible .tv-chat__rule { width: 40px; }
+
+.home-faq .tv-chat:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 4px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-faq .tv-q__body,
+  .home-faq .tv-q__answer,
+  .home-faq .tv-chat__label,
+  .home-faq .tv-chat__mark img,
+  .home-faq .tv-chat__mark i,
+  .home-faq .tv-chat__rule { transition: none; }
+}
+
 /* Stacked below 900: heading, then the questions, then "Still have a
    question?" — the column's two halves become items of the band itself
    (display: contents), as the Travel Tech phone sheet does. */
@@ -13030,11 +13668,13 @@ body.is-menu-open .talk-tab {
   .home-faq .tv-faq__lede { font-size: 16px; line-height: 1.45; }
   .home-faq .tv-faq__stilltitle { font-size: 20px; }
 
-  .home-faq .tv-q { gap: 16px; min-height: 64px; padding: 18px 16px; }
-  .home-faq .tv-q.is-open { gap: 14px; }
+  /* same in both states, so only the height animates */
+  .home-faq .tv-q,
+  .home-faq .tv-q.is-open { gap: 14px; min-height: 64px; padding: 18px 16px; }
+  .home-faq .tv-q__body,
   .home-faq .tv-q.is-open .tv-q__body { padding: 4px 0; }
-  .home-faq .tv-q__title { font-size: 16px; line-height: 1.3; }
-  .home-faq .tv-q.is-open .tv-q__title { font-size: 16.5px; }
+  .home-faq .tv-q__title,
+  .home-faq .tv-q.is-open .tv-q__title { font-size: 16px; line-height: 1.3; }
   .home-faq .tv-chat { min-height: 44px; }
 }
 
@@ -24060,6 +24700,7 @@ html.hk-loading { scrollbar-gutter: stable; }
   .home .test-sec,
   .home .aw-sec,
   .home .proc-sec,
+  .home .gp-sec,
   .home .home-faq,
   .home .footer {
     max-width: var(--home-max);

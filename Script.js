@@ -1098,6 +1098,36 @@
     });
   });
 
+  /* ---------- Global Presence: each office's live local time ----------
+     Intl does the time-zone maths, so daylight saving is handled; a browser
+     without it keeps the --:-- the markup ships with. */
+  var gpClocks = document.querySelectorAll('[data-gp-tz]');
+  if (gpClocks.length && window.Intl && Intl.DateTimeFormat) {
+    var gpTick = function () {
+      var now = new Date();
+      Array.prototype.forEach.call(gpClocks, function (el) {
+        var tz = el.getAttribute('data-gp-tz');
+        try {
+          var parts = {};
+          new Intl.DateTimeFormat('en-US', {
+            hour: 'numeric', minute: '2-digit', hour12: true, weekday: 'long', timeZone: tz
+          }).formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+          var h24 = +new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: tz }).format(now);
+
+          el.querySelector('.gp-office__clock').textContent = parts.hour + ':' + parts.minute;
+          var ampm = el.querySelector('.gp-office__ampm');
+          if (ampm) ampm.textContent = parts.dayPeriod || '';
+          var day = el.querySelector('.gp-office__day');
+          if (day) day.textContent = parts.weekday + ' \u00b7 local time';
+          /* moon from 7 pm to 6 am, sun otherwise */
+          el.classList.toggle('is-night', h24 >= 19 || h24 < 6);
+        } catch (err) { /* unknown zone: leave the placeholder */ }
+      });
+    };
+    gpTick();
+    window.setInterval(gpTick, 30000);
+  }
+
   /* ---------- Client logo rail: keep the tabbed-to logo on screen ----------
      The rail drifts by transform, so the browser cannot scroll a focused card
      into view. CSS pauses the drift on focus; this moves it to that card.
