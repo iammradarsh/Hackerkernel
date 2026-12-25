@@ -106,6 +106,17 @@
     </form>
   </aside>
 
+  <!-- ================= Company video lightbox — the hero card opens this =================
+       A native <dialog>, so focus trapping, Esc and focus return come free.
+       The player is only created on open; no YouTube request before that. -->
+  <dialog class="video-box" id="video-box" aria-label="HackerKernel: AI-Enabled Product Engineering Company">
+    <button class="video-box__close" type="button" aria-label="Close video">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="video-box__frame"></div>
+    <a class="video-box__link" href="https://youtu.be/oE7-pJV3Xy8" target="_blank" rel="noopener">Watch on YouTube</a>
+  </dialog>
+
   <div class="page-shell">
   <div class="wrap">
 
@@ -226,84 +237,279 @@
       </div>
     </section>
 
-    <!-- ================= Work grid ================= -->
-    <section class="cs-work" id="work">
-      <div class="cs-work__grid"><img src="assets/box-line.png" alt=""></div>
-
-      <div class="cs-work__body">
-        <div class="cs-work__head">
-          <div class="cs-work__headcol">
-            <div class="sec-badge"><b>#</b>Case&nbsp;<b>Files</b></div>
-            <p class="cs-work__title"><span>Real problems.</span><span>Real solutions.</span></p>
-          </div>
-
-          <div class="cs-filters">
-            <div class="cs-filters__row">
-              <button class="cs-filter is-active" type="button">All</button>
-              <button class="cs-filter" type="button">Salesforce</button>
-              <button class="cs-filter" type="button">SaaS</button>
-              <button class="cs-filter" type="button">E-commerce</button>
-              <button class="cs-filter" type="button">Mobile App Development</button>
-              <button class="cs-filter" type="button">Web App Development</button>
-            </div>
+    <!-- ================= Case studies =================
+         The same six cards as the home page's Case Studies (copied from
+         index.html: keep both in step), stacking as you scroll. The tabs
+         filter them by each card's data-tags; Script.js hides the rest and
+         re-numbers --i so the visible cards still stack in order. Each card
+         has an id (case-study.html#aztute etc.) for links straight to it. -->
+    <section class="proj-sec cs-cases" id="work" aria-labelledby="cs-cases-title">
+      <div class="proj-sec__head cs-cases__head">
+        <div class="sec-head__top">
+          <div class="sec-badge"><b>#</b>Case&nbsp;Files</div>
+          <h2 class="sec-title proj-sec__title" id="cs-cases-title">Real problems. <em>Real solutions.</em></h2>
+        </div>
+        <div class="cs-filters" role="group" aria-label="Filter case studies">
+          <div class="cs-filters__row">
+            <button class="cs-filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="cs-filter" type="button" data-filter="ai" aria-pressed="false">AI</button>
+            <button class="cs-filter" type="button" data-filter="saas" aria-pressed="false">SaaS</button>
+            <button class="cs-filter" type="button" data-filter="healthcare" aria-pressed="false">Healthcare</button>
+            <button class="cs-filter" type="button" data-filter="fintech" aria-pressed="false">Fintech</button>
+            <button class="cs-filter" type="button" data-filter="ecommerce" aria-pressed="false">eCommerce</button>
+            <button class="cs-filter" type="button" data-filter="aviation" aria-pressed="false">Aviation</button>
           </div>
         </div>
+      </div>
 
-        <div class="cs-grid">
-          <a class="cs-card" href="case-study-detail.html">
-            <div class="cs-card__shot">
-              <img src="assets/case-hero.png" alt="">
-              <img class="blur" src="assets/cs-card1.png" alt="">
-            </div>
-            <div class="cs-card__body">
-              <p class="cs-card__title">Humble Cow</p>
-              <p class="cs-card__desc">Fill your project brief here. It can be the outcome of the project, or some success metrics, or a cheesy tagline.</p>
-              <div class="cs-card__tags"><span>Mobile App</span><span>Website</span><span>SaaS</span></div>
-            </div>
-          </a>
+      <div class="proj-stack">
 
-          <a class="cs-card" href="case-study-detail-video.html">
-            <div class="cs-card__shot">
-              <img src="assets/case-hero.png" alt="">
-              <img class="blur" src="assets/cs-card2.png" alt="">
+        <article class="proj-card" id="aztute" data-tags="ai healthcare" style="--i: 0; --card: #d6246e; --card-deep: #3a0f2c; --card-tint: #ffb3d1; --card-bg: url('assets/case-aztute.jpg')" aria-label="1 of 6: Aztute Healthcare">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">Aztute Healthcare. <span>AI-Powered Care Management Platform.</span></h3>
+              <div class="proj-card__meta" aria-hidden="true"><span class="proj-card__logo proj-card__logo--aztute"><img src="assets/clients/aztute.png" alt=""></span></div>
             </div>
-            <div class="cs-card__body">
-              <p class="cs-card__title">Rise Pathway</p>
-              <p class="cs-card__desc">Fill your project brief here. It can be the outcome of the project, or some success metrics, or a cheesy tagline.</p>
-              <div class="cs-card__tags"><span>Mobile App</span><span>Website</span><span>SaaS</span></div>
-            </div>
-          </a>
+            <p class="proj-card__desc">We added an AI Documentation Assistant, a Clinical Recommendations Engine and Document Analysis to Aztute&rsquo;s live care platform, so care teams spend less time on notes and more on patients.</p>
+            <ul class="proj-card__chips" aria-label="Tech and sector"><li>AI Integration</li><li>Healthcare</li><li>Laravel</li></ul>
 
-          <a class="cs-card" href="case-study-detail.html">
-            <div class="cs-card__shot">
-              <img src="assets/case-hero.png" alt="">
-              <img class="blur crop-x" src="assets/cs-card3.png" alt="">
-            </div>
-            <div class="cs-card__body">
-              <p class="cs-card__title">Private Jet</p>
-              <p class="cs-card__desc">Fill your project brief here. It can be the outcome of the project, or some success metrics, or a cheesy tagline.</p>
-              <div class="cs-card__tags"><span>Mobile App</span><span>Website</span><span>SaaS</span></div>
-            </div>
-          </a>
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>AI Documentation Assistant</li>
+                  <li>Clinical Recommendations Engine</li>
+                  <li>Document Analysis</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View Case Study: Aztute Healthcare">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                </div>
+              </div>
 
-          <a class="cs-card" href="case-study-detail-video.html">
-            <div class="cs-card__shot">
-              <img src="assets/case-hero.png" alt="">
-              <img src="assets/cs-card2.png" alt="">
-              <img class="blur crop-y" src="assets/cs-card4.png" alt="">
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/projects/aztute-1.jpg" alt="AI documentation assistant on a laptop" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/aztute-2.jpg" alt="Visit note and care plan screens on two phones" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/aztute-3.jpg" alt="Clinical recommendations list" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/aztute-4.jpg" alt="Three AI features added to a live care platform" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/aztute-5.jpg" alt="Aztute Care UI kit" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/aztute-6.jpg" alt="Workflow from recorded visit to care record" width="480" height="480" loading="lazy"></span>
+                </div>
+              </div>
             </div>
-            <div class="cs-card__body">
-              <p class="cs-card__title">Rise Pathway</p>
-              <p class="cs-card__desc">Fill your project brief here. It can be the outcome of the project, or some success metrics, or a cheesy tagline.</p>
-              <div class="cs-card__tags"><span>Mobile App</span><span>Website</span><span>SaaS</span></div>
-            </div>
-          </a>
-        </div>
+          </div>
+        </article>
 
-        <button class="pill-btn cs-more" type="button">
-          <span class="pill-btn__label">Load More</span>
-          <span class="pill-btn__circle"><img src="assets/reload.svg" alt=""></span>
-        </button>
+        <article class="proj-card" id="argos" data-tags="ai" style="--i: 1; --card: #0e8a93; --card-deep: #052b31; --card-tint: #9be6ea; --card-bg: url('assets/case-argos.jpg')" aria-label="2 of 6: Argos Multilingual">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">Argos Multilingual. <span>AI Tools for a Global Language Leader.</span></h3>
+              <div class="proj-card__meta" aria-hidden="true"><span class="proj-card__logo proj-card__logo--argos"><img src="assets/clients/argos.svg" alt=""><span class="proj-card__logo-name">Argos<br>Multilingual</span></span></div>
+            </div>
+            <p class="proj-card__desc">AI and automation tools for Argos Multilingual, a language services provider with 30+ years of experience and 400+ professionals, supporting its MosAIQ AI localization platform and language quality workflows.</p>
+            <ul class="proj-card__chips" aria-label="Tech and sector"><li>AI Development</li><li>Automation</li><li>Localization</li></ul>
+
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>AI tools for MosAIQ</li>
+                  <li>Translation automation</li>
+                  <li>Language quality workflows</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View Case Study: Argos Multilingual">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/projects/argos-1.jpg" alt="MosAIQ localization workspace" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/argos-2.jpg" alt="Segment editor and quality workflow windows" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/argos-3.jpg" alt="AI translation segment with quality checks" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/argos-4.jpg" alt="30+ years of language services, 400+ professionals" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/argos-5.jpg" alt="MosAIQ UI kit" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/argos-6.jpg" alt="Workflow from source content to delivery" width="480" height="480" loading="lazy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" id="mortgage-assist-pro" data-tags="ai fintech" style="--i: 2; --card: #7856ff; --card-deep: #140b3a; --card-tint: #ccbfff; --card-bg: url('assets/case-mortgageai.jpg')" aria-label="3 of 6: Mortgage Assist Pro">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">Mortgage Assist Pro. <span>AI Platform for UK Mortgage Brokers.</span></h3>
+              <div class="proj-card__meta" aria-hidden="true"><span class="proj-card__logo proj-card__logo--map"><img src="assets/clients/mortgage-assist-pro.svg" alt=""></span></div>
+            </div>
+            <p class="proj-card__desc">A document processing AI pipeline built with AWS Textract and Claude checks payslips and bank statements, flags mismatches and fills case data with RAG, so brokers review instead of retyping.</p>
+            <ul class="proj-card__chips" aria-label="Tech and sector"><li>AI Development</li><li>Fintech</li><li>RAG</li></ul>
+
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>AWS Textract + Claude pipeline</li>
+                  <li>Payslip and statement checks</li>
+                  <li>RAG case-data filling</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View Case Study: Mortgage Assist Pro">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                  <button class="proj-card__watch" type="button" data-youtube="djdyhiros3k" data-video-title="Mortgage Assist Pro client review" aria-haspopup="dialog" aria-label="Watch Client Review: Mortgage Assist Pro">
+                    <span class="proj-card__watch-ico" aria-hidden="true"></span>Watch Client Review
+                  </button>
+                </div>
+              </div>
+
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/projects/mortgageai-1.jpg" alt="Cases overview dashboard with recent and queued cases" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/mortgageai-2.jpg" alt="Payslip upload grid and matched net pay panel" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/mortgageai-3.jpg" alt="Application score: 83% safe, 17% fraud detection" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/mortgageai-4.jpg" alt="Two AI services in one pipeline: AWS Textract and Claude" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/mortgageai-5.jpg" alt="Mortgage Assist Pro UI kit" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/mortgageai-6.jpg" alt="Case progress from document upload to approval" width="480" height="480" loading="lazy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" id="private-jet" data-tags="aviation mobile" style="--i: 3; --card: #4d7594; --card-deep: #051c34; --card-tint: #bcd2e4; --card-bg: url('assets/case-private-jet.jpg')" aria-label="4 of 6: Private Jet Cabin Control">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">Private Jet Cabin Control. <span>Cabin App for Nargoyle Aerospace.</span></h3>
+              <div class="proj-card__meta" aria-hidden="true"><span class="proj-card__logo proj-card__logo--nargoyle"><span class="proj-card__logo-name">Nargoyle Aerospace</span></span></div>
+            </div>
+            <p class="proj-card__desc">A Flutter tablet app that controls private jet lighting, shades, entertainment and climate across cabin zones, with a web builder that configures layouts, widgets and commands for each aircraft.</p>
+            <ul class="proj-card__chips" aria-label="Tech and sector"><li>Flutter</li><li>Aviation</li><li>Web Builder</li></ul>
+
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>Flutter tablet app</li>
+                  <li>Lighting, shades, entertainment, climate</li>
+                  <li>Per-aircraft web builder</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View Case Study: Private Jet Cabin Control">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                  <button class="proj-card__watch" type="button" data-youtube="dQ3uK1SOtY8" data-video-title="Private Jet Cabin Control walkthrough" aria-haspopup="dialog" aria-label="Watch Walkthrough: Private Jet Cabin Control">
+                    <span class="proj-card__watch-ico" aria-hidden="true"></span>Watch Walkthrough
+                  </button>
+                </div>
+              </div>
+
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/projects/private-jet-1.jpg" alt="Aircraft workspace with three cabin projects" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/private-jet-2.jpg" alt="Complex config editor with the cabin floor plan and controls" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/private-jet-3.jpg" alt="Lounge controls in the tablet simulation" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/private-jet-4.jpg" alt="Four cabin systems in one Flutter tablet app" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/private-jet-5.jpg" alt="Cabin Control UI kit" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/private-jet-6.jpg" alt="Workflow from new project to the live cabin tablet" width="480" height="480" loading="lazy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" id="contents" data-tags="ai saas" style="--i: 4; --card: #7523b4; --card-deep: #1a0e57; --card-tint: #c9bfff; --card-bg: url('assets/case-contents.jpg')" aria-label="5 of 6: Contents.com">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">Contents.com. <span>Generative AI Content Platform.</span></h3>
+              <div class="proj-card__meta" aria-hidden="true"><span class="proj-card__logo proj-card__logo--contents"><img src="assets/clients/contents.png" alt=""></span></div>
+            </div>
+            <p class="proj-card__desc">An AI platform that helps marketers, agencies and eCommerce teams create, translate and optimise text, images and audio across channels and languages, while keeping every piece on brand.</p>
+            <ul class="proj-card__chips" aria-label="Tech and sector"><li>Generative AI</li><li>SaaS</li><li>Python</li></ul>
+
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>Text, image and audio generation</li>
+                  <li>Translation across languages</li>
+                  <li>Brand voice controls</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View Case Study: Contents.com">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                  <button class="proj-card__watch" type="button" data-youtube="FrxgNO71TjE" data-video-title="Contents.com walkthrough" aria-haspopup="dialog" aria-label="Watch Walkthrough: Contents.com">
+                    <span class="proj-card__watch-ico" aria-hidden="true"></span>Watch Walkthrough
+                  </button>
+                </div>
+              </div>
+
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/projects/contents-1.jpg" alt="Smart Article writer with brand voice settings" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/contents-2.jpg" alt="HTML editor with chat and generated email code" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/contents-3.jpg" alt="AI Art image generated from a brief" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/contents-4.jpg" alt="Three content types across every channel and language" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/contents-5.jpg" alt="Contents UI kit" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/contents-6.jpg" alt="Workflow from brief to approved, published content" width="480" height="480" loading="lazy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj-card" id="callmewine" data-tags="ecommerce" style="--i: 5; --card: #8d1639; --card-deep: #2a0713; --card-tint: #ecc89a; --card-bg: url('assets/case-callmewine.jpg')" aria-label="6 of 6: Callmewine">
+          <div class="proj-card__inner">
+            <div class="proj-card__top">
+              <h3 class="proj-card__title">Callmewine. <span>Premium Wine eCommerce.</span></h3>
+              <div class="proj-card__meta" aria-hidden="true"><span class="proj-card__logo proj-card__logo--cmw"><img src="assets/clients/callmewine.svg" alt=""></span></div>
+            </div>
+            <p class="proj-card__desc">An online sommelier service with 8,000+ labels. We built the Laravel app behind a Shopify store, with a fast multi-category catalogue, personalised shopping and a smooth checkout.</p>
+            <ul class="proj-card__chips" aria-label="Tech and sector"><li>eCommerce</li><li>Laravel</li><li>Shopify</li></ul>
+
+            <div class="proj-card__bottom">
+              <div class="proj-card__aside">
+                <p class="proj-card__label">What we built</p>
+                <ul class="proj-card__facts">
+                  <li>8,000+ label catalogue</li>
+                  <li>Laravel app behind Shopify</li>
+                  <li>Personalised shopping</li>
+                </ul>
+                <div class="proj-card__actions">
+                  <a class="pill-btn proj-card__btn" href="case-study.html" aria-label="View Case Study: Callmewine">
+                    <span class="pill-btn__label">View Case Study</span>
+                    <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+                  </a>
+                  <button class="proj-card__watch" type="button" data-youtube="G-iG6OiUzFg" data-video-title="Callmewine walkthrough" aria-haspopup="dialog" aria-label="Watch Walkthrough: Callmewine">
+                    <span class="proj-card__watch-ico" aria-hidden="true"></span>Watch Walkthrough
+                  </button>
+                </div>
+              </div>
+
+              <div class="proj-card__gallery">
+                <div class="proj-card__strip">
+                  <span class="proj-card__tile"><img src="assets/projects/callmewine-1.jpg" alt="Callmewine storefront in a browser" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/callmewine-2.jpg" alt="Product page and cart on two phones" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/callmewine-3.jpg" alt="Sommelier pick product card" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/callmewine-4.jpg" alt="8,000+ wine labels in the catalogue" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/callmewine-5.jpg" alt="Callmewine UI kit" width="480" height="480" loading="lazy"></span>
+                  <span class="proj-card__tile"><img src="assets/projects/callmewine-6.jpg" alt="Workflow from Shopify store to checkout" width="480" height="480" loading="lazy"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 

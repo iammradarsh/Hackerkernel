@@ -1367,12 +1367,39 @@
     }
   }
 
-  /* ---------- Case-study filter tabs ---------- */
+  /* ---------- Case-study filter tabs ----------
+     Each tab names a tag (data-filter); a card shows when its data-tags has
+     it. The visible cards are re-numbered (--i sets each one's pin line, and
+     the label says "2 of 4"), then a resize event makes the sticky-stack
+     script below measure the new set. */
   var filters = document.querySelectorAll('.cs-filter');
+  var filterCards = document.querySelectorAll('.cs-cases .proj-card[data-tags]');
   Array.prototype.forEach.call(filters, function (btn) {
     btn.addEventListener('click', function () {
-      Array.prototype.forEach.call(filters, function (b) { b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
+      Array.prototype.forEach.call(filters, function (b) {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      if (!filterCards.length) return;
+
+      var tag = btn.getAttribute('data-filter') || 'all';
+      var shown = Array.prototype.filter.call(filterCards, function (card) {
+        var on = tag === 'all' || (' ' + card.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') > -1;
+        card.hidden = !on;
+        return on;
+      });
+      shown.forEach(function (card, i) {
+        card.style.setProperty('--i', i);
+        card.setAttribute('aria-label', (i + 1) + ' of ' + shown.length + ': ' + card.getAttribute('aria-label').split(': ').slice(1).join(': '));
+      });
+      window.dispatchEvent(new Event('resize'));
+
+      /* the list just got shorter: if its top has scrolled away, bring the
+         first card back up under the tabs */
+      var head = btn.closest('.cs-cases').querySelector('.proj-stack');
+      if (head.getBoundingClientRect().top < 0) {
+        head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 
@@ -1914,6 +1941,9 @@
     var measure = function () {
       pins = cards.map(function (card) {
         var cs = window.getComputedStyle(card);
+        /* a card the Case Studies filter has hidden has no box: skip it, or
+           its 0 height would turn every earlier card's --cover into NaN */
+        if (card.hidden || !card.offsetHeight) return NaN;
         return cs.position === 'sticky' ? parseFloat(cs.top) : NaN;
       });
     };
