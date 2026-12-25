@@ -1827,7 +1827,10 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   position: absolute;
   left: 0;
   right: 0;
-  top: 510px;
+  /* 506 / 558 leave ~32px between this line and the logo cards (it was
+     18px and read as crowded), with ~27px still above it to the hero note
+     and the rail's bottom still inside the 688px hero */
+  top: 506px;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.3;
@@ -1839,7 +1842,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   position: absolute;
   left: 0;
   right: 0;
-  top: 548px;
+  top: 558px;
   z-index: 5;
   height: 108px;
   /* overflow: hidden; */
@@ -1938,6 +1941,29 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 
 .brand--argos { gap: 12px; }
 .brand--argos .brand__name { color: #0e1f3e; }
+
+/* ---------- Monochrome strip ----------
+   Every client mark in one dark grey, straight on the hero's panel: no
+   card per logo, no band behind them, so the strip reads as one set
+   rather than ten brand palettes. The marquee runs edge to edge of the
+   panel, as it did before, with no fade or crop of its own.
+
+   brightness(0) flattens each logo's own colours to solid black, and the
+   opacity lifts that to dark grey on the panel. It works on these files
+   because none has a white box baked in: a new logo with an opaque
+   background would come out as a solid grey block, so check it here.
+
+   The cards keep their 261px slots (brand-scroll steps by 261 + 28), they
+   just paint nothing. */
+.brand--logo,
+.brand--logo:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
+.brand--logo img { filter: brightness(0); opacity: 0.68; }
+.brand--logo .brand__name,
+.brand--argos .brand__name { color: #555; }
 
 /* ===========================================================
    Our Services
@@ -14276,7 +14302,8 @@ body.is-apply-open {
      because every logo inside is placed on a 261x108 coordinate. */
   .home .brands__title {
     position: static;
-    margin: 6px var(--shell-gutter) -8px;
+    /* the hero's 26px column gap plus 6px: ~32px to the cards, as on desktop */
+    margin: 6px var(--shell-gutter) 6px;
     font-size: 14px;
   }
 
