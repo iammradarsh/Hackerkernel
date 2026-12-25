@@ -6383,6 +6383,18 @@ a.review__src:focus-visible { color: #ed313a; }
 .gp-contact__btn { margin-top: auto; background: var(--primary-color); }
 .gp-contact__rows + .gp-contact__btn { margin-top: 26px; }
 
+/* which office a number rings */
+.gp-contact__tag {
+  flex: none;
+  min-width: 44px;
+  margin-right: -4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gp-sec__map img,
   .gp-arc__flow,

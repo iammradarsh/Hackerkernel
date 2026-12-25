@@ -1317,9 +1317,9 @@
 
     <!-- ================= Global Presence =================
          The two offices, from the site's structured data (head, "address").
-         Phone and email are the ones the live hackerkernel.com footer lists;
-         the India office has no phone of its own on record yet, so its card
-         shows none (add a gp-office__link tel: line when there is one). The
+         Phone and email: the US line from the live hackerkernel.com footer,
+         the India sales line the site's earlier footer and schema used (also
+         in menu.js). The
          local times are live: Script.js fills each [data-gp-tz] card's clock
          and its day/night icon. The
          pins sit on assets/world-map.png by percentage (--x, --y). -->
@@ -1381,6 +1381,7 @@
           <p class="gp-office__role">India office</p>
           <address class="gp-office__addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zm0-9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>IT Park, B37, Abbas Nagar, Gandhi Nagar<br>Bhopal, Madhya Pradesh 462036, India</span></address>
           <div class="gp-office__actions">
+            <a class="gp-btn gp-btn--solid" href="tel:+918962239913"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 4.2-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.2 1.3v2.6a2.1 2.1 0 0 1-2.3 2.1C10.7 19 5 13.3 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></svg>+91 896-223-9913</a>
             <a class="gp-btn" href="https://www.google.com/maps/search/?api=1&amp;query=IT%20Park%20B37%20Abbas%20Nagar%20Gandhi%20Nagar%20Bhopal%20462036" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>Directions</a>
           </div>
         </article>
@@ -1390,7 +1391,8 @@
           <p class="gp-contact__text">Tell us what you are building and we will set up a call at a time that suits you.</p>
           <ul class="gp-contact__rows">
             <li><a href="mailto:hello@hackerkernel.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>hello@hackerkernel.com</a></li>
-            <li><a href="tel:+16624434057"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 4.2-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.2 1.3v2.6a2.1 2.1 0 0 1-2.3 2.1C10.7 19 5 13.3 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></svg>+1-662-443-4057</a></li>
+            <li><a href="tel:+16624434057"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 4.2-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.2 1.3v2.6a2.1 2.1 0 0 1-2.3 2.1C10.7 19 5 13.3 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></svg><span class="gp-contact__tag">US</span>+1-662-443-4057</a></li>
+            <li><a href="tel:+918962239913"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 4.2-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.2 1.3v2.6a2.1 2.1 0 0 1-2.3 2.1C10.7 19 5 13.3 4.5 5.8a2.1 2.1 0 0 1 2.1-2.3z"/></svg><span class="gp-contact__tag">India</span>+91 896-223-9913</a></li>
           </ul>
           <a class="pill-btn gp-contact__btn" href="/contact/" data-talk aria-controls="talk-form">
             <span class="pill-btn__label">Book a Free 30-Min Call</span>
