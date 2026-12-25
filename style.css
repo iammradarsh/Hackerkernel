@@ -3818,7 +3818,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
    =========================================================== */
 .ind-sec {
   position: relative;
-  height: 762px;
+  height: 800px;   /* 762 + room for "See All Industries" */
 }
 
 .ind-sec__grid {
@@ -3863,6 +3863,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   left: 0;
   top: -0.38px;
   width: 692px;
+  max-width: calc(100% - 160px);   /* clear the arrow pair on narrower screens */
 }
 
 .ind-sec__lede {
@@ -3898,7 +3899,14 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   width: max-content;
   height: 371px;
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  /* horizontal drags belong to the slider, vertical ones still scroll */
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
 }
+
+/* follow the pointer 1:1 while dragging, no easing lag */
+.ind-track.is-dragging { transition: none; cursor: grabbing; }
 
 .ind-card {
   position: relative;
@@ -4028,6 +4036,47 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   font-weight: 400;
   line-height: 1.212;
   color: var(--text-color);
+}
+
+/* description and proof line ride the bottom of the card together, so a
+   longer description pushes up instead of running into the proof */
+.ind-card__foot {
+  position: absolute;
+  left: 24px;
+  right: 22px;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ind-card__foot .ind-card__desc {
+  position: static;
+  width: auto;
+}
+
+.ind-card__proof {
+  padding-top: 10px;
+  border-top: 1px solid rgba(237, 49, 58, 0.18);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--primary-color);
+}
+
+.ind-card__proof b { font-weight: 700; }
+
+/* two-word titles ("Travel & Aviation") take a second line */
+.ind-card__head p { white-space: normal; }
+
+/* "See All Industries" under the rail, centred like "View All Case Studies" */
+.ind-sec__foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 692px;
+  display: flex;
+  justify-content: center;
 }
 
 /* ===========================================================
@@ -4535,6 +4584,10 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
    fixed 171px card at 24px of vertical padding, not the base 32px */
 .home .test-sec .review__face { padding: 24px; }
 
+/* the case study pages share this review pool, whose two-line roles need
+   the same room back */
+.csd-page .review__face { padding: 24px; }
+
 
 
 /* full-bleed red: the band reaches past a capped (>1440) section to the
@@ -4683,6 +4736,14 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
     linear-gradient(#000 0 0) left top / calc(100% - 100px) 100% no-repeat,
     linear-gradient(#000 0 0) left bottom / 100% calc(100% - 100px) no-repeat,
     var(--notch) right top / 100px 100px no-repeat;
+}
+
+/* no video yet, no play button: the notch would be an empty bite out of the
+   card, so the card stays whole until a play button is added */
+.tcard:not(:has(.tcard__play))::before,
+.tcard:not(:has(.tcard__play)) .tcard__body {
+  -webkit-mask: none;
+          mask: none;
 }
 
 /* centred on the notch's round end (64,36 in the 100px box): 8px clear of it */
@@ -4880,6 +4941,17 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 .tcard__head--blank {
   overflow: hidden;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+}
+
+/* no headshot yet: the client's initials in the same 52px tile */
+.tcard__head--initials {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(237, 49, 58, 0.55) 0%, rgba(237, 49, 58, 0.25) 100%);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
 }
 
 .tcard__head--blank svg {
@@ -5109,8 +5181,8 @@ a.trust__item:focus-visible {
   background: var(--primary-color);
 }
 
-.trust__item--upwork .trust__word    { color: #6fda44; }
-.trust__item--goodfirms .trust__word { color: #5aa2ff; }
+.trust__item--upwork .trust__word      { color: #6fda44; }
+.trust__item--getprojects .trust__word { color: #5aa2ff; }
 .trust__item--justdial .trust__word  { color: #ff8a1f; }
 .trust__item--iso .trust__brand      { color: var(--primary-color); }
 .trust__item--iso .trust__word       { color: #fff; }
@@ -5128,6 +5200,14 @@ a.trust__item:focus-visible {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
+}
+
+/* a word set beside a big figure ("100%  Job Success") */
+.trust__unit {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .trust__score--text {
@@ -5260,13 +5340,42 @@ a.trust__item:focus-visible {
   border-radius: 50%;
 }
 
+/* no reviewer photos yet: a tinted initials disc in the card's quote colour */
+.review__avatar {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px #ece8e8;
+}
+.review__avatar--blue   { background: #e7efff; color: #2b5fc9; }
+.review__avatar--green  { background: #e2f4e8; color: #23824a; }
+.review__avatar--yellow { background: #fdf1d3; color: #9a6c06; }
+
+/* the source tag rides the end of the role line */
+.review__src {
+  font-weight: 600;
+  color: var(--text-color);
+  white-space: nowrap;
+}
+a.review__src { text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(237, 49, 58, 0.5); }
+a.review__src:hover,
+a.review__src:focus-visible { color: #ed313a; }
+
 .review__id {
   display: flex;
   flex-direction: column;
   gap: 2px;
   align-items: flex-start;
   justify-content: center;
-  text-transform: capitalize;
+  /* the roles are written in their own case ("Director of Development") */
+  min-width: 0;
+  padding-right: 52px;   /* clear the quote mark */
 }
 
 .review__name {
@@ -5274,13 +5383,18 @@ a.trust__item:focus-visible {
   font-weight: 600;
   line-height: 1.075;
   color: var(--text-color);
-  white-space: nowrap;
 }
 
+/* role and source tag: two lines at most, so the quote keeps its room */
 .review__role {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
   font-size: 12px;
   font-weight: 400;
-  line-height: 1.075;
+  line-height: 1.2;
   color: var(--sub-text-color);
 }
 
@@ -5303,6 +5417,141 @@ a.trust__item:focus-visible {
   top: 28px;
   width: 40.96px;
   height: 40.96px;
+}
+
+/* ===========================================================
+   Awards & Recognition
+   =========================================================== */
+/* A big figure on the left, the press logos in a ruled grid on the right.
+   Sits on the shell's grey between Testimonials and the white Our Process,
+   in flow off the shared gutter, so it is fluid at every width: the two
+   halves stack from 1024 down, and the logos go three, then two, a row. */
+.aw-sec {
+  position: relative;
+  padding: 96px var(--shell-gutter) 104px;
+}
+
+.aw-sec__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 64px;
+}
+
+.aw-sec__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.aw-sec__title {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
+}
+
+.aw-sec__title em { font-style: normal; color: var(--primary-color); }
+
+.aw-sec__num {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.aw-sec__fig {
+  font-size: clamp(120px, 13vw, 196px);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  color: var(--text-color);
+}
+
+.aw-sec__unit {
+  padding-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary-color);
+}
+
+.aw-sec__lede {
+  max-width: 380px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--sub-text-color);
+}
+
+/* white cells on a hairline: the 1px gap lets the grid's own colour show
+   through as the rules between them */
+.aw-logos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid #e6e2e2;
+  border-radius: 20px;
+  background: #e6e2e2;
+  list-style: none;
+}
+
+.aw-logo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  transition: background-color 0.3s ease;
+}
+
+.aw-logo img {
+  width: 62%;
+  max-width: 92px;
+  height: auto;
+  filter: brightness(0);
+  opacity: 0.7;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aw-logo:hover { background: #fbfafa; }
+  .aw-logo:hover img { opacity: 0.9; transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-logo,
+  .aw-logo img { transition: none; }
+}
+
+@media (max-width: 1024px) {
+  .aw-sec { padding: 72px var(--shell-gutter) 80px; }
+  .aw-sec__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .aw-sec__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 16px 40px;
+  }
+  .aw-sec__intro .sec-badge,
+  .aw-sec__title,
+  .aw-sec__lede { grid-column: 1; }
+  .aw-sec__num { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+}
+
+@media (max-width: 640px) {
+  .aw-sec { padding: 52px var(--shell-gutter) 60px; }
+  .aw-sec__intro { display: flex; align-items: flex-start; gap: 14px; }
+  .aw-sec__title { font-size: clamp(28px, 8vw, 34px); }
+  .aw-sec__fig { font-size: 112px; }
+  .aw-sec__unit { font-size: 13px; }
+  .aw-sec__lede { font-size: 15px; }
+  .aw-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 16px; }
+  .aw-logo { aspect-ratio: 16 / 9; }
+  .aw-logo img { width: 40%; }
 }
 
 /* ===========================================================
@@ -12713,6 +12962,82 @@ body.is-menu-open .talk-tab {
 
 .tv-q.is-open .tv-q__toggle img { transform: rotate(-90deg); }
 
+/* ── FAQ on the home page ─────────────────────────────────────
+   The same component, re-laid for the home page. On Travel Tech it sits in
+   a fixed 1244 .design-frame with 100px insets; here it runs off the shared
+   gutter like every other home section, so it stays centred and fluid
+   instead of carrying a tablet and phone sheet of its own. Scoped to
+   .home-faq, so the Travel Tech page is untouched. */
+.home-faq .tv-faq__inner {
+  gap: 56px;
+  padding: 80px var(--shell-gutter);
+}
+
+.home-faq .tv-faq__title {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.home-faq .tv-faq__title em {
+  font-style: normal;
+  color: var(--primary-color);
+}
+
+/* the list takes its 578px design width where there is room, and gives
+   way before the heading column does */
+.home-faq .tv-faq__list { flex: 0 1 620px; width: auto; min-width: 0; }
+
+.home-faq .tv-q { cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .home-faq .tv-q:hover { border-color: #e2e2e2; box-shadow: 0 12px 32px rgba(49, 49, 49, 0.06); }
+}
+
+.home-faq .tv-q:focus-visible {
+  outline: 2px solid var(--primary-ink);
+  outline-offset: 3px;
+}
+
+/* the answer is set at 14.74 in #888 on Travel Tech; at home-page reading
+   length that is too faint, so it takes the body grey and a looser line */
+.home-faq .tv-q__answer {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--sub-text-color);
+}
+
+/* Stacked below 900: heading, then the questions, then "Still have a
+   question?" — the column's two halves become items of the band itself
+   (display: contents), as the Travel Tech phone sheet does. */
+@media (max-width: 900px) {
+  .home-faq .tv-faq__inner {
+    flex-direction: column;
+    gap: 28px;
+    padding: 56px var(--shell-gutter);
+  }
+
+  .home-faq .tv-faq__col { display: contents; }
+  .home-faq .tv-faq__head { order: 1; padding: 0; }
+  .home-faq .tv-faq__list { order: 2; flex: none; width: 100%; }
+  .home-faq .tv-faq__foot { order: 3; gap: 24px; padding: 0; }
+  .home-faq .tv-faq__headtext { gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .home-faq .tv-faq__inner { padding: 44px var(--shell-gutter); }
+  .home-faq .tv-faq__title { font-size: clamp(28px, 8vw, 34px); }
+  .home-faq .tv-faq__lede { font-size: 16px; line-height: 1.45; }
+  .home-faq .tv-faq__stilltitle { font-size: 20px; }
+
+  .home-faq .tv-q { gap: 16px; min-height: 64px; padding: 18px 16px; }
+  .home-faq .tv-q.is-open { gap: 14px; }
+  .home-faq .tv-q.is-open .tv-q__body { padding: 4px 0; }
+  .home-faq .tv-q__title { font-size: 16px; line-height: 1.3; }
+  .home-faq .tv-q.is-open .tv-q__title { font-size: 16.5px; }
+  .home-faq .tv-chat { min-height: 44px; }
+}
+
 /* ── Contact ──────────────────────────────────────────────── */
 .tv-ct {
   position: relative;
@@ -14672,6 +14997,7 @@ body.is-apply-open {
   .home .ind-sec__headcol {
     position: static;
     width: auto;
+    max-width: none;   /* no arrows to clear in the stack */
   }
 
   .home .ind-sec__lede { font-size: clamp(15px, 4vw, 20px); }
@@ -14715,6 +15041,14 @@ body.is-apply-open {
     bottom: 24px;
     width: auto;
   }
+
+  /* the stacked card is wide and short: description and proof sit under
+     the title in flow rather than pinned to the bottom */
+  .home .ind-track .ind-card { height: auto; min-height: 210px; }
+  .home .ind-card__head { position: relative; left: 0; right: 0; top: 0; padding: 28px 24px 0; }
+  .home .ind-card__foot { position: relative; left: 0; right: 0; bottom: 0; padding: 18px 24px 24px; }
+
+  .home .ind-sec__foot { position: static; margin-top: 4px; }
 
   /* ---------- Testimonials ----------
      The ≤1024 block above already turned the rail into a centre-mode
@@ -14866,21 +15200,33 @@ body.is-apply-open {
   .home .review,
   .csd-page .review,
   .tv-page .review {
-    width: 280px;
+    width: 300px;
     height: 172px;
-    padding: 22px 18px;
+    padding: 20px 18px;
   }
 
   .home .review__face,
   .csd-page .review__face,
-  .tv-page .review__face { padding: 22px 18px; }
+  .tv-page .review__face { padding: 20px 18px; gap: 12px; }
 
   .home .review__head > img,
   .csd-page .review__head > img,
-  .tv-page .review__head > img {
+  .tv-page .review__head > img,
+  .home .review__avatar,
+  .csd-page .review__avatar,
+  .tv-page .review__avatar {
     width: 36px;
     height: 36px;
+    font-size: 13px;
   }
+
+  .home .review__id,
+  .csd-page .review__id,
+  .tv-page .review__id { padding-right: 30px; }
+
+  .home .review__role,
+  .csd-page .review__role,
+  .tv-page .review__role { font-size: 11px; }
 
   .home .review__name,
   .csd-page .review__name,
@@ -14894,10 +15240,10 @@ body.is-apply-open {
   .csd-page .review__mark,
   .tv-page .review__mark {
     left: auto;
-    right: 18px;
-    top: 20px;
-    width: 32px;
-    height: 32px;
+    right: 16px;
+    top: 18px;
+    width: 24px;
+    height: 24px;
   }
 
   /* ---------- Our Process ----------
@@ -23712,7 +24058,9 @@ html.hk-loading { scrollbar-gutter: stable; }
   .home .case-sec,
   .home .ind-sec,
   .home .test-sec,
+  .home .aw-sec,
   .home .proc-sec,
+  .home .home-faq,
   .home .footer {
     max-width: var(--home-max);
     margin-inline: auto;

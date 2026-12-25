@@ -9,21 +9,108 @@
 
     var prev = document.querySelector(prevSel);
     var next = document.querySelector(nextSel);
+    var viewport = track.parentNode;
     var index = 0;
-    var max = Math.max(0, track.children.length - perView);
+
+    /* how many steps until the last card is fully in view: measured, since
+       fewer than perView cards fit on a narrower screen */
+    function maxIndex() {
+      var over = track.scrollWidth - viewport.clientWidth;
+      if (!(over > 0)) return Math.max(0, track.children.length - perView);
+      return Math.max(0, Math.min(track.children.length - 1, Math.ceil(over / step)));
+    }
+
+    /* a stacked layout (the phone sheet) pins transform:none !important */
+    function stacked() {
+      return getComputedStyle(track).flexDirection === 'column';
+    }
+
+    /* the last step stops with the last card on the viewport's edge instead
+       of a full step past it */
+    function offset(i) {
+      var over = track.scrollWidth - viewport.clientWidth;
+      var x = i * step;
+      return over > 0 ? Math.min(x, over) : x;
+    }
 
     function render() {
-      track.style.transform = 'translateX(' + (-index * step) + 'px)';
+      track.style.transform = 'translateX(' + (-offset(index)) + 'px)';
     }
 
     if (prev) prev.addEventListener('click', function () {
+      var max = maxIndex();
       index = index > 0 ? index - 1 : max;
       render();
     });
 
     if (next) next.addEventListener('click', function () {
+      var max = maxIndex();
       index = index < max ? index + 1 : 0;
       render();
+    });
+
+    /* drag / swipe: the track follows the pointer, then settles on the
+       nearest card; a drag of more than a few px swallows the click that
+       follows, so letting go over a card does not open it */
+    var startX = 0, startY = 0, dx = 0, dragging = false, moved = false, pid = null;
+
+    /* the cards are links: left alone, the browser starts its own
+       drag-the-link gesture and cancels the pointer a few px in */
+    Array.prototype.forEach.call(track.querySelectorAll('img, a'), function (el) {
+      el.setAttribute('draggable', 'false');
+    });
+    track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    track.addEventListener('pointerdown', function (e) {
+      if (stacked() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      dragging = true; moved = false; dx = 0; pid = e.pointerId;
+      startX = e.clientX; startY = e.clientY;
+    });
+
+    track.addEventListener('pointermove', function (e) {
+      if (!dragging || e.pointerId !== pid) return;
+      dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (!moved) {
+        if (Math.abs(dx) < 6) return;
+        /* a mostly vertical touch is a page scroll, not a swipe */
+        if (Math.abs(dy) > Math.abs(dx)) { dragging = false; return; }
+        moved = true;
+        track.classList.add('is-dragging');
+        try { track.setPointerCapture(pid); } catch (err) {}
+      }
+      var max = maxIndex();
+      var x = -offset(index) + dx;
+      var lo = -offset(max);
+      /* rubber-band past either end */
+      if (x > 0) x = x / 3;
+      if (x < lo) x = lo + (x - lo) / 3;
+      track.style.transform = 'translateX(' + x + 'px)';
+    });
+
+    function release(e) {
+      if (!dragging || (e && e.pointerId !== pid)) return;
+      dragging = false;
+      track.classList.remove('is-dragging');
+      if (!moved) return;
+      var max = maxIndex();
+      var shift = Math.round(-dx / step);
+      if (shift === 0 && Math.abs(dx) > step * 0.2) shift = dx < 0 ? 1 : -1;
+      index = Math.max(0, Math.min(max, index + shift));
+      render();
+    }
+
+    track.addEventListener('pointerup', release);
+    track.addEventListener('pointercancel', release);
+
+    track.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+    }, true);
+
+    /* keep the position valid when the screen size changes */
+    window.addEventListener('resize', function () {
+      var max = maxIndex();
+      if (index > max) { index = max; render(); }
     });
   }
 
@@ -147,30 +234,42 @@
      settles back. Swaps overlap, so the wall reads as a live shuffle rather
      than a strip of fixed cards sliding past.
 
-     The quotes are the client reviews on the live hackerkernel.com home page,
-     word for word; the longer ones are quoted in part, with an ellipsis where
-     words are left out. That site gives a location for each reviewer rather
-     than a job title, so the role line carries the location. Photos are the
-     ones that site shows, in assets/testimonials/reviews/. */
+     Only real reviews, from LinkedIn recommendations and the Clutch profile,
+     word for word (Homepage copy v4, section 8). Clutch publishes its own
+     summary of each review, so those carry the tag "Clutch review". The
+     order is the doc's: the first six open row 1, the last five row 2.
+     There are no photos yet, so each card shows the reviewer's initials.
+     The LinkedIn tag stays a plain label until the recommendations page URL
+     is supplied; the Clutch tag links to the profile. */
+  var CLUTCH = 'https://clutch.co/profile/hackerkernel#reviews';
   var REVIEW_POOL = [
-    { who: 'siddhant', name: 'Siddhant Jain', role: 'Bhopal, India', avatar: 'assets/testimonials/reviews/siddhant-jain.jpg', mark: 'assets/quote-blue.svg',
-      quote: 'I had hired HackerKernel for redevelopment of Fast2SMS website &amp; mobile app. I must say they&rsquo;re reliable &amp; experienced in this field.' },
+    /* row 1 */
+    { who: 'iqbal', name: 'Iqbal Khan', role: 'Global Entrepreneur', src: 'linkedin', tone: 'blue',
+      quote: 'I had the pleasure of working with Mr. Hussain Safi on a couple of projects and found him extremely professional, humble, and genuinely kind.' },
+    { who: 'carter', name: 'Carter Calhoun', role: 'Director of Development, El Nido Family Centers, USA', src: 'linkedin', tone: 'green',
+      quote: 'With HackerKernel, Husain leads a tremendous talent pool, and is capable of implementing complex projects with attention to detail and adherence to budgets.' },
+    { who: 'ajmi', name: 'Ajmi Ouerchfani', role: 'CEO, DOCNET, Tunisia', src: 'clutch', tone: 'yellow',
+      quote: 'HackerKernel delivered a seamless QR code login system and an engaging post-like feature that enhanced user interaction.' },
+    { who: 'richard', name: 'Richard Schober', role: 'Founder &amp; Owner, DFW Strong Roofing, USA', src: 'linkedin', tone: 'blue',
+      quote: 'I&rsquo;ve worked with Husain for over two years on multiple mobile and web application development projects, and he has consistently delivered high-quality, scalable solutions.' },
+    { who: 'steve', name: 'Steve Stone, SIOR', role: 'Commercial Real Estate, USA', src: 'linkedin', tone: 'green',
+      quote: 'Husain has been excellent to work with on an evolving and expanding project we started about a year ago.' },
+    { who: 'sailesh', name: 'Dr Saileshkumar B Khandelwal', role: '', src: 'linkedin', tone: 'yellow',
+      quote: 'Cool dude for the service front !! Hardworking and dedicated !!' },
 
-    { who: 'javed', name: 'Javed', role: 'Illinois, USA', avatar: 'assets/testimonials/reviews/javed.jpg', mark: 'assets/quote-green.svg',
-      quote: 'Excellent Company with Good Hearted Team&hellip; nowadays this kind of teamwork is very rare.' },
-    { who: 'javed', name: 'Javed', role: 'Illinois, USA', avatar: 'assets/testimonials/reviews/javed.jpg', mark: 'assets/quote-green.svg',
-      quote: 'Thank you so much to the Management and Team of Software developers for giving us this wonderful service and support.' },
-
-    { who: 'sati', name: 'Sati Sai', role: 'Africa', avatar: 'assets/testimonials/reviews/sati-sai.jpg', mark: 'assets/quote-yellow.svg',
-      quote: 'It was not easy to understand the code of the previous developer and to fix his bugs, but they successfully did it&hellip;' },
-    { who: 'sati', name: 'Sati Sai', role: 'Africa', avatar: 'assets/testimonials/reviews/sati-sai.jpg', mark: 'assets/quote-yellow.svg',
-      quote: 'My project was timing critical and they did not hesitate to do overtime to fit this requirement.' },
-    { who: 'sati', name: 'Sati Sai', role: 'Africa', avatar: 'assets/testimonials/reviews/sati-sai.jpg', mark: 'assets/quote-yellow.svg',
-      quote: 'I fully recommend them and I will continue working with them with pleasure.' },
-
-    { who: 'dorus', name: 'Dorus Rudisill', role: 'United States', avatar: 'assets/testimonials/reviews/dorus-rudisill.jpg', mark: 'assets/quote-blue.svg',
-      quote: 'They have proven to be the best we have work with. They are now my go-to for the tech side of my small business.' }
+    /* row 2 */
+    { who: 'steve', name: 'Steve Stone, SIOR', role: 'Commercial Real Estate, USA', src: 'linkedin', tone: 'green',
+      quote: 'He and his team have been responsive and diligent, often times working later in the day to meet deadlines. I&rsquo;m looking forward to our final product!' },
+    { who: 'afzal', name: 'Afzal Khan', role: 'CEO, Loby Technologies, India', src: 'clutch', tone: 'blue',
+      quote: 'To the client&rsquo;s delight, the app was completed ahead of schedule &mdash; HackerKernel completed the app within three months.' },
+    { who: 'abhishek', name: 'Dr. Abhishek Pareek', role: '', src: 'linkedin', tone: 'yellow',
+      quote: 'Husain is a hardworking developer and a wonderful person to work with. He takes good care of his customers requirements and adds value to what is expected.' },
+    { who: 'carter', name: 'Carter Calhoun', role: 'CEO, Give River, Los Angeles', src: 'clutch', tone: 'green',
+      quote: 'The company described the HackerKernel team&rsquo;s project management as exceptional. The vendor was always responsive, communicative, interested, and engaged.' },
+    { who: 'iqbal', name: 'Iqbal Khan', role: 'Global Entrepreneur', src: 'linkedin', tone: 'blue',
+      quote: 'His dedication and commitment were truly impressive. He is an incredible person, and I highly recommend him.' }
   ];
+  var REVIEW_ROW_START = [0, 6];   /* where each row's authored run begins */
 
   var REVIEW_SETTLE = 640;      /* old face out, new face in, plus a little slack */
   var REVIEW_GAP_MIN = 2000;    /* a swap somewhere every 2–4s */
@@ -179,16 +278,22 @@
   function reviewFace(entry) {
     var face = document.createElement('div');
     face.className = 'review__face';
+    var initials = entry.name.replace(/^Dr\.?\s+/, '').split(/[\s,]+/)
+      .filter(function (w) { return /^[A-Z]/.test(w) && w !== 'SIOR'; });
+    initials = (initials[0].charAt(0) + (initials.length > 1 ? initials[initials.length - 1].charAt(0) : ''));
+    var tag = entry.src === 'clutch'
+      ? '<a class="review__src" href="' + CLUTCH + '" target="_blank" rel="noopener">Clutch review</a>'
+      : '<span class="review__src">LinkedIn</span>';
     face.innerHTML =
       '<div class="review__head">' +
-        '<img src="' + entry.avatar + '" alt="">' +
+        '<span class="review__avatar review__avatar--' + entry.tone + '" aria-hidden="true">' + initials + '</span>' +
         '<div class="review__id">' +
           '<p class="review__name">' + entry.name + '</p>' +
-          '<p class="review__role">' + entry.role + '</p>' +
+          '<p class="review__role">' + (entry.role ? entry.role + ' &middot; ' : '') + tag + '</p>' +
         '</div>' +
       '</div>' +
-      '<p class="review__body">' + entry.quote + '</p>' +
-      '<img class="review__mark" src="' + entry.mark + '" alt="">';
+      '<p class="review__body">&ldquo;' + entry.quote + '&rdquo;</p>' +
+      '<img class="review__mark" src="assets/quote-' + entry.tone + '.svg" alt="">';
     return face;
   }
 
@@ -222,9 +327,11 @@
       var right = row.entry[(slot + 1) % n];
       var now = row.entry[slot];
 
+      /* a person already showing elsewhere in the row counts as used, so the
+         two Carter Calhoun reviews keep to different rows */
       var used = {};
       for (var s = 0; s < n; s++) {
-        if (s !== slot && row.entry[s] != null) used[row.entry[s]] = true;
+        if (s !== slot && row.entry[s] != null) used[REVIEW_POOL[row.entry[s]].who] = true;
       }
 
       var best = [], fresh = [], clear = [], any = [];
@@ -238,7 +345,7 @@
             (right != null && REVIEW_POOL[right].who === who)) continue;
         clear.push(i);
 
-        if (used[i]) continue;
+        if (used[who]) continue;
         fresh.push(i);
 
         if (now == null || REVIEW_POOL[now].who !== who) best.push(i);
@@ -336,8 +443,14 @@
       }, REVIEW_GAP_MIN + Math.random() * (REVIEW_GAP_MAX - REVIEW_GAP_MIN));
     }
 
-    rows.forEach(function (row) {
-      for (var slot = 0; slot < row.count; slot++) paint(row, slot, choose(row, slot), false);
+    /* open on the doc's order, row by row, then let the shuffle take over */
+    rows.forEach(function (row, r) {
+      var start = REVIEW_ROW_START[r] || 0;
+      for (var slot = 0; slot < row.count; slot++) {
+        var authored = start + slot;
+        var end = REVIEW_ROW_START[r + 1] || REVIEW_POOL.length;
+        paint(row, slot, authored < end ? authored : choose(row, slot), false);
+      }
     });
 
     if (still.matches) return;

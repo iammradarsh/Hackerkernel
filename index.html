@@ -824,7 +824,12 @@
       <svg class="paper-tear" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="paper-tear__fibre" d="M0 0H1440V44.0L1419 42.4L1393 50.1L1381 38.5L1357 37.2L1343 37.9L1331 45.0L1317 47.2L1291 43.2L1270 45.8L1253 45.0L1235 40.0L1216 44.9L1198 47.6L1180 36.1L1167 51.1L1149 42.7L1124 41.7L1100 40.1L1080 40.0L1067 42.9L1042 51.5L1032 41.6L1011 38.3L989 49.8L976 42.4L959 41.3L937 48.0L914 37.4L892 49.4L867 39.1L853 51.3L828 51.3L807 36.4L796 39.6L774 49.6L749 41.3L726 38.7L710 49.8L685 52.4L672 36.4L660 41.5L648 43.5L622 53.0L607 50.5L583 37.6L570 43.4L558 41.3L537 42.3L515 50.4L504 44.2L483 41.9L466 45.4L448 38.8L436 41.7L419 49.1L395 37.3L371 38.1L349 41.3L331 42.2L317 46.4L296 43.6L271 45.3L251 50.0L232 36.6L214 42.7L202 47.7L178 39.9L157 43.3L138 46.9L124 47.4L108 38.9L85 43.6L71 62.9L54 46.0L41 42.8L29 36.6L11 44.6L0 50.2Z"/><path class="paper-tear__sheet" d="M0 0H1440V36.0L1433 40.5L1422 40.8L1411 44.1L1388 29.2L1364 45.1L1353 44.1L1340 28.9L1321 41.3L1297 29.2L1280 43.2L1264 34.7L1247 36.6L1233 34.6L1212 34.8L1192 41.1L1172 35.1L1156 29.2L1141 37.6L1120 32.7L1102 44.5L1091 31.5L1081 34.6L1063 27.9L1039 51.6L1016 30.1L993 33.3L971 31.5L955 34.4L937 30.1L915 43.2L890 43.3L880 37.6L869 32.2L850 40.4L837 34.8L811 27.1L798 34.6L782 41.3L767 41.5L747 30.3L723 36.5L711 42.9L691 48.6L674 32.8L662 30.4L649 32.6L627 50.0L611 33.6L596 37.7L579 39.2L568 39.7L552 38.3L541 27.4L522 44.0L503 31.3L482 43.9L462 38.6L444 43.1L418 27.8L406 30.6L395 42.0L369 42.9L354 49.0L343 32.3L331 28.6L305 44.7L286 39.8L267 42.5L254 42.4L229 37.5L210 36.1L195 44.4L182 46.5L157 34.1L132 39.9L114 45.2L95 50.5L73 38.4L61 42.1L43 31.7L20 40.4L0 31.3Z"/></svg>
     </section>
 
-    <!-- ================= Industries We Serve ================= -->
+    <!-- ================= Industries We Serve =================
+         Homepage copy v4, section 6: six cards, each with a red "Proof:" line
+         naming real projects. Salesforce is a service, so it is not a card.
+         Travel & Aviation links to the local travel-tech.html; the others use
+         the live site's /industries/... paths from the doc. Check the Real
+         Estate proof against Steve Stone's project before publishing. -->
     <section class="ind-sec" id="industries">
       <div class="ind-sec__grid"><img src="assets/box-line.png" alt=""></div>
       <img class="ind-sec__map" src="assets/world-map.png" alt="">
@@ -835,7 +840,7 @@
             <div class="sec-badge"><b>#</b>ServesWorldwide</div>
             <p class="sec-title">Industries We <em>Serve</em></p>
           </div>
-          <p class="ind-sec__lede">We craft solutions that drive growth and innovation across industries.</p>
+          <p class="ind-sec__lede">AI-powered software for regulated, fast-moving industries across the USA, UK, Europe, the Middle East and Africa.</p>
         </div>
 
         <div class="ind-sec__arrows">
@@ -850,60 +855,67 @@
 
       <div class="ind-sec__viewport">
         <div class="ind-track" id="ind-track">
-          <a class="ind-card" href="salesforce.html">
-            <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-salesforce.svg" alt=""><p>Salesforce</p></div>
-            <p class="ind-card__desc">CRM implementation, customization, automation, integrations, and managed services.</p>
-          </a>
-
-          <article class="ind-card">
+          <a class="ind-card" href="/industries/fintech/">
             <img class="bg" src="assets/industry-bg.png" alt="">
             <div class="ind-card__head"><img src="assets/ind-fintech.svg" alt=""><p>Fintech</p></div>
-            <p class="ind-card__desc">Fintech simplifies finance&mdash;we build tailored apps for banking, insurance, and more.</p>
-          </article>
+            <div class="ind-card__foot">
+              <p class="ind-card__desc">Lending, payments and mortgage platforms with AI document checks, secure wallets and audit-ready data.</p>
+              <p class="ind-card__proof"><b>Proof:</b> MortgageAI &middot; KaamilPay</p>
+            </div>
+          </a>
 
-          <article class="ind-card">
+          <a class="ind-card" href="/industries/healthcare/">
             <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-education.svg" alt=""><p>Education</p></div>
-            <p class="ind-card__desc">Educational apps are growing fast&mdash;we create e-learning solutions that connect tutors and learners.</p>
-          </article>
+            <div class="ind-card__head"><img src="assets/ind-health.svg" alt=""><p>Healthcare</p></div>
+            <div class="ind-card__foot">
+              <p class="ind-card__desc">Care management, clinical documentation and patient apps built with privacy and compliance in mind.</p>
+              <p class="ind-card__proof"><b>Proof:</b> Aztute Healthcare</p>
+            </div>
+          </a>
+
+          <a class="ind-card" href="/industries/ecommerce/">
+            <img class="bg" src="assets/industry-bg.png" alt="">
+            <div class="ind-card__head"><img src="assets/ind-ecommerce.svg" alt=""><p>eCommerce</p></div>
+            <div class="ind-card__foot">
+              <p class="ind-card__desc">Online stores, marketplaces and custom checkouts on Shopify, Magento, WooCommerce and Laravel.</p>
+              <p class="ind-card__proof"><b>Proof:</b> Callmewine &middot; Horsed</p>
+            </div>
+          </a>
+
+          <a class="ind-card" href="/industries/media-content/">
+            <img class="bg" src="assets/industry-bg.png" alt="">
+            <div class="ind-card__head"><img src="assets/ind-media.svg" alt=""><p>Media &amp; Content</p></div>
+            <div class="ind-card__foot">
+              <p class="ind-card__desc">Generative AI platforms for content creation, translation, localization and social analytics.</p>
+              <p class="ind-card__proof"><b>Proof:</b> Contents.com &middot; Argos Multilingual &middot; KPI6</p>
+            </div>
+          </a>
+
+          <a class="ind-card" href="/industries/real-estate/">
+            <img class="bg" src="assets/industry-bg.png" alt="">
+            <div class="ind-card__head"><img src="assets/ind-realestate.svg" alt=""><p>Real Estate</p></div>
+            <div class="ind-card__foot">
+              <p class="ind-card__desc">CRMs, listing platforms and deal workflows for commercial and residential real estate teams.</p>
+              <p class="ind-card__proof"><b>Proof:</b> Mortgage Assist Pro &middot; Salesforce for CRE</p>
+            </div>
+          </a>
 
           <a class="ind-card" href="travel-tech.html">
             <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-travel.svg" alt=""><p>Traveltech</p></div>
-            <p class="ind-card__desc">Seamless platforms for bookings, itineraries, and personalized travel experiences.</p>
+            <div class="ind-card__head"><img src="assets/ind-travel.svg" alt=""><p>Travel &amp; Aviation</p></div>
+            <div class="ind-card__foot">
+              <p class="ind-card__desc">Booking platforms, travel apps and cabin control software for private jet operators.</p>
+              <p class="ind-card__proof"><b>Proof:</b> Nargoyle Aerospace</p>
+            </div>
           </a>
-
-          <article class="ind-card">
-            <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-ecommerce.svg" alt=""><p>eCommerce</p></div>
-            <p class="ind-card__desc">E-commerce runs on technology&mdash;websites and apps power its communication and services.</p>
-          </article>
-
-          <a class="ind-card" href="industry-detail.html">
-            <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-food.svg" alt=""><p>Foodtech</p></div>
-            <p class="ind-card__desc">Smart solutions to simplify ordering, delivery, and customer engagement.</p>
-          </a>
-
-          <article class="ind-card">
-            <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-health.svg" alt=""><p>Healthcare</p></div>
-            <p class="ind-card__desc">Digital tools that enhance patient care, access, and efficiency.</p>
-          </article>
-
-          <article class="ind-card">
-            <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-media.svg" alt=""><p>Media &amp; Social</p></div>
-            <p class="ind-card__desc">Social platforms connect the world&mdash;our products enhance that connection.</p>
-          </article>
-
-          <article class="ind-card">
-            <img class="bg" src="assets/industry-bg.png" alt="">
-            <div class="ind-card__head"><img src="assets/ind-realestate.svg" alt=""><p>Real eState</p></div>
-            <p class="ind-card__desc">Real estate apps simplify operations&mdash;we help digitize them.</p>
-          </article>
         </div>
+      </div>
+
+      <div class="ind-sec__foot">
+        <a class="pill-btn ind-sec__all" href="/industries/">
+          <span class="pill-btn__label">See All Industries</span>
+          <span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>
+        </a>
       </div>
     </section>
 
@@ -912,9 +924,13 @@
       <!-- Client video reviews. Each card's thumbnail is a title card built
            here (name, role, logo, cut-out photo), so it does not depend on the
            YouTube thumbnail. The play button opens the shared #video-box
-           player through data-youtube. Cards 2 and 3 are placeholders
-           (.tcard--soon): give each one a data-youtube button and tcard__hit
-           as on card 1, its photo, headshot, logo, name, position and country. -->
+           player through data-youtube. Cards 2 and 3 (Iqbal Khan, Chris Phillips; Homepage copy v4) have no
+           video, photo or country yet, so per the doc they show without a play
+           button or location (.tcard--soon). When each video is ready: add the
+           tcard__play button and tcard__hit with data-youtube as on card 1, the
+           photo and headshot for Iqbal (Chris's are from his Argos Multilingual
+           leadership page), Iqbal's company, and the
+           tcard__loc country chip. -->
       <div class="tband" data-nav-dark>
         <!-- the stage carries the band's grid, so it shows behind the heading
              and the cards and fades out before the trust badges -->
@@ -951,78 +967,76 @@
             <div class="tcard__body">
               <div class="tcard__thumb">
                 <div class="tcard__copy">
-                  <p class="tcard__big">Client<br>Name</p>
-                  <p class="tcard__sub">Position at Company</p>
+                  <p class="tcard__big">Iqbal<br>Khan</p>
+                  <p class="tcard__sub">Global Entrepreneur</p>
                 </div>
-                <svg class="tcard__sil" viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="38" r="22"/><path d="M8 120c2-30 20-46 42-46s40 16 42 46z"/></svg>
+                <span class="tcard__person" data-pending style="background-image: url('assets/testimonials/placeholder-person.svg')"></span>
               </div>
               <div class="tcard__who">
-                <span class="tcard__head tcard__head--blank" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="20" r="9"/><path d="M8 52c1.5-11.5 8.6-18 18-18s16.5 6.5 18 18z"/></svg></span>
+                <span class="tcard__head tcard__head--initials" aria-hidden="true" data-pending>IK</span>
                 <div class="tcard__id">
-                  <h3 class="tcard__name">Client Name</h3>
-                  <p class="tcard__role">Position, Company</p>
+                  <h3 class="tcard__name">Iqbal Khan</h3>
+                  <p class="tcard__role">Global Entrepreneur</p>
                 </div>
-                <span class="tcard__loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zm0-9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Country</span>
               </div>
             </div>
-            <span class="tcard__play tcard__play--soon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.9c0-.8.9-1.3 1.6-.9l11 6.6c.7.4.7 1.4 0 1.8l-11 6.6c-.7.4-1.6-.1-1.6-.9z"/></svg></span>
           </article>
           <article class="tcard tcard--soon">
             <div class="tcard__body">
               <div class="tcard__thumb">
                 <div class="tcard__copy">
-                  <p class="tcard__big">Client<br>Name</p>
-                  <p class="tcard__sub">Position at Company</p>
+                  <p class="tcard__big">Chris<br>Phillips</p>
+                  <p class="tcard__sub">CIO &middot; Argos Multilingual</p>
+                  <img class="tcard__logo" src="assets/clients/argos.svg" alt="">
                 </div>
-                <svg class="tcard__sil" viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="38" r="22"/><path d="M8 120c2-30 20-46 42-46s40 16 42 46z"/></svg>
+                <span class="tcard__person" style="background-image: url('assets/testimonials/chris-phillips.jpg')"></span>
               </div>
               <div class="tcard__who">
-                <span class="tcard__head tcard__head--blank" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="20" r="9"/><path d="M8 52c1.5-11.5 8.6-18 18-18s16.5 6.5 18 18z"/></svg></span>
+                <img class="tcard__head" src="assets/testimonials/chris-phillips-head.jpg" alt="" width="52" height="52" loading="lazy">
                 <div class="tcard__id">
-                  <h3 class="tcard__name">Client Name</h3>
-                  <p class="tcard__role">Position, Company</p>
+                  <h3 class="tcard__name">Chris Phillips</h3>
+                  <p class="tcard__role">CIO, Argos Multilingual</p>
                 </div>
-                <span class="tcard__loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zm0-9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>Country</span>
               </div>
             </div>
-            <span class="tcard__play tcard__play--soon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.9c0-.8.9-1.3 1.6-.9l11 6.6c.7.4.7 1.4 0 1.8l-11 6.6c-.7.4-1.6-.1-1.6-.9z"/></svg></span>
           </article>
         </div>
         </div>
 
-        <!-- Trust badges. Every figure is the platform's own: Clutch 4.6 from 20
-             reviews and Justdial 4.3 from 93 ratings, as their profiles showed in
-             December 2026. Re-check them when you update this row. Google
-             carries no number until the current rating from the Maps listing is
-             filled in (data-pending). Upwork and GoodFirms show the badge held,
-             with no score, until their figures are confirmed. -->
+        <!-- Trust badges (Homepage copy v4, section 7). Every figure is the
+             platform's own, from the current listings in December 2026: Clutch 4.6,
+             Google 4.4 from 100 reviews, Upwork 100% Job Success, Justdial 4.4
+             from 100 ratings, GetProjects 4.2. Counts show only where they are
+             strong (Google, Justdial). Re-check every figure each quarter. Each
+             badge opens its review page in a new tab; ISO 27001 stays unlinked
+             until a certifications page exists. -->
         <div class="trust">
           <p class="trust__label">Rated by the clients we build for</p>
           <ul class="trust__list">
-            <li><a class="trust__item trust__item--clutch" href="https://clutch.co/profile/hackerkernel" target="_blank" rel="noopener">
+            <li><a class="trust__item trust__item--clutch" href="https://clutch.co/profile/hackerkernel" target="_blank" rel="nofollow noopener">
               <span class="trust__brand"><span class="trust__word">Clutch</span></span>
               <span class="trust__score"><b>4.6</b><span class="trust__stars" style="--r: 4.6" role="img" aria-label="4.6 out of 5"></span></span>
-              <span class="trust__note">20 verified reviews</span>
+              <span class="trust__note">Verified client reviews</span>
             </a></li>
-            <li><a class="trust__item trust__item--google" href="https://www.google.com/maps/place/HackerKernel/data=!4m2!3m1!1s0x397c6818b4bdbbdb:0xf3df3d9ed1858223" data-pending target="_blank" rel="noopener">
+            <li><a class="trust__item trust__item--google" href="https://share.google/9wnqmaFqer3LHiZuW" target="_blank" rel="nofollow noopener">
               <span class="trust__brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="trust__word">Google</span></span>
-              <span class="trust__score trust__score--text">Google Reviews</span>
-              <span class="trust__note">See what clients say</span>
+              <span class="trust__score"><b>4.4</b><span class="trust__stars" style="--r: 4.4" role="img" aria-label="4.4 out of 5"></span></span>
+              <span class="trust__note">100 Google reviews</span>
             </a></li>
-            <li><div class="trust__item trust__item--upwork">
+            <li><a class="trust__item trust__item--upwork" href="https://www.upwork.com/agencies/823464485838585856/" target="_blank" rel="nofollow noopener">
               <span class="trust__brand"><span class="trust__word">Upwork</span></span>
-              <span class="trust__score trust__score--text"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="currentColor"/><path d="m8.5 14.2-1.6 7 5.1-2.6 5.1 2.6-1.6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> Top Rated</span>
-              <span class="trust__note">Agency on Upwork</span>
-            </div></li>
-            <li><div class="trust__item trust__item--goodfirms">
-              <span class="trust__brand"><span class="trust__word">GoodFirms</span></span>
-              <span class="trust__score trust__score--text">Reviewed</span>
-              <span class="trust__note">Listed on GoodFirms</span>
-            </div></li>
-            <li><a class="trust__item trust__item--justdial" href="https://www.justdial.com/jdmart/Bhopal/HackerKernel-Arera-Colony/0755PX755-X755-190524233820-U8L2_BZDET/catalogue" target="_blank" rel="noopener">
+              <span class="trust__score"><b>100%</b><span class="trust__unit">Job<br>Success</span></span>
+              <span class="trust__note">Top Rated agency</span>
+            </a></li>
+            <li><a class="trust__item trust__item--justdial" href="https://www.justdial.com/jdmart/Bhopal/HackerKernel-Arera-Colony/0755PX755-X755-190524233820-U8L2_BZDET/catalogue" target="_blank" rel="nofollow noopener">
               <span class="trust__brand"><span class="trust__word">Justdial</span></span>
-              <span class="trust__score"><b>4.3</b><span class="trust__stars" style="--r: 4.3" role="img" aria-label="4.3 out of 5"></span></span>
-              <span class="trust__note">93 ratings</span>
+              <span class="trust__score"><b>4.4</b><span class="trust__stars" style="--r: 4.4" role="img" aria-label="4.4 out of 5"></span></span>
+              <span class="trust__note">100 ratings</span>
+            </a></li>
+            <li><a class="trust__item trust__item--getprojects" href="https://getprojects.ai/profile/hackerkernel" target="_blank" rel="nofollow noopener">
+              <span class="trust__brand"><span class="trust__word">GetProjects</span></span>
+              <span class="trust__score"><b>4.2</b><span class="trust__stars" style="--r: 4.2" role="img" aria-label="4.2 out of 5"></span></span>
+              <span class="trust__note">Verified agency profile</span>
             </a></li>
             <li><div class="trust__item trust__item--iso">
               <span class="trust__brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.4v6.1c0 4.6 3.1 8.7 7.5 10 4.4-1.3 7.5-5.4 7.5-10V5.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 12.2 2.4 2.4 4.5-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="trust__word">ISO 27001</span></span>
@@ -1038,80 +1052,127 @@
         <div class="reviews__row reviews__row--1" data-marquee>
           <article class="review">
             <div class="review__head">
-              <img src="assets/testimonials/reviews/siddhant-jain.jpg" alt="">
-              <div class="review__id"><p class="review__name">Siddhant Jain</p><p class="review__role">Bhopal, India</p></div>
+              <span class="review__avatar review__avatar--blue" aria-hidden="true">IK</span>
+              <div class="review__id"><p class="review__name">Iqbal Khan</p><p class="review__role">Global Entrepreneur &middot; <span class="review__src">LinkedIn</span></p></div>
             </div>
-            <p class="review__body">I had hired HackerKernel for redevelopment of Fast2SMS website &amp; mobile app. I must say they&rsquo;re reliable &amp; experienced in this field.</p>
+            <p class="review__body">&ldquo;I had the pleasure of working with Mr. Hussain Safi on a couple of projects and found him extremely professional, humble, and genuinely kind.&rdquo;</p>
             <img class="review__mark" src="assets/quote-blue.svg" alt="">
           </article>
           <article class="review">
             <div class="review__head">
-              <img src="assets/testimonials/reviews/javed.jpg" alt="">
-              <div class="review__id"><p class="review__name">Javed</p><p class="review__role">Illinois, USA</p></div>
+              <span class="review__avatar review__avatar--green" aria-hidden="true">CC</span>
+              <div class="review__id"><p class="review__name">Carter Calhoun</p><p class="review__role">Director of Development, El Nido Family Centers, USA &middot; <span class="review__src">LinkedIn</span></p></div>
             </div>
-            <p class="review__body">Thank you so much to the Management and Team of Software developers for giving us this wonderful service and support.</p>
+            <p class="review__body">&ldquo;With HackerKernel, Husain leads a tremendous talent pool, and is capable of implementing complex projects with attention to detail and adherence to budgets.&rdquo;</p>
             <img class="review__mark" src="assets/quote-green.svg" alt="">
           </article>
           <article class="review">
             <div class="review__head">
-              <img src="assets/testimonials/reviews/sati-sai.jpg" alt="">
-              <div class="review__id"><p class="review__name">Sati Sai</p><p class="review__role">Africa</p></div>
+              <span class="review__avatar review__avatar--yellow" aria-hidden="true">AO</span>
+              <div class="review__id"><p class="review__name">Ajmi Ouerchfani</p><p class="review__role">CEO, DOCNET, Tunisia &middot; <a class="review__src" href="https://clutch.co/profile/hackerkernel#reviews" target="_blank" rel="noopener">Clutch review</a></p></div>
             </div>
-            <p class="review__body">My project was timing critical and they did not hesitate to do overtime to fit this requirement.</p>
+            <p class="review__body">&ldquo;HackerKernel delivered a seamless QR code login system and an engaging post-like feature that enhanced user interaction.&rdquo;</p>
             <img class="review__mark" src="assets/quote-yellow.svg" alt="">
           </article>
           <article class="review">
             <div class="review__head">
-              <img src="assets/testimonials/reviews/dorus-rudisill.jpg" alt="">
-              <div class="review__id"><p class="review__name">Dorus Rudisill</p><p class="review__role">United States</p></div>
+              <span class="review__avatar review__avatar--blue" aria-hidden="true">RS</span>
+              <div class="review__id"><p class="review__name">Richard Schober</p><p class="review__role">Founder &amp; Owner, DFW Strong Roofing, USA &middot; <span class="review__src">LinkedIn</span></p></div>
             </div>
-            <p class="review__body">They have proven to be the best we have work with. They are now my go-to for the tech side of my small business.</p>
+            <p class="review__body">&ldquo;I&rsquo;ve worked with Husain for over two years on multiple mobile and web application development projects, and he has consistently delivered high-quality, scalable solutions.&rdquo;</p>
             <img class="review__mark" src="assets/quote-blue.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--green" aria-hidden="true">SS</span>
+              <div class="review__id"><p class="review__name">Steve Stone, SIOR</p><p class="review__role">Commercial Real Estate, USA &middot; <span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;Husain has been excellent to work with on an evolving and expanding project we started about a year ago.&rdquo;</p>
+            <img class="review__mark" src="assets/quote-green.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--yellow" aria-hidden="true">SK</span>
+              <div class="review__id"><p class="review__name">Dr Saileshkumar B Khandelwal</p><p class="review__role"><span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;Cool dude for the service front !! Hardworking and dedicated !!&rdquo;</p>
+            <img class="review__mark" src="assets/quote-yellow.svg" alt="">
           </article>
         </div>
 
         <div class="reviews__row reviews__row--2" data-marquee>
           <article class="review">
             <div class="review__head">
-              <img src="assets/testimonials/reviews/sati-sai.jpg" alt="">
-              <div class="review__id"><p class="review__name">Sati Sai</p><p class="review__role">Africa</p></div>
+              <span class="review__avatar review__avatar--green" aria-hidden="true">SS</span>
+              <div class="review__id"><p class="review__name">Steve Stone, SIOR</p><p class="review__role">Commercial Real Estate, USA &middot; <span class="review__src">LinkedIn</span></p></div>
             </div>
-            <p class="review__body">I fully recommend them and I will continue working with them with pleasure.</p>
-            <img class="review__mark" src="assets/quote-yellow.svg" alt="">
-          </article>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/testimonials/reviews/siddhant-jain.jpg" alt="">
-              <div class="review__id"><p class="review__name">Siddhant Jain</p><p class="review__role">Bhopal, India</p></div>
-            </div>
-            <p class="review__body">I had hired HackerKernel for redevelopment of Fast2SMS website &amp; mobile app. I must say they&rsquo;re reliable &amp; experienced in this field.</p>
-            <img class="review__mark" src="assets/quote-blue.svg" alt="">
-          </article>
-          <article class="review">
-            <div class="review__head">
-              <img src="assets/testimonials/reviews/javed.jpg" alt="">
-              <div class="review__id"><p class="review__name">Javed</p><p class="review__role">Illinois, USA</p></div>
-            </div>
-            <p class="review__body">Excellent Company with Good Hearted Team&hellip; nowadays this kind of teamwork is very rare.</p>
+            <p class="review__body">&ldquo;He and his team have been responsive and diligent, often times working later in the day to meet deadlines. I&rsquo;m looking forward to our final product!&rdquo;</p>
             <img class="review__mark" src="assets/quote-green.svg" alt="">
           </article>
           <article class="review">
             <div class="review__head">
-              <img src="assets/testimonials/reviews/dorus-rudisill.jpg" alt="">
-              <div class="review__id"><p class="review__name">Dorus Rudisill</p><p class="review__role">United States</p></div>
+              <span class="review__avatar review__avatar--blue" aria-hidden="true">AK</span>
+              <div class="review__id"><p class="review__name">Afzal Khan</p><p class="review__role">CEO, Loby Technologies, India &middot; <a class="review__src" href="https://clutch.co/profile/hackerkernel#reviews" target="_blank" rel="noopener">Clutch review</a></p></div>
             </div>
-            <p class="review__body">They have proven to be the best we have work with. They are now my go-to for the tech side of my small business.</p>
+            <p class="review__body">&ldquo;To the client&rsquo;s delight, the app was completed ahead of schedule &mdash; HackerKernel completed the app within three months.&rdquo;</p>
             <img class="review__mark" src="assets/quote-blue.svg" alt="">
           </article>
           <article class="review">
             <div class="review__head">
-              <img src="assets/testimonials/reviews/sati-sai.jpg" alt="">
-              <div class="review__id"><p class="review__name">Sati Sai</p><p class="review__role">Africa</p></div>
+              <span class="review__avatar review__avatar--yellow" aria-hidden="true">AP</span>
+              <div class="review__id"><p class="review__name">Dr. Abhishek Pareek</p><p class="review__role"><span class="review__src">LinkedIn</span></p></div>
             </div>
-            <p class="review__body">It was not easy to understand the code of the previous developer and to fix his bugs, but they successfully did it&hellip;</p>
+            <p class="review__body">&ldquo;Husain is a hardworking developer and a wonderful person to work with. He takes good care of his customers requirements and adds value to what is expected.&rdquo;</p>
             <img class="review__mark" src="assets/quote-yellow.svg" alt="">
           </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--green" aria-hidden="true">CC</span>
+              <div class="review__id"><p class="review__name">Carter Calhoun</p><p class="review__role">CEO, Give River, Los Angeles &middot; <a class="review__src" href="https://clutch.co/profile/hackerkernel#reviews" target="_blank" rel="noopener">Clutch review</a></p></div>
+            </div>
+            <p class="review__body">&ldquo;The company described the HackerKernel team&rsquo;s project management as exceptional. The vendor was always responsive, communicative, interested, and engaged.&rdquo;</p>
+            <img class="review__mark" src="assets/quote-green.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--blue" aria-hidden="true">IK</span>
+              <div class="review__id"><p class="review__name">Iqbal Khan</p><p class="review__role">Global Entrepreneur &middot; <span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;His dedication and commitment were truly impressive. He is an incredible person, and I highly recommend him.&rdquo;</p>
+            <img class="review__mark" src="assets/quote-blue.svg" alt="">
+          </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= Awards & Recognition =================
+         A big figure and the press that has covered HackerKernel. The ten
+         logos are the "Our Story" press icons on the live hackerkernel.com
+         (front_asset/assets/news_link/story-icon-1..10.png), so the figure
+         counts real coverage, not awards. Two publication names could not be
+         read off their icons (press-m, press-hash: data-pending, alt is a
+         stand-in); name them before launch. When real awards exist, add them
+         and change the figure and its label to match. -->
+    <section class="aw-sec" id="awards" aria-labelledby="aw-title">
+      <div class="aw-sec__inner">
+        <div class="aw-sec__intro">
+          <div class="sec-badge sec-badge--white"><b>#</b>Recognition</div>
+          <h2 class="aw-sec__title" id="aw-title">Awards &amp; <em>Recognition</em></h2>
+          <p class="aw-sec__num"><span class="aw-sec__fig">10</span><span class="aw-sec__unit">media<br>features</span></p>
+          <p class="aw-sec__lede">Publications across India have written about HackerKernel and the products we build.</p>
+        </div>
+        <ul class="aw-logos" aria-label="Featured in">
+          <li class="aw-logo"><img src="assets/press/yourstory.png" alt="YourStory" width="92" height="92" loading="lazy"></li>
+          <li class="aw-logo"><img src="assets/press/the-better-india.png" alt="The Better India" width="92" height="92" loading="lazy"></li>
+          <li class="aw-logo" data-pending><img src="assets/press/press-m.png" alt="Press feature" width="92" height="92" loading="lazy"></li>
+          <li class="aw-logo"><img src="assets/press/aaj-tak.png" alt="Aaj Tak" width="92" height="92" loading="lazy"></li>
+          <li class="aw-logo"><img src="assets/press/money-bhaskar.png" alt="Money Bhaskar" width="92" height="92" loading="lazy"></li>
+          <li class="aw-logo" data-pending><img src="assets/press/press-hash.png" alt="Press feature" width="92" height="92" loading="lazy"></li>
+          <li class="aw-logo"><img src="assets/press/peoples-samachar.png" alt="Peoples Samachar" width="92" height="92" loading="lazy"></li>
+          <li class="aw-logo"><img src="assets/press/sach-express.png" alt="Sach Express" width="92" height="92" loading="lazy"></li>
+          <li class="aw-logo"><img src="assets/press/startup-monk.png" alt="Startup Monk" width="92" height="92" loading="lazy"></li>
+          <li class="aw-logo"><img src="assets/press/inventiva.png" alt="Inventiva" width="92" height="92" loading="lazy"></li>
+        </ul>
       </div>
     </section>
 
@@ -1202,6 +1263,105 @@
             </div>
           </div>
           <div class="proc-step__tick"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ =================
+         The Travel Tech page's FAQ component (.tv-faq / .tv-q), re-laid for the
+         home page by .home-faq in style.css. Script.js opens one row at a time
+         off the list's id, so the id must stay "tv-faq-list".
+         DRAFT COPY for approval: every answer repeats a promise the site already
+         makes (the process steps, the free 30-minute call, NDA, ISO 27001,
+         interview-first hiring, the 10-day trial, time-zone overlap, code
+         ownership). Change none of them into a new promise without checking. -->
+    <section class="tv-faq home-faq" id="faq" aria-labelledby="faq-title">
+      <div class="tv-faq__inner">
+
+        <div class="tv-faq__col">
+          <div class="tv-faq__head">
+            <div class="sec-badge sec-badge--white"><b>#</b>FAQ</div>
+            <div class="tv-faq__headtext">
+              <h2 class="tv-faq__title" id="faq-title">Frequently Asked <em>Questions</em></h2>
+              <p class="tv-faq__lede">Straight answers to what founders and product teams ask us most before they start a project.</p>
+            </div>
+          </div>
+
+          <div class="tv-faq__foot">
+            <div class="tv-faq__still">
+              <p class="tv-faq__stilltitle">Still have a question?</p>
+              <p class="tv-faq__stilltext">Talk to a senior engineer, not a salesperson. Our team is ready to guide you through every step.</p>
+            </div>
+
+            <a class="tv-chat" href="#contact" data-chat>
+              <span class="tv-chat__row">
+                <span class="tv-chat__label">Chat with Expert</span>
+                <span class="tv-chat__mark">
+                  <img src="assets/travel/fq-ring.svg" alt="">
+                  <i></i>
+                </span>
+              </span>
+              <span class="tv-chat__rule"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="tv-faq__list" id="tv-faq-list">
+          <button class="tv-q is-open" type="button" aria-expanded="true">
+            <span class="tv-q__body">
+              <span class="tv-q__title">What does HackerKernel do?</span>
+              <span class="tv-q__answer">We are an AI-enabled product engineering company. Our in-house engineers design, build and scale AI solutions, Salesforce, mobile and web apps, ERP and SaaS products for startups and global brands.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">How does your development process work?</span>
+              <span class="tv-q__answer">Seven steps: requirement gathering, business analysis, UI/UX design, product development, quality analysis, deployment and ongoing client support. You see the work at every stage, not only on launch day.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">How much does a project cost, and how long does it take?</span>
+              <span class="tv-q__answer">Both depend on scope: the features, platforms and integrations you need. After a free 30-minute call with a senior engineer, we share a clear estimate of cost and timeline.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">Can I hire dedicated developers for my own team?</span>
+              <span class="tv-q__answer">Yes. Through staff augmentation you interview every developer first, start with a 10-day free trial, and work with full time-zone overlap.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">Will my idea and data be kept confidential?</span>
+              <span class="tv-q__answer">Yes. We sign an NDA on request before you share any detail, and we are ISO 27001 certified for information security.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">Who owns the source code after the project?</span>
+              <span class="tv-q__answer">You do. Every line of code, design file and credential we produce is handed over to you at the end of the engagement, with full ownership and no lock-in.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">How do I get started?</span>
+              <span class="tv-q__answer">Book a free 30-minute call. Tell us what you are building, and we will suggest the right team and stack for it.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
         </div>
       </div>
     </section>

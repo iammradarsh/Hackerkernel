@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+  <!-- Stand-in for a client photo that is not in yet: the same dark backdrop
+       and right-hand glow as the photo cards, with a lit grey bust where the
+       portrait sits. Replace with a real photo (1280x720, subject on the right). -->
+  <defs>
+    <radialGradient id="glow" cx="0.8" cy="0.42" r="0.45">
+      <stop offset="0" stop-color="#3c3c3c"/>
+      <stop offset="1" stop-color="#121212"/>
+    </radialGradient>
+    <linearGradient id="bust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a5656"/>
+      <stop offset="1" stop-color="#2e2b2b"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0.44" stop-color="#121212"/>
+      <stop offset="0.62" stop-color="#121212" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <g fill="url(#bust)">
+    <ellipse cx="960" cy="270" rx="128" ry="150"/>
+    <path d="M700 720c10-170 120-268 260-268s250 98 260 268z"/>
+  </g>
+  <rect width="1280" height="720" fill="url(#fade)"/>
+</svg>
