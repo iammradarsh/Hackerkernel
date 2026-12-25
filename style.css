@@ -3009,16 +3009,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   color: var(--card-tint);
 }
 
-.proj-card__count {
-  flex: none;
-  padding-top: 6px;
-  font-size: 20px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-}
-
-/* the client's own logo beside the counter. The marks are drawn for a white
+/* the client's own logo, on the title's row. The marks are drawn for a white
    ground, so each sits on a white badge rather than on the brand gradient.
    It shares the title's row, so it adds no height to the fixed-height card.
    Argos publishes only its icon and Nargoyle no logo: their names are set in
@@ -3029,8 +3020,6 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   align-items: center;
   gap: 20px;
 }
-
-.proj-card__meta .proj-card__count { padding-top: 0; }
 
 .proj-card__logo {
   display: flex;
@@ -3307,12 +3296,9 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   }
 
   .proj-card__title { font-size: clamp(24px, 7vw, 30px); }
-  .proj-card__count { padding-top: 2px; font-size: 15px; }
-
-  /* on a phone the title needs the whole width: logo and counter take their
-     own row above it (the card is auto-height here, so the row costs nothing) */
+  /* on a phone the title needs the whole width: the logo takes its own row
+     above it (the card is auto-height here, so the row costs nothing) */
   .proj-card__top { flex-direction: column-reverse; align-items: stretch; gap: 16px; }
-  .proj-card__meta { justify-content: space-between; }
   .proj-card__logo { height: 38px; padding: 0 10px; }
   .proj-card__logo img { max-width: 92px; height: 20px; }
   .proj-card__logo--aztute img { height: 24px; }
