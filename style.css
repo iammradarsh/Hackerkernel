@@ -25607,3 +25607,409 @@ html.hk-loading { scrollbar-gutter: stable; }
     margin-inline: auto;
   }
 }
+
+/* ===========================================================
+   SERVICE PAGE TEMPLATE (.svc-page) — first page: Mobile App
+   Development (mobile-app-development.html). Built fluid, not on the
+   fixed 1244 .design-frame, so 769-1244 is not a broken band. Copy is a
+   placeholder until the page's doc lands: look for data-copy="todo".
+   =========================================================== */
+
+/* Panel + gutter: every page re-bases these on its <body> for small
+   screens (see body.csl-page). Without it the sections kept the desktop
+   102px gutter on a phone and the case study cards shrank to 150px. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  body.svc-page { --shell-gutter: 48px; }
+}
+
+@media (max-width: 768px) {
+  body.svc-page {
+    --shell-inset: 10px;
+    --shell-radius: 20px;
+    --shell-gutter: 20px;
+  }
+}
+
+/* ── hero ─────────────────────────────────────────────────── */
+.svc-hero {
+  position: relative;
+  /* the fixed navbar is ~100px tall: the copy starts below it */
+  padding: clamp(128px, 10vw, 150px) clamp(20px, 5.4vw, 80px) clamp(56px, 6vw, 96px);
+  overflow: hidden;
+}
+
+/* the site's grid plate, faded out toward the centre */
+.svc-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('assets/box-line.png') left top / 1244px auto no-repeat;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 0% 0%, #000 0%, transparent 70%);
+          mask-image: radial-gradient(ellipse 60% 70% at 0% 0%, #000 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.svc-hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.svc-hero__copy { min-width: 0; }
+
+/* the badge is a full-width flex row on #f4f4f4 elsewhere; on this grey
+   hero it is a white pill that sits at the start of the copy column */
+.svc-hero .sec-badge {
+  display: inline-flex;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 6px 18px -10px rgba(0, 0, 0, 0.25);
+}
+
+.svc-hero__title {
+  margin-top: 22px;
+  font-size: clamp(36px, 4.6vw, 64px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: var(--text-color);
+}
+
+.svc-hero__title em {
+  font-style: normal;
+  color: var(--primary-color);
+}
+
+.svc-hero__lede {
+  max-width: 540px;
+  margin-top: 24px;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.65;
+  color: #5c5c5c;
+}
+
+.svc-hero__points {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+.svc-hero__points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+/* a red tick in a soft disc */
+.svc-hero__points span {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(237, 49, 58, 0.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%23ed313a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat;
+}
+
+.svc-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 36px;
+}
+
+.svc-hero__btn { width: auto; }
+
+.svc-hero__note {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #8a8a8a;
+}
+
+/* three figures under the CTA, split by hairlines */
+.svc-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 0;
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.svc-hero__stats > div {
+  padding: 0 clamp(18px, 2.4vw, 32px);
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.svc-hero__stats > div:first-child { padding-left: 0; border-left: 0; }
+
+.svc-hero__stats dt {
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-color);
+}
+
+.svc-hero__stats dd {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* the secondary CTA is the navbar's "Book a Call" (.nav-links__cta): same
+   dot → disc + arrow and retracting rule on hover. Only the nav-specific
+   bits are undone here: the negative margin that pulls the nav's dot onto
+   the hamburger line, and the nav's type size, set to match the hero. */
+.svc-hero__link.nav-links__cta {
+  margin-right: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* the nav's #f2f2f2 disc vanishes on this #f4f4f4 hero: white instead */
+.svc-hero__link.nav-links__cta:hover .nav-links__cta-disc { background: #fff; }
+.svc-hero__link.nav-links__cta:focus-visible .nav-links__cta-ring { transform: translate(-50%, -50%) scale(0.5); }
+.svc-hero__link.nav-links__cta:focus-visible .nav-links__cta-disc { background: #fff; transform: translate(-50%, -50%) scale(1); }
+.svc-hero__link.nav-links__cta:focus-visible .nav-links__cta-arrow { opacity: 1; transform: translate(-50%, -50%); }
+.svc-hero__link.nav-links__cta:focus-visible .nav-links__cta-line { width: 2.5em; }
+
+/* ── the visual: three of HackerKernel's own apps, fanned ── */
+.svc-hero__visual {
+  position: relative;
+  aspect-ratio: 1.42;
+  min-width: 0;
+}
+
+.svc-hero__glow {
+  position: absolute;
+  inset: 12% 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(237, 49, 58, 0.22), rgba(237, 49, 58, 0));
+  filter: blur(10px);
+}
+
+.svc-phone {
+  position: absolute;
+  width: 46%;
+  margin: 0;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.svc-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(14px, 1.6vw, 22px);
+  box-shadow: 0 30px 60px -24px rgba(20, 10, 10, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+/* a drawn stand-in for an app with no screenshots yet (Sploot), square like
+   the image cards and in its case study card's colours */
+.svc-phone__art {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 1;
+  padding: 12% 11%;
+  border-radius: clamp(14px, 1.6vw, 22px);
+  background:
+    radial-gradient(90% 90% at 100% 0%, rgba(255, 150, 80, 0.55), transparent 70%),
+    #2b1205;
+  box-shadow: 0 30px 60px -24px rgba(20, 10, 10, 0.45);
+  color: #fff;
+}
+
+.svc-phone__art small {
+  margin-bottom: auto;
+  font-size: clamp(10px, 0.9vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffcf9e;
+}
+
+/* the centre card covers this card's right half: the words keep to the
+   visible left part */
+.svc-phone__art b {
+  max-width: 54%;
+  font-size: clamp(14px, 1.35vw, 20px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.svc-phone__art span {
+  margin-top: 8px;
+  font-size: clamp(11px, 1vw, 14px);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.svc-phone figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 14px 8px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.3);
+  font-size: 11px;
+  line-height: 1.3;
+  color: #777;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.svc-phone figcaption b {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--tint);
+}
+
+.svc-phone--l { left: 0;    top: 20%; transform: rotate(-7deg); }
+.svc-phone--r { right: 0;   top: 20%; transform: rotate(7deg); }
+.svc-phone--c { left: 25%;  top: 2%;  width: 50%; z-index: 2; }
+
+@media (hover: hover) and (pointer: fine) {
+  .svc-hero__visual:hover .svc-phone--l { transform: rotate(-10deg) translate(-10px, 4px); }
+  .svc-hero__visual:hover .svc-phone--r { transform: rotate(10deg) translate(10px, 4px); }
+  .svc-hero__visual:hover .svc-phone--c { transform: translateY(-8px); }
+}
+
+/* tablet: copy on top, the fan under it */
+@media (max-width: 1024px) {
+  .svc-hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .svc-hero__visual { width: min(100%, 620px); margin: 0 auto; }
+}
+
+@media (max-width: 768px) {
+  .svc-hero { padding-top: 116px; }
+  .svc-hero__title { margin-top: 18px; }
+  .svc-hero__points li { font-size: 14px; }
+  .svc-hero__actions { gap: 18px 24px; margin-top: 30px; }
+  /* the three figures stay on one row: a wrapped third one kept its divider */
+  .svc-hero__stats { flex-wrap: nowrap; }
+  .svc-hero__stats > div { flex: 1 1 0; min-width: 0; padding: 0 12px; }
+  .svc-hero__stats dt { font-size: 24px; }
+  .svc-hero__stats dd { font-size: 12px; line-height: 1.35; }
+  .svc-phone figcaption { padding: 5px 10px 6px; font-size: 10px; }
+  .svc-phone figcaption b { font-size: 11px; }
+}
+
+@media (max-width: 480px) {
+  /* captions under the side phones would collide: keep the middle one */
+  .svc-phone--l figcaption,
+  .svc-phone--r figcaption { display: none; }
+}
+
+/* ── mobile projects: the home page's sticky case study stack ──
+   Same head layout as the Case Studies page (title left, button right). */
+.svc-work { padding-top: 24px; }
+
+.svc-work__head {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+
+.svc-work__all { flex: none; width: auto; }
+
+@media (max-width: 1024px) {
+  .svc-work__head { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 768px) {
+  .svc-work .sec-title { font-size: clamp(26px, 7.4vw, 40px); white-space: normal; }
+  .svc-work .sec-head__top { gap: 14px; }
+}
+
+/* Sploot has no screenshots on the site yet: its tiles are drawn in HTML
+   on the card's own colours, at the same square size as the image tiles */
+.svc-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 1;
+  padding: clamp(14px, 1.4vw, 20px);
+  background:
+    radial-gradient(90% 90% at 100% 0%, color-mix(in srgb, var(--card) 70%, transparent), transparent 70%),
+    color-mix(in srgb, var(--card-deep) 82%, #000);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  overflow: hidden;
+}
+
+.svc-tile small {
+  margin-bottom: auto;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--card-tint);
+}
+
+.svc-tile--stat b {
+  font-size: clamp(34px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.svc-tile--stat span {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.svc-tile--list ul {
+  display: grid;
+  gap: 7px;
+  list-style: none;
+}
+
+.svc-tile--list li {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* phone tiles are ~116px: the list keeps its first two items */
+@media (max-width: 768px) {
+  .svc-tile--list li { padding: 5px 8px; font-size: 11px; }
+  .svc-tile--list li:nth-child(n+3) { display: none; }
+}
+
+.svc-tile--stores {
+  justify-content: flex-end;
+  gap: 8px;
+  background: var(--card-tint);
+  color: var(--card-deep);
+}
+
+.svc-tile--stores small { color: var(--card-deep); opacity: 0.7; }
+
+.svc-tile--stores b {
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-phone, .svc-hero__link::after { transition: none; }
+}
