@@ -2089,6 +2089,10 @@
 
     /* In-page anchors ride the same easing */
     document.addEventListener('click', function (e) {
+      /* already handled: "Book a Call" is an <a href="#contact"> that opens
+         the enquiry form, and must not also glide the page to the footer */
+      if (e.defaultPrevented) return;
+
       var link = e.target && e.target.closest && e.target.closest('a[href^="#"]');
       if (!link) return;
 

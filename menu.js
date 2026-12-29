@@ -234,11 +234,22 @@
      otherwise see this anchor as "outside" and shut it again immediately. */
   Array.prototype.forEach.call(document.querySelectorAll('[data-mnav-talk]'), function (talk) {
     talk.addEventListener('click', function (e) {
-      if (typeof window.hkOpenTalk !== 'function') return;
+      var ready = typeof window.hkOpenTalk === 'function';
+      /* a tap can land before Script.js, which loads after this file, has
+         published the form: hold it until the page is ready, not jump */
+      var pending = !ready && document.readyState === 'loading' && document.getElementById('talk-form');
+      if (!ready && !pending) return;
       e.preventDefault();
       /* from the bar there is no panel to wait for — only the click to clear */
       var wait = drawer.contains(talk) ? 340 : 0;
-      window.setTimeout(function () { window.hkOpenTalk(true); }, wait);
+      var openForm = function () {
+        window.setTimeout(function () {
+          if (typeof window.hkOpenTalk === 'function') window.hkOpenTalk(true);
+          else location.hash = contact.slice(contact.indexOf('#'));   /* Script.js never arrived */
+        }, wait);
+      };
+      if (ready) openForm();
+      else document.addEventListener('DOMContentLoaded', openForm, { once: true });
     });
   });
 
