@@ -26722,3 +26722,109 @@ html.hk-loading { scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: reduce) {
   .svc-phone, .svc-hero__link::after { transition: none; }
 }
+
+/* ── phones: footer, side tab and enquiry form ──
+   The same phone treatment as the Case Studies page (.csl-page): keep the
+   two in step. The tab stands down because the bar and the menu both carry
+   "Book a Call"; without it the form has no handle, so it becomes a full
+   screen sheet with its own close button. 769 and up is untouched. */
+@media (max-width: 768px) {
+  .svc-page .talk-tab { display: none; }
+
+  .svc-page .lt-form {
+    width: 100vw;
+    height: 100%;
+    max-height: 100%;
+  }
+
+  .svc-page .lt-form__card {
+    padding: 30px 20px;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+  }
+
+  .svc-page .lt-form__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-end;
+    width: 44px;
+    height: 44px;
+    margin: -8px -8px -20px 0;
+    color: var(--text-color);
+  }
+
+  .svc-page .lt-form__close svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+  }
+
+  .svc-page .lt-form__title { font-size: 26px; }
+
+  .svc-page .lt-form__submit {
+    min-height: 44px;
+    padding: 0 24px;
+  }
+
+  /* the desktop footer is a fixed 371px row: here it stacks and the
+     content sets the height */
+  .svc-page .footer { height: auto; }
+
+  .svc-page .footer__inner {
+    position: static;
+    height: auto;
+    gap: 28px;
+    padding: 36px var(--shell-gutter) 24px;
+  }
+
+  .svc-page .footer__top {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .svc-page .footer__brand {
+    height: auto;
+    gap: 8px;
+  }
+
+  .svc-page .footer__tagline {
+    width: 100%;
+    max-width: 320px;
+    font-size: clamp(15px, 4vw, 16px);
+  }
+
+  .svc-page .footer__cols {
+    flex-direction: column;
+    gap: 20px;
+    white-space: normal;
+  }
+
+  .svc-page .footer__col,
+  .svc-page .footer__col--wide {
+    width: 100%;
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  /* 44px of tap target per link instead of gaps between them */
+  .svc-page .footer__col ul { gap: 0; }
+
+  .svc-page .footer__col a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .svc-page .footer__bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    white-space: normal;
+  }
+
+  /* pinned to a desktop text length: it lands mid-sentence once wrapped */
+  .svc-page .footer__cookies img { display: none; }
+}
