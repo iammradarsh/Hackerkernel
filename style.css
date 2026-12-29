@@ -25908,6 +25908,14 @@ html.hk-loading { scrollbar-gutter: stable; }
   .svc-hero__visual:hover .svc-phone--c { transform: translateY(-8px); }
 }
 
+/* narrow laptops: the fan is small but its labels are not, so the side ones
+   move outwards, clear of the middle one */
+@media (min-width: 1025px) and (max-width: 1439px) {
+  .svc-phone--l figcaption { left: 28%; }
+  .svc-phone--r figcaption { left: 72%; }
+  .svc-phone__art { padding-bottom: 21%; }
+}
+
 /* tablet: copy on top, the fan under it */
 @media (max-width: 1024px) {
   .svc-hero__inner { grid-template-columns: minmax(0, 1fr); }
