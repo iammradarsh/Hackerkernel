@@ -30,8 +30,16 @@
      `#contact` is the exception: every page carries its own, so it is
      resolved against the document rather than hard-coded to the home footer
      (the fallback covers a future page that forgets the anchor). */
-  var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  var contact = document.getElementById('contact') ? '#contact' : 'index.html#contact';
+  /* Pages in sub-folders (/services/…/) load this file as ../../menu.js.
+     That prefix is the way back to the site root: every relative link and
+     image below takes it. On root pages it is empty. */
+  var tag = document.querySelector('script[src$="menu.js"]');
+  var root = tag ? tag.getAttribute('src').replace(/menu\.js$/, '') : '';
+  /* a root page is known by its file name, a folder page by its clean URL */
+  var here = root
+    ? location.pathname.slice(new URL(root, location.href).pathname.length - 1).replace(/index\.html$/, '').toLowerCase()
+    : (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var contact = document.getElementById('contact') ? '#contact' : root + 'index.html#contact';
 
   /* Mirrors the desktop mega menus (copy doc §7): the same five sections in
      the same order, "View all …" first, column titles as sub-headings, no
@@ -70,7 +78,8 @@
   function link(label, href, cls, talk) {
     var url = resolve(href);
     var first = url.charAt(0);
-    var current = first !== '#' && first !== '/' && file(url) === here;
+    var current = first !== '#' && file(url) === here;
+    if (root && first !== '#' && first !== '/' && url.indexOf(root) !== 0) url = root + url;
     return '<a class="' + cls + '" href="' + esc(url) + '"' +
              (current ? ' aria-current="page"' : '') + (talk ? ' data-mnav-talk' : '') + '>' +
              esc(label) +
@@ -113,8 +122,8 @@
     '<div class="m-nav__scrim" data-mnav-close></div>' +
     '<aside class="m-nav__panel" role="dialog" aria-modal="true" aria-label="Main menu">' +
       '<div class="m-nav__head">' +
-        '<a class="logo" href="index.html">' +
-          '<img class="logo__mark" src="assets/hk-logo.png" alt="HackerKernel">' +
+        '<a class="logo" href="' + root + 'index.html">' +
+          '<img class="logo__mark" src="' + root + 'assets/hk-logo.png" alt="HackerKernel">' +
           '<span class="logo__text"><span>Hacker</span><span>Kernel</span></span>' +
         '</a>' +
         '<button class="m-nav__close" type="button" aria-label="Close menu" data-mnav-close>' +
@@ -133,9 +142,9 @@
              href stands on its own */
           '<a class="pill-btn m-nav__cta" href="' + contact + '" data-mnav-talk>' +
             '<span class="pill-btn__label">Book a Call</span>' +
-            '<span class="pill-btn__circle"><img src="assets/arrow-btn.svg" alt=""></span>' +
+            '<span class="pill-btn__circle"><img src="' + root + 'assets/arrow-btn.svg" alt=""></span>' +
           '</a>' +
-          '<a class="m-nav__hire" href="staff-augmentation.html">Hire Developers</a>' +
+          '<a class="m-nav__hire" href="' + root + 'staff-augmentation.html">Hire Developers</a>' +
         '</div>' +
         '<div class="m-nav__reach">' +
           '<a href="mailto:hello@hackerkernel.com">hello@hackerkernel.com</a>' +

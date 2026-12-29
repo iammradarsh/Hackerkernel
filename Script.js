@@ -275,6 +275,10 @@
   var REVIEW_GAP_MIN = 2000;    /* a swap somewhere every 2–4s */
   var REVIEW_GAP_MAX = 4000;
 
+  /* '' on root pages, '../../' on pages in sub-folders (see menu.js) */
+  var reviewTag = document.querySelector('script[src$="Script.js"]');
+  var REVIEW_ROOT = reviewTag ? reviewTag.getAttribute('src').replace(/Script\.js$/, '') : '';
+
   function reviewFace(entry) {
     var face = document.createElement('div');
     face.className = 'review__face';
@@ -293,7 +297,7 @@
         '</div>' +
       '</div>' +
       '<p class="review__body">&ldquo;' + entry.quote + '&rdquo;</p>' +
-      '<img class="review__mark" src="assets/quote-' + entry.tone + '.svg" alt="">';
+      '<img class="review__mark" src="' + REVIEW_ROOT + 'assets/quote-' + entry.tone + '.svg" alt="">';
     return face;
   }
 
@@ -1019,6 +1023,10 @@
      marked here: its own link, and the top item whose menu holds it. */
   (function () {
     var here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    /* a page in a sub-folder is known by its clean URL (see menu.js) */
+    var tag = document.querySelector('script[src$="Script.js"]');
+    var root = tag ? tag.getAttribute('src').replace(/Script\.js$/, '') : '';
+    if (root) here = location.pathname.slice(new URL(root, location.href).pathname.length - 1).replace(/index\.html$/, '').toLowerCase();
     /* detail pages are not in the menu; they light their section */
     if (here.indexOf('case-study-detail') === 0) here = 'case-study.html';
     if (here === 'job-details.html') here = 'career.html';
