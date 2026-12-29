@@ -25779,6 +25779,13 @@ html.hk-loading { scrollbar-gutter: stable; }
   color: #777;
 }
 
+/* narrow laptops: the copy column is too slim for three figures at full
+   padding, and a wrapped third one keeps its divider */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .svc-hero__stats { flex-wrap: nowrap; }
+  .svc-hero__stats > div { padding: 0 16px; }
+}
+
 /* the secondary CTA is the navbar's "Book a Call" (.nav-links__cta): same
    dot → disc + arrow and retracting rule on hover. Only the nav-specific
    bits are undone here: the negative margin that pulls the nav's dot onto
@@ -26782,6 +26789,16 @@ html.hk-loading { scrollbar-gutter: stable; }
   .svc-care svg { width: 24%; }
 }
 
+/* Sploot on the Android page: the download figure leads the tiles */
+.svc-care .svc-tile--stat { container-type: inline-size; background: var(--card-tint); color: var(--card-deep); }
+.svc-care .svc-tile--stat b { font-size: clamp(24px, 34cqi, 64px); }
+.svc-care .svc-tile--stat span { margin-top: 6px; color: inherit; }
+
+/* the smallest phones: 1.35 leaves no height for two lines under an icon */
+@media (max-width: 360px) {
+  .svc-care .svc-tile { aspect-ratio: 1; }
+}
+
 .svc-tile--stores {
   justify-content: flex-end;
   gap: 8px;
@@ -27100,4 +27117,100 @@ html.hk-loading { scrollbar-gutter: stable; }
 
 @media (prefers-reduced-motion: reduce) {
   .ios-phone { transition: none; }
+}
+
+/* ── Android page hero ──
+   The iOS stage and its em scale, mirrored, with Android phones: squarer
+   corners, a camera hole, and a list where the iPhone has tiles. */
+.and-stage .ios-phone { border-radius: 5em; }
+.and-stage .ios-screen { padding-top: 8em; border-radius: 3.9em; }
+
+.and-phone--front { left: 44em; top: 1em; z-index: 2; transform: rotate(4deg); }
+.and-phone--back { left: 8em; top: 9em; height: 80em; transform: rotate(-7deg); }
+.and-stage .and-phone--back { height: 80em; }
+
+.and-cam {
+  position: absolute;
+  top: 2.4em;
+  left: 50%;
+  width: 2.8em;
+  height: 2.8em;
+  border-radius: 50%;
+  background: #17171a;
+  transform: translateX(-50%);
+}
+
+.and-bar { display: flex; align-items: center; justify-content: space-between; }
+.and-bar b { font-size: 3em; font-weight: 700; color: #c25a16; }
+
+.and-bar i {
+  display: grid;
+  place-items: center;
+  width: 6.4em;
+  height: 6.4em;
+  border-radius: 50%;
+  background: #ffe3c8;
+}
+
+.and-bar svg { width: 3.8em; height: 3.8em; fill: #c25a16; }
+
+.and-stage .and-phone--front .ios-h { margin-top: 0.8em; }
+
+.and-rows { display: grid; gap: 1.6em; margin-top: 3em; }
+
+.and-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.75em;
+  border-radius: 1em;
+  background: #fff;
+  font-size: 2.5em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.and-row i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.7em;
+  height: 2.7em;
+  border-radius: 0.8em;
+  background: #c25a16;
+}
+
+.and-row svg { width: 1.6em; height: 1.6em; fill: #fff; }
+
+.and-row svg.is-line,
+.and-bowl svg {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the front phone covers this one's right edge */
+.and-phone--back .ios-screen { padding-right: 11.5em; background: #2b1205; color: #fff; }
+
+.and-bowl {
+  display: grid;
+  place-items: center;
+  height: 24em;
+  margin-top: 3em;
+  border-radius: 2.4em;
+  background: #c25a16;
+}
+
+.and-bowl svg { width: 13em; height: 13em; stroke: #ffcf9e; stroke-width: 1.4; }
+
+.and-lab { margin-top: 1.4em; font-size: 2.2em; color: rgba(255, 255, 255, 0.75); }
+.and-phone--back .ios-days { gap: 0.4em; margin-top: 0.7em; font-size: 1.75em; }
+
+.and-stage .ios-cap { left: 65.5%; }
+
+@media (hover: hover) and (pointer: fine) {
+  .and-stage:hover .and-phone--front { transform: rotate(5deg) translate(1em, -1em); }
+  .and-stage:hover .and-phone--back { transform: rotate(-9deg) translate(-1em, 0); }
 }
