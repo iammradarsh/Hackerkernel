@@ -26080,6 +26080,31 @@ html.hk-loading { scrollbar-gutter: stable; }
   .svc-bcard:hover .svc-bcard__more::after { transform: translateX(4px); }
 }
 
+/* a card with no page behind it: no lift, bar or red icon on hover, since
+   those read as a link. Its last line says who it suits instead. */
+.svc-bcard__for {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #e6e6e6;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #6b6b6b;
+}
+
+.svc-bcard__for b { font-weight: 600; color: var(--text-color); }
+
+@media (hover: hover) and (pointer: fine) {
+  .svc-bcard--plain:hover {
+    transform: none;
+    border-color: #ececec;
+    background: #f7f7f7;
+    box-shadow: none;
+  }
+  .svc-bcard--plain:hover::before { transform: scaleX(0); }
+  .svc-bcard--plain:hover .svc-bcard__ico { background: #fff; box-shadow: 0 0 0 1px #ececec; }
+  .svc-bcard--plain:hover .svc-bcard__ico svg { stroke: var(--primary-color); }
+}
+
 .svc-bcard:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 3px; }
 
 @media (max-width: 1024px) {
@@ -26454,6 +26479,18 @@ html.hk-loading { scrollbar-gutter: stable; }
 
 .svc-reviews__trust .trust { margin-top: 0; }
 
+/* the smallest phones: the right-hand stars ran past the panel */
+@media (max-width: 350px) {
+  .svc-reviews__trust { padding-inline: 16px; }
+  .svc-reviews__trust .trust__score { gap: 6px; }
+  .svc-reviews__trust .trust__stars {
+    width: 50px;
+    height: 10px;
+    -webkit-mask-size: 10px 10px;
+            mask-size: 10px 10px;
+  }
+}
+
 /* the shared wall: in flow below the panel, at its own fixed height (its
    two rows are absolutely placed inside it) */
 .svc-reviews > .reviews {
@@ -26703,6 +26740,48 @@ html.hk-loading { scrollbar-gutter: stable; }
   .svc-tile--list li:nth-child(n+3) { display: none; }
 }
 
+/* Sploot on the iOS page: one tile per service, icon over label */
+.svc-tile--care svg { width: 34%; height: auto; margin-bottom: auto; fill: var(--card-tint); }
+
+.svc-tile--care svg.is-line {
+  fill: none;
+  stroke: var(--card-tint);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.svc-tile--care b {
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* one card on its own: every tile shows at once, so there is no strip to
+   scroll, and the heading clears the white section above it */
+.svc-work--one { padding-top: clamp(64px, 7vw, 110px); }
+
+.svc-care {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* the gallery bleeds to the card's edge for the scrolling strip: not here */
+.svc-work--one .proj-card__gallery { margin-right: 0; padding-right: 0; }
+
+.svc-care .proj-card__tile { width: auto; }
+
+@media (max-width: 1100px) {
+  .svc-care { grid-template-columns: repeat(2, minmax(0, 140px)); justify-content: end; }
+}
+
+@media (max-width: 768px) {
+  .svc-care { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .svc-care .svc-tile { aspect-ratio: 1.35; }
+  .svc-care svg { width: 24%; }
+}
+
 .svc-tile--stores {
   justify-content: flex-end;
   gap: 8px;
@@ -26827,4 +26906,198 @@ html.hk-loading { scrollbar-gutter: stable; }
 
   /* pinned to a desktop text length: it lands mid-sentence once wrapped */
   .svc-page .footer__cookies img { display: none; }
+}
+
+/* ── iOS page hero: Sploot on two drawn iPhones ──
+   Everything inside is in em, and 1em is 1% of the stage's width, so the
+   phones scale as one picture at every size. */
+.ios-stage {
+  aspect-ratio: 1.02;
+  container-type: inline-size;
+}
+
+.ios-phone {
+  position: absolute;
+  width: 43em;
+  height: 88em;
+  padding: 1.3em;
+  border-radius: 7.4em;
+  background: #17171a;
+  box-shadow: 0 5em 9em -4em rgba(20, 10, 10, 0.5), inset 0 0 0 0.25em #4a4a50;
+  font-size: 1cqw;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ios-phone--front { left: 12em; top: 1em; z-index: 2; transform: rotate(-4deg); }
+.ios-phone--back { left: 49em; top: 9em; height: 80em; transform: rotate(7deg); }
+
+.ios-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10em 3em 3em;
+  border-radius: 6.2em;
+  background: #fff7f0;
+  color: #2b1205;
+  overflow: hidden;
+}
+
+.ios-island {
+  position: absolute;
+  top: 2em;
+  left: 50%;
+  width: 11.5em;
+  height: 3.4em;
+  border-radius: 2em;
+  background: #17171a;
+  transform: translateX(-50%);
+}
+
+.ios-screen > * { flex: none; }
+
+.ios-brand {
+  font-size: 2.3em;
+  font-weight: 700;
+  color: #c25a16;
+}
+
+.ios-h {
+  margin-top: 0.3em;
+  font-size: 4em;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.ios-card {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1em;
+  height: 19em;
+  margin-top: 3em;
+  padding: 2.4em;
+  border-radius: 3.4em;
+  background: #c25a16;
+  color: #fff;
+}
+
+.ios-card > span {
+  max-width: 7.5em;
+  font-size: 2.7em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ios-card svg { width: 13em; height: 13em; fill: #ffcf9e; }
+
+.ios-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6em;
+  margin-top: 1.6em;
+}
+
+.ios-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 5.6em;
+  padding: 0.7em 0.8em;
+  border-radius: 1.1em;
+  background: #fff;
+  font-size: 2.4em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ios-tile svg { width: 2em; height: 2em; fill: #c25a16; }
+
+.ios-tile svg.is-line {
+  fill: none;
+  stroke: #c25a16;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the home indicator */
+.ios-home {
+  position: absolute;
+  bottom: 1.4em;
+  left: 50%;
+  width: 14em;
+  height: 0.6em;
+  border-radius: 1em;
+  background: #2b1205;
+  transform: translateX(-50%);
+}
+
+/* the back phone: the front one covers its left edge, so it reads from
+   further in */
+.ios-phone--back .ios-screen { padding-left: 9em; background: #2b1205; color: #fff; }
+
+.ios-days { display: flex; gap: 0.6em; margin-top: 1.4em; font-size: 2.1em; }
+
+.ios-days i {
+  flex: 1;
+  padding: 0.8em 0;
+  border-radius: 0.8em;
+  background: rgba(255, 255, 255, 0.1);
+  font-style: normal;
+  text-align: center;
+}
+
+.ios-days i.is-on { background: #ffcf9e; color: #2b1205; font-weight: 700; }
+
+.ios-slot {
+  margin-top: 0.7em;
+  padding: 1em;
+  border: 0.08em solid rgba(255, 255, 255, 0.18);
+  border-radius: 1em;
+  font-size: 2.5em;
+  line-height: 1.2;
+}
+
+.ios-days + .ios-slot { margin-top: 1.2em; }
+.ios-slot.is-on { border-color: #ffcf9e; color: #ffcf9e; font-weight: 600; }
+
+.ios-btn {
+  margin-top: auto;
+  padding: 1em;
+  border-radius: 2em;
+  background: #c25a16;
+  font-size: 2.6em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ios-cap {
+  position: absolute;
+  bottom: 0;
+  left: 33.5%;
+  z-index: 3;
+  padding: 8px 16px 9px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.3);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  color: #6b6b6b;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.ios-cap b { display: block; font-size: 14px; font-weight: 600; color: #c25a16; }
+
+@media (hover: hover) and (pointer: fine) {
+  .ios-stage:hover .ios-phone--front { transform: rotate(-5deg) translate(-1em, -1em); }
+  .ios-stage:hover .ios-phone--back { transform: rotate(9deg) translate(1em, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-phone { transition: none; }
 }
