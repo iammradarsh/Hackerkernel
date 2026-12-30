@@ -27478,3 +27478,186 @@ html.hk-loading { scrollbar-gutter: stable; }
   .dev-page .pl-slide,
   .dev-page .pl-controls { padding-inline: 16px; }
 }
+
+/* ── contact page ── */
+
+.ct-mail {
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* this hero ends at its two cards, well short of the service pages' 816px:
+   the rest was empty space above the form */
+@media (min-width: 769px) {
+  .ct-page .ai-hero { height: 680px; }
+
+  /* the grid plate and its fade-to-white are drawn for 816px: shorten them
+     with the hero, or the plate stops in a hard grey edge */
+  .ct-page .ai-hero__grid { height: 100%; }
+}
+
+/* the enquiry form, on the page: intro and contact rows left, the card right */
+.ct-form {
+  background: #fff;
+  padding: 48px var(--shell-gutter) 96px;
+}
+
+.ct-form__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+  max-width: 1110px;
+  margin: 0 auto;
+}
+
+.ct-form__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ct-form__title {
+  margin-top: 20px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.225;
+  color: var(--text-color);
+}
+
+.ct-form__title em { font-style: normal; color: var(--primary-color); }
+
+.ct-form__lede {
+  max-width: 420px;
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--sub-text-color);
+}
+
+.ct-form__rows {
+  width: 100%;
+  margin-top: 32px;
+  list-style: none;
+  border-top: 1px solid #ececec;
+}
+
+.ct-form__rows li { border-bottom: 1px solid #ececec; }
+
+.ct-form__rows a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 2px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: color 0.3s ease, padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ct-form__rows a:hover,
+.ct-form__rows a:focus-visible { padding-left: 8px; color: var(--primary-color); }
+
+.ct-form__rows svg {
+  flex: none;
+  box-sizing: content-box;
+  width: 16px;
+  height: 16px;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgba(237, 49, 58, 0.1);
+  fill: none;
+  stroke: var(--primary-color);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ct-form__tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #f4f4f4;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub-text-color);
+}
+
+.ct-form__card {
+  padding: 40px;
+  border: 1px solid rgba(187, 202, 196, 0.5);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.06);
+}
+
+.ct-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 20px;
+}
+
+.ct-form__check {
+  min-width: 0;
+  margin: 23px 0 0;
+  border: 0;
+  padding: 0;
+}
+
+.ct-form__check legend { padding: 0; }
+
+.ct-form__check .lt-check__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.ct-form__details { margin-top: 23px; }
+
+.ct-form__foot {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.ct-form .lt-phone__code { width: 88px; }
+.ct-form .lt-phone__num { padding-inline: 12px; }
+
+.ct-form .lt-form__submit { flex: none; width: 120px; height: 44px; margin: 0; }
+
+.ct-form__note { font-size: 13px; color: var(--sub-text-color); }
+.ct-form__note b { font-weight: inherit; color: var(--primary-color); }
+
+.ct-form__status {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f4f6fb;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-color);
+}
+
+/* the phone field needs room for its dial code: below this the card
+   takes the full width, under the intro */
+@media (max-width: 1180px) {
+  .ct-form__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ct-form__lede { max-width: 560px; }
+}
+
+@media (max-width: 1024px) {
+  .ct-form { padding-block: 40px 64px; }
+  .ct-form__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .ct-form__lede { max-width: 560px; }
+}
+
+@media (max-width: 600px) {
+  .ct-form { padding-block: 24px 48px; }
+  .ct-form__title { font-size: clamp(26px, 7.2vw, 34px); }
+  .ct-form__lede { font-size: 16px; }
+  .ct-form__card { padding: 24px 18px; border-radius: 20px; }
+  .ct-form__grid,
+  .ct-form__check .lt-check__list { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1051,6 +1051,28 @@
     });
   });
 
+  /* the contact page's own enquiry form: no endpoint yet either. Stop the
+     submit (a plain GET would put every field in the URL), check the
+     fields, then say plainly that nothing was sent. */
+  var ctForm = document.getElementById('ct-form');
+  if (ctForm) {
+    var ctBoxes = ctForm.querySelectorAll('input[name="services"]');
+    var ctStatus = ctForm.querySelector('.ct-form__status');
+    var ctPicked = function () {
+      for (var ctK = 0; ctK < ctBoxes.length; ctK++) if (ctBoxes[ctK].checked) return true;
+      return false;
+    };
+    for (var ctN = 0; ctN < ctBoxes.length; ctN++) {
+      ctBoxes[ctN].addEventListener('change', function () { ctBoxes[0].setCustomValidity(''); });
+    }
+    ctForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      ctBoxes[0].setCustomValidity(ctPicked() ? '' : 'Please choose at least one service.');
+      if (!ctForm.reportValidity()) return;
+      if (ctStatus) ctStatus.hidden = false;
+    });
+  }
+
   /* ---------- Chat Bot modal ----------
      Kept as reference for future use or other pages. */
   var chatbot = document.getElementById('chatbot');
