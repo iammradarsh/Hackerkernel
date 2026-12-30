@@ -272,8 +272,8 @@
   var REVIEW_ROW_START = [0, 6];   /* where each row's authored run begins */
 
   var REVIEW_SETTLE = 640;      /* old face out, new face in, plus a little slack */
-  var REVIEW_GAP_MIN = 2000;    /* a swap somewhere every 2–4s */
-  var REVIEW_GAP_MAX = 4000;
+  var REVIEW_GAP_MIN = 5000;    /* a swap somewhere every 5–8s: slow enough to read */
+  var REVIEW_GAP_MAX = 8000;
 
   /* '' on root pages, '../../' on pages in sub-folders (see menu.js) */
   var reviewTag = document.querySelector('script[src$="Script.js"]');

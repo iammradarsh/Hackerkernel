@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- light-only design: stops Chrome Auto Dark Mode repainting the page -->
+  <meta name="color-scheme" content="only light">
+  <!-- and stops the Dark Reader extension, which ignores color-scheme -->
+  <meta name="darkreader-lock">
+  <!-- and strips what other dark-mode extensions inject; see the file -->
+  <script src="../../theme-lock.js"></script>
+  <title>Custom ERP Development Services | HackerKernel</title>
+  <meta name="description" content="Custom ERP development, including Odoo: one system for orders, stock, purchasing, finance and staff, built around how your operations run, at HackerKernel.">
+
+  <link rel="icon" type="image/png" href="../../assets/hk-logo.png">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body class="cs-page svc-page ai-page dev-page">
+
+  <!-- Fixed side tab — the handle for the slide-in enquiry form -->
+  <button class="talk-tab" type="button" id="talk-toggle" aria-expanded="false" aria-controls="talk-form"><span>Let's Talk Business</span></button>
+
+  <!-- ================= Let's Talk Business — slide-in form ================= -->
+  <aside class="lt-form" id="talk-form" aria-hidden="true" aria-label="Get in touch">
+    <form class="lt-form__card" novalidate>
+      <!-- ≤768px the side tab stands down, so the card would be left without
+           its own handle. `.lt-form__close` is display:none in the base
+           sheet, so it never renders on desktop. -->
+      <button class="lt-form__close" type="button" id="talk-close" aria-label="Close form">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <p class="lt-form__title">Get In Touch</p>
+
+      <div class="lt-form__scroll">
+        <div class="lt-fields">
+          <label class="lt-field">
+            <span class="lt-field__label">Full Name<b>*</b></span>
+            <input class="lt-input" type="text" name="fullname" autocomplete="name" required>
+          </label>
+
+          <label class="lt-field">
+            <span class="lt-field__label">Email<b>*</b></span>
+            <input class="lt-input" type="email" name="email" autocomplete="email" required>
+          </label>
+
+          <div class="lt-field">
+            <span class="lt-field__label">Phone Number<b>*</b></span>
+            <div class="lt-phone">
+              <select class="lt-select lt-phone__code" name="dialcode" aria-label="Country dialling code">
+                <option>&#127482;&#127480; +1</option>
+                <option>&#127470;&#127475; +91</option>
+                <option>&#127468;&#127463; +44</option>
+                <option>&#127462;&#127466; +971</option>
+                <option>&#127462;&#127482; +61</option>
+                <option>&#127480;&#127468; +65</option>
+              </select>
+              <input class="lt-input lt-phone__num" type="tel" name="phone" placeholder="(201) 555-0123" autocomplete="tel" required>
+            </div>
+          </div>
+
+          <label class="lt-field">
+            <span class="lt-field__label">Company Name<b>*</b></span>
+            <input class="lt-input" type="text" name="company" autocomplete="organization" required>
+          </label>
+
+          <label class="lt-field">
+            <span class="lt-field__label">Company URL</span>
+            <input class="lt-input" type="url" name="website" autocomplete="url">
+          </label>
+
+          <label class="lt-field">
+            <span class="lt-field__label">Region<b>*</b></span>
+            <select class="lt-select" name="region" required>
+              <option value="" selected>Select Region</option>
+              <option>North America</option>
+              <option>Europe</option>
+              <option>Asia Pacific</option>
+              <option>Middle East</option>
+              <option>Africa</option>
+              <option>Australia &amp; Oceania</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <div class="lt-check">
+            <span class="lt-field__label">Services you are looking for<b>*</b></span>
+            <div class="lt-check__list">
+              <label class="lt-check__row"><input type="checkbox" name="services" value="Remote IT Resources">Remote IT Resources</label>
+              <label class="lt-check__row"><input type="checkbox" name="services" value="Custom Software Development">Custom Software Development</label>
+              <label class="lt-check__row"><input type="checkbox" name="services" value="Web Development">Web Development</label>
+              <label class="lt-check__row"><input type="checkbox" name="services" value="Mobile App Development">Mobile App Development</label>
+              <label class="lt-check__row"><input type="checkbox" name="services" value="Other IT Services">Other IT Services</label>
+            </div>
+          </div>
+
+          <label class="lt-field" style="padding-top:8px">
+            <span class="lt-field__label">Project Details<b>*</b></span>
+            <textarea class="lt-input lt-textarea" name="details" required></textarea>
+          </label>
+
+          <button class="lt-form__submit" type="submit">Submit</button>
+        </div>
+      </div>
+    </form>
+  </aside>
+
+
+<div class="page-shell">
+  <div class="wrap">
+
+    <!-- ================= Navbar ================= -->
+    <header class="navbar">
+      <div class="navbar__veil" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="navbar__inner">
+        <a class="logo" href="../../index.html">
+          <img class="logo__mark" src="../../assets/hk-logo.png" alt="HackerKernel">
+          <span class="logo__text"><span>Hacker</span><span>Kernel</span></span>
+        </a>
+
+        <!-- Desktop navigation (Navigation and Flows tab, sections 1 to 5). Each
+             menu item is its hub link plus a chevron button that opens its
+             panel; Script.js adds hover (150 ms), click, Esc and one open at a
+             time. Pages that exist use their .html file; the rest carry the
+             sitemap URL. The same block is on every page: change them all. -->
+        <nav class="nav-links" aria-label="Main">
+          <ul class="nav-menu">
+          <li class="nav-item nav-item--menu" data-menu>
+            <a class="nav-item__link" href="../../index.html#services">Services</a>
+            <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="menu-services"><span class="sr-only">Services menu</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="mega" id="menu-services">
+              <div class="mega__panel">
+<div class="svc">
+  <div class="svc__side"><div class="svc__tabs" role="tablist" aria-orientation="vertical" aria-label="Service groups"><button class="svc__tab" type="button" role="tab" id="svc-tab-ai" aria-controls="svc-ai" aria-selected="true" tabindex="0"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="svc__tab-label">AI Development</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="svc-tab-pe" aria-controls="svc-pe" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></svg></span><span class="svc__tab-label">Product Engineering</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="svc-tab-app" aria-controls="svc-app" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="svc__tab-label">App Development</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="svc-tab-ecom" aria-controls="svc-ecom" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg></span><span class="svc__tab-label">eCommerce</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="svc-tab-biz" aria-controls="svc-biz" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg></span><span class="svc__tab-label">Business Systems</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+  <div class="svc__panes"><div class="svc__pane is-active" role="tabpanel" id="svc-ai" aria-labelledby="svc-tab-ai"><a class="svc__hub" href="../../ai-solution.html">AI Development <span aria-hidden="true">&rarr;</span></a><ul class="svc__grid"><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">Generative AI</span><span class="svc__desc">Content, image and copilot features</span></a></li><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">AI Agents</span><span class="svc__desc">Agents that act across your tools</span></a></li><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">AI Chatbots</span><span class="svc__desc">Support and sales chatbots, incl. WhatsApp</span></a></li><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">LLM Integration</span><span class="svc__desc">OpenAI, Claude and other models in your app</span></a></li><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">AI Integration</span><span class="svc__desc">Add AI to an existing product</span></a></li><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">RAG Development</span><span class="svc__desc">Answers grounded in your own data</span></a></li><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">AI Workflow Automation</span><span class="svc__desc">Automate processes with AI</span></a></li><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">Document Processing</span><span class="svc__desc">Extract data from PDFs and scans</span></a></li><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">AI Voice Agents</span><span class="svc__desc">Voice assistants and transcription</span></a></li><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">Machine Learning</span><span class="svc__desc">Custom models and predictions</span></a></li><li><a class="svc__item" href="../../ai-solution.html"><span class="svc__label">AI Consulting</span><span class="svc__desc">Use cases, roadmap and proof of concept</span></a></li></ul><div class="svc__extra"><div class="mega__team"><a class="mega__teamlink" href="../../ai-solution.html">AI Solutions by team <span aria-hidden="true">&rarr;</span></a><ul class="mega__chips"><li><a href="../../ai-solution.html">Customer Service</a></li><li><a href="../../ai-solution.html">Sales</a></li><li><a href="../../ai-solution.html">HR</a></li><li><a href="../../ai-solution.html">Finance</a></li></ul></div></div></div><div class="svc__pane" role="tabpanel" id="svc-pe" aria-labelledby="svc-tab-pe"><a class="svc__hub" href="/services/custom-software-development/">Product Engineering <span aria-hidden="true">&rarr;</span></a><ul class="svc__grid"><li><a class="svc__item" href="/services/custom-software-development/"><span class="svc__label">Custom Software</span><span class="svc__desc">Software built around your process</span></a></li><li><a class="svc__item" href="/services/saas-development/"><span class="svc__label">SaaS Development</span><span class="svc__desc">Subscription products, end to end</span></a></li><li><a class="svc__item" href="/services/mvp-development/"><span class="svc__label">MVP Development</span><span class="svc__desc">Launch your first version fast</span></a></li><li><a class="svc__item" href="/services/ui-ux-design/"><span class="svc__label">UI/UX Design</span><span class="svc__desc">Research, prototypes, design systems</span></a></li><li><a class="svc__item" href="/services/application-modernization/"><span class="svc__label">Application Modernization</span><span class="svc__desc">Upgrade legacy apps, add AI</span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="svc-app" aria-labelledby="svc-tab-app"><a class="svc__hub" href="/services/mobile-app-development/">App Development <span aria-hidden="true">&rarr;</span></a><ul class="svc__grid"><li><a class="svc__item" href="/services/mobile-app-development/"><span class="svc__label">Mobile App Development</span><span class="svc__desc">iOS and Android apps</span></a></li><li><a class="svc__item" href="/services/ios-app-development/"><span class="svc__label">iOS App Development</span><span class="svc__desc">Native and cross-platform iPhone apps</span></a></li><li><a class="svc__item" href="/services/android-app-development/"><span class="svc__label">Android App Development</span><span class="svc__desc">Native and cross-platform Android apps</span></a></li><li><a class="svc__item" href="/services/web-app-development/"><span class="svc__label">Web App Development</span><span class="svc__desc">Portals, dashboards and web apps</span></a></li></ul><div class="svc__extra"><p class="svc__extra-title">Technologies</p><ul class="svc__techs"><li><a href="/services/mobile-app-development/"><img src="../../assets/tech/flutter.svg" alt="" aria-hidden="true">Flutter</a></li><li><a href="/services/mobile-app-development/"><img src="../../assets/tech/reactnative.svg" alt="" aria-hidden="true">React Native</a></li><li><a href="/services/web-app-development/"><img src="../../assets/tech/react.svg" alt="" aria-hidden="true">React</a></li><li><a href="/services/web-app-development/"><img src="../../assets/tech/nextjs.svg" alt="" aria-hidden="true">Next.js</a></li><li><a href="/services/web-app-development/"><img src="../../assets/tech/nodejs.svg" alt="" aria-hidden="true">Node.js</a></li><li><a href="/services/web-app-development/"><img src="../../assets/tech/laravel.svg" alt="" aria-hidden="true">Laravel</a></li><li><a href="/services/web-app-development/"><img src="../../assets/tech/python.svg" alt="" aria-hidden="true">Python</a></li></ul></div></div><div class="svc__pane" role="tabpanel" id="svc-ecom" aria-labelledby="svc-tab-ecom"><a class="svc__hub" href="/services/ecommerce-development/">eCommerce <span aria-hidden="true">&rarr;</span></a><ul class="svc__grid"><li><a class="svc__item" href="/services/ecommerce-development/"><span class="svc__label">Magento</span><span class="svc__desc">Adobe Commerce stores and migrations</span></a></li><li><a class="svc__item" href="/services/ecommerce-development/"><span class="svc__label">Shopify</span><span class="svc__desc">Shopify, Shopify Plus and Hydrogen</span></a></li><li><a class="svc__item" href="/services/ecommerce-development/"><span class="svc__label">WooCommerce</span><span class="svc__desc">WordPress-based stores</span></a></li><li><a class="svc__item" href="/services/ecommerce-development/"><span class="svc__label">WordPress</span><span class="svc__desc">Custom and headless WordPress</span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="svc-biz" aria-labelledby="svc-tab-biz"><p class="svc__hub">Business Systems</p><ul class="svc__grid"><li><a class="svc__item" href="../../salesforce.html"><span class="svc__label">Salesforce</span><span class="svc__desc">Implementation, Sales Cloud, integrations</span></a></li><li><a class="svc__item" href="/services/custom-erp-development/"><span class="svc__label">Custom ERP</span><span class="svc__desc">ERP built for your operations, incl. Odoo</span></a></li><li><a class="svc__item" href="/services/crm-development/"><span class="svc__label">CRM Development</span><span class="svc__desc">Custom CRMs and automation</span></a></li><li><a class="svc__item" href="/services/api-development/"><span class="svc__label">API Development</span><span class="svc__desc">APIs and system integrations</span></a></li><li><a class="svc__item" href="/services/qa-testing/"><span class="svc__label">QA and Testing</span><span class="svc__desc">Manual and automated testing</span></a></li></ul></div></div>
+</div>
+<div class="mega__foot"><a class="mega__all" href="../../index.html#services">View all services <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item nav-item--menu" data-menu>
+            <a class="nav-item__link" href="../../index.html#industries">Industries</a>
+            <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="menu-industries"><span class="sr-only">Industries menu</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="mega" id="menu-industries">
+              <div class="mega__panel">
+<div class="svc svc--ind">
+  <div class="svc__side"><a class="mega__card mega__card--case" href="../../case-study.html#mortgage-assist-pro"><span class="mega__card-media"><img src="../../assets/cs-mortgage-assist-pro.jpg" alt="" loading="lazy"></span><span class="mega__card-kicker">Featured case study</span><span class="mega__card-title">Mortgage Assist Pro</span><span class="mega__card-text">AI for UK mortgage brokers</span><span class="mega__card-go" aria-hidden="true">&rarr;</span></a></div>
+  <div class="svc__panes"><div class="svc__pane is-active"><p class="svc__hub">Industries we build for</p><ul class="ind__grid"><li class="ind__cell"><a class="mega__item mega__item--ico" href="/industries/fintech/"><span class="mega__ico" aria-hidden="true"><img src="../../assets/ind-fintech.svg" alt=""></span><span class="mega__label">Fintech</span><span class="mega__desc">Lending, payments and investment platforms</span></a><ul class="ind__subs"><li><a href="/industries/fintech/">Lending and Mortgage</a></li><li><a href="/industries/fintech/">Payment Apps</a></li><li><a href="/industries/fintech/">Investment Software</a></li></ul></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="/industries/healthcare/"><span class="mega__ico" aria-hidden="true"><img src="../../assets/ind-health.svg" alt=""></span><span class="mega__label">Healthcare</span><span class="mega__desc">Care platforms, doctor apps, clinical AI</span></a><ul class="ind__subs"><li><a href="/industries/healthcare/">Telemedicine</a></li><li><a href="/industries/healthcare/">Care Management</a></li></ul></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="/services/ecommerce-development/"><span class="mega__ico" aria-hidden="true"><img src="../../assets/ind-ecommerce.svg" alt=""></span><span class="mega__label">Retail and eCommerce</span><span class="mega__desc">Stores, loyalty and comparison platforms</span></a></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="../../travel-tech.html"><span class="mega__ico" aria-hidden="true"><img src="../../assets/ind-travel.svg" alt=""></span><span class="mega__label">Travel and Hospitality</span><span class="mega__desc">Booking, tours and travel communities</span></a></li><li class="ind__cell"><a class="mega__item mega__item--ico" href="../../industry-detail.html"><span class="mega__ico" aria-hidden="true"><img src="../../assets/ind-food.svg" alt=""></span><span class="mega__label">Restaurant and Food</span><span class="mega__desc">Restaurant systems and food apps</span></a></li></ul></div></div>
+</div>
+<div class="mega__foot"><a class="mega__all" href="../../index.html#industries">View all industries <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item nav-item--menu" data-menu>
+            <a class="nav-item__link" href="../../staff-augmentation.html">Hire Developers</a>
+            <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="menu-hire"><span class="sr-only">Hire Developers menu</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="mega" id="menu-hire">
+              <div class="mega__panel">
+<div class="svc svc--hire">
+  <div class="svc__side"><div class="svc__tabs" role="tablist" aria-orientation="vertical" aria-label="Ways to hire and roles"><button class="svc__tab" type="button" role="tab" id="hire-tab-ways" aria-controls="hire-ways" aria-selected="true" tabindex="0"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></span><span class="svc__tab-label">Ways to Hire</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="hire-tab-fe" aria-controls="hire-fe" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="svc__tab-label">AI and Frontend</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="hire-tab-be" aria-controls="hire-be" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><span class="svc__tab-label">Backend and Full Stack</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="hire-tab-mob" aria-controls="hire-mob" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="svc__tab-label">Mobile</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="svc__tab" type="button" role="tab" id="hire-tab-more" aria-controls="hire-more" aria-selected="false" tabindex="-1"><span class="mega__tico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></svg></span><span class="svc__tab-label">eCommerce, CRM and More</span><svg class="svc__tab-go" viewBox="0 0 12 12" aria-hidden="true"><path d="m4.5 3 3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><a class="mega__card" href="../../staff-augmentation.html"><span class="mega__card-kicker">10-Day Free Trial</span><span class="mega__card-text">Try a staff augmentation developer before you commit.</span><span class="mega__card-go" aria-hidden="true">&rarr;</span></a></div>
+  <div class="svc__panes"><div class="svc__pane is-active" role="tabpanel" id="hire-ways" aria-labelledby="hire-tab-ways"><p class="svc__hub">Ways to Hire</p><ul class="svc__grid svc__grid--ways"><li><a class="mega__item mega__item--ico" href="../../staff-augmentation.html"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg></span><span class="mega__label">IT Staff Augmentation<span class="mega__tag">10-day free trial</span></span><span class="mega__desc">Our developers join your team</span></a></li><li><a class="mega__item mega__item--ico" href="../../staff-augmentation.html"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M6.5 20.5a5.5 5.5 0 0 1 11 0M1.5 19a3.6 3.6 0 0 1 4.6-3.4M22.5 19a3.6 3.6 0 0 0-4.6-3.4"/></svg></span><span class="mega__label">Dedicated Development Team</span><span class="mega__desc">A full team on your roadmap</span></a></li><li><a class="mega__item mega__item--ico" href="../../staff-augmentation.html"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15M3 21h18M10 21v-4h4v4M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01M8.5 13h.01M12 13h.01M15.5 13h.01"/></svg></span><span class="mega__label">Offshore Development Center</span><span class="mega__desc">Your own team at our Bhopal hub</span></a></li><li><a class="mega__item mega__item--ico" href="../../staff-augmentation.html"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v18M16 3v18M3 8h5M3 13h5M16 8h5M16 13h5"/></svg></span><span class="mega__label">Engagement Models</span><span class="mega__desc">Compare the options</span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="hire-fe" aria-labelledby="hire-tab-fe"><p class="svc__hub">AI and Frontend</p><ul class="svc__grid svc__grid--roles"><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/openai.svg" alt=""></span><span class="mega__label">AI<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/n8n.svg" alt=""></span><span class="mega__label">Automation<span class="mega__sfx"> Developers</span> (n8n, Zapier, Make)</span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/react.svg" alt=""></span><span class="mega__label">React<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/angular.svg" alt=""></span><span class="mega__label">Angular<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/vuejs.svg" alt=""></span><span class="mega__label">Vue.js<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/nextjs.svg" alt=""></span><span class="mega__label">Next.js<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/typescript.svg" alt=""></span><span class="mega__label">TypeScript<span class="mega__sfx"> Developers</span></span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="hire-be" aria-labelledby="hire-tab-be"><p class="svc__hub">Backend and Full Stack</p><ul class="svc__grid svc__grid--roles"><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/python.svg" alt=""></span><span class="mega__label">Python<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/django.svg" alt=""></span><span class="mega__label">Django<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/nodejs.svg" alt=""></span><span class="mega__label">Node.js<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/php.svg" alt=""></span><span class="mega__label">PHP<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/laravel.svg" alt=""></span><span class="mega__label">Laravel<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/spring.svg" alt=""></span><span class="mega__label">Java<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/mongodb.svg" alt=""></span><span class="mega__label">MERN Stack<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="mega__label">Full-Stack<span class="mega__sfx"> Developers</span></span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="hire-mob" aria-labelledby="hire-tab-mob"><p class="svc__hub">Mobile</p><ul class="svc__grid svc__grid--roles"><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span class="mega__label">Mobile App<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/flutter.svg" alt=""></span><span class="mega__label">Flutter<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/reactnative.svg" alt=""></span><span class="mega__label">React Native<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/kotlin.svg" alt=""></span><span class="mega__label">Android<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/swift.svg" alt=""></span><span class="mega__label">iOS<span class="mega__sfx"> Developers</span></span></a></li></ul></div><div class="svc__pane" role="tabpanel" id="hire-more" aria-labelledby="hire-tab-more"><p class="svc__hub">eCommerce, CRM and More</p><ul class="svc__grid svc__grid--roles"><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/shopify.svg" alt=""></span><span class="mega__label">Shopify<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/magento.svg" alt=""></span><span class="mega__label">Magento<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/wordpress.svg" alt=""></span><span class="mega__label">WordPress<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><img src="../../assets/tech/salesforce.svg" alt=""></span><span class="mega__label">Salesforce<span class="mega__sfx"> Developers</span></span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="mega__label">QA Engineers</span></a></li><li><a class="mega__item mega__item--logo" href="../../staff-augmentation.html"><span class="mega__logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg></span><span class="mega__label">UI/UX Designers</span></a></li></ul></div></div>
+</div>
+<div class="mega__foot mega__foot--trust"><ul class="mega__trust"><li>Interview first</li><li>10-day free trial (staff augmentation)</li><li>Full time-zone overlap</li><li>ISO 27001 certified</li></ul><a class="mega__all" href="../../staff-augmentation.html">View all roles <span aria-hidden="true">&rarr;</span></a></div>
+              </div>
+            </div>
+          </li>
+            <li class="nav-item"><a class="nav-item__link" href="../../case-study.html">Case Studies</a></li>
+          <li class="nav-item nav-item--menu" data-menu>
+            <a class="nav-item__link" href="../../about.html">Company</a>
+            <button class="nav-item__toggle" type="button" aria-expanded="false" aria-controls="menu-company"><span class="sr-only">Company menu</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="drop" id="menu-company">
+              <div class="drop__panel drop__panel--company">
+<ul class="mega__list drop__list"><li><a class="mega__item mega__item--ico" href="../../about.html"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15M3 21h18M10 21v-4h4v4M8.5 9.5h.01M12 9.5h.01M15.5 9.5h.01M8.5 13h.01M12 13h.01M15.5 13h.01"/></svg></span><span class="mega__label">About Us</span><span class="mega__desc">Who we are, since 2015</span></a></li><li><a class="mega__item mega__item--ico" href="/services/mvp-development/"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5c2.6-1.4 5-1.6 6-1.5.1 1-.1 3.4-1.5 6l-6 6-4.5-4.5zM8.5 10.5 5 10l-2 2 4.5 1.5M13.5 15.5 14 19l-2 2-1.5-4.5M5.5 18.5c-.8.8-1.5 2.5-1.5 2.5s1.7-.7 2.5-1.5"/><circle cx="15.5" cy="8.5" r="1.3"/></svg></span><span class="mega__label">For Startups</span><span class="mega__desc">MVPs and developers for founders</span></a></li><li><a class="mega__item mega__item--ico" href="/services/custom-software-development/"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18M11 12.5v1.5h2v-1.5"/></svg></span><span class="mega__label">For Enterprises</span><span class="mega__desc">AI, ERP and teams for large companies</span></a></li><li><a class="mega__item mega__item--ico" href="../../index.html#testimonials"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span><span class="mega__label">Reviews</span><span class="mega__desc">What clients say</span></a></li><li><a class="mega__item mega__item--ico" href="../../career.html"><span class="mega__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2a6 6 0 0 1 3 5.8"/></svg></span><span class="mega__label">Careers</span><span class="mega__desc">Join 200+ engineers</span></a></li></ul>
+<div class="drop__foot"><div class="drop__foot-copy"><span class="drop__foot-title">Have a project in mind?</span><span class="drop__foot-text">Tell us what you are building.</span></div><button class="drop__cta" type="button" data-talk aria-controls="talk-form">Book a Call <span aria-hidden="true">&rarr;</span></button></div>
+              </div>
+            </div>
+          </li>
+          </ul>
+
+          <a class="nav-links__cta" href="/contact/" data-talk aria-controls="talk-form">
+            <span class="nav-links__cta-row">
+              Book a Call
+              <span class="nav-links__cta-icon" aria-hidden="true">
+                <img class="nav-links__cta-ring" src="../../assets/lt-cta-ring.svg" alt="">
+                <i class="nav-links__cta-disc"></i>
+                <img class="nav-links__cta-arrow" src="../../assets/lt-cta-arrow.svg" alt="">
+              </span>
+            </span>
+            <i class="nav-links__cta-line" aria-hidden="true"></i>
+          </a>
+        </nav>
+
+        <!-- the ≤768px burger is appended here by menu.js, together with the
+             drawer it opens — see that file for the shared component -->
+      </div>
+    </header>
+
+    <!-- ================= Hero =================
+         The AI Solutions page's hero (.ai-hero), as on the other development
+         pages. PLACEHOLDER COPY (data-copy="todo") until this page's doc
+         arrives; the title is the home page's own ERP line. -->
+    <section class="ai-hero ai-hero--long" aria-labelledby="dev-hero-title">
+      <div class="design-frame design-frame--fill">
+
+        <img class="ai-hero__photo" src="../../assets/dev/hero-erp.png" alt="">
+        <div class="ai-hero__fade" aria-hidden="true"></div>
+
+        <div class="ai-hero__grid" aria-hidden="true"><img src="../../assets/box-line.png" alt=""></div>
+
+        <div class="ai-hero__copy">
+          <p class="ai-hero__eyebrow">Custom ERP Development</p>
+
+          <h1 class="ai-hero__title" id="dev-hero-title" data-copy="todo">ERP built for<br><em>your operations</em></h1>
+
+          <p class="ai-hero__lede" data-copy="todo">One system for orders, stock, purchasing, finance and staff, built around how your operations already run.</p>
+
+          <a class="pill-btn ai-hero__btn" href="/contact/" data-talk aria-controls="talk-form">
+            <span class="pill-btn__label">Book a Call</span>
+            <span class="pill-btn__circle"><img src="../../assets/ai/arrow.svg" alt=""></span>
+          </a>
+
+          <div class="ai-hero__cards">
+            <article class="gl-card">
+              <span class="gl-card__icon gl-card__icon--red"><img src="../../assets/dev/ic-source-red.svg" alt=""></span>
+              <div class="gl-card__body">
+                <div class="gl-card__head">
+                  <p data-copy="todo">One Source of Truth</p>
+                  <span class="gl-card__rule"></span>
+                </div>
+                <p class="gl-card__text" data-copy="todo">Every team works from the same numbers, instead of separate spreadsheets that never match.</p>
+              </div>
+            </article>
+
+            <article class="gl-card gl-card--blue">
+              <div class="gl-card__body">
+                <span class="gl-card__icon gl-card__icon--blue"><img src="../../assets/dev/ic-modules.svg" alt=""></span>
+                <div class="gl-card__head">
+                  <p data-copy="todo">Odoo or Fully Custom</p>
+                  <span class="gl-card__rule"></span>
+                </div>
+                <p class="gl-card__text" data-copy="todo">We extend Odoo where it fits, or build your own ERP where it does not.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Our process =================
+         AI Solutions' process carousel: Script.js drives it by #pl-track and
+         #pl-dots, so the ids must stay. PLACEHOLDER COPY: no durations are
+         promised. -->
+    <section class="sa-proc" id="process" aria-labelledby="dev-proc-title">
+      <div class="design-frame design-frame--fill">
+      <div class="sa-proc__head">
+        <div class="sa-proc__headcol">
+          <div class="sec-badge"><b>#</b>OurProcess</div>
+          <h2 class="sa-proc__title" id="dev-proc-title" data-copy="todo">Rolled out in stages, <em>not all at once.</em></h2>
+        </div>
+        <p class="sa-proc__lede" data-copy="todo">An ERP touches every team, so each part goes live on its own while your daily work keeps running.</p>
+      </div>
+
+      <div class="sa-proc__steps" id="process-steps">
+        <div class="pl-panel">
+          <div class="pl-viewport">
+            <div class="pl-track" id="pl-track">
+            <article class="pl-slide" data-node="1">
+              <p class="pl-slide__num">01.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Discover</h3>
+                <p class="pl-slide__text" data-copy="todo">We map how orders, stock, money and people move through your business today, and which tools hold that data.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Process map and scope</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="2">
+              <p class="pl-slide__num">02.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Design</h3>
+                <p class="pl-slide__text" data-copy="todo">Screens and steps for each team and role, in a prototype they can click through before we build.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Clickable prototype</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="3">
+              <p class="pl-slide__num">03.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Build</h3>
+                <p class="pl-slide__text" data-copy="todo">One module at a time, such as sales or stock, each shown to you on a private test link.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Working modules to try</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="4">
+              <p class="pl-slide__num">04.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Go Live</h3>
+                <p class="pl-slide__text" data-copy="todo">Your existing data moved in and checked, the people who use it shown how it works, then each module switched on.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Modules in daily use</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="5">
+              <p class="pl-slide__num">05.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Support</h3>
+                <p class="pl-slide__text" data-copy="todo">Fixes, security updates and new modules as your business grows.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Updates and new modules</b></p>
+              </div>
+            </article>
+            </div>
+          </div>
+
+          <div class="pl-controls">
+            <div class="pl-arrows">
+              <button class="pl-arrow pl-arrow--prev" type="button" aria-label="Previous step"><img src="../../assets/sa/pl-arrow-a.svg" alt=""></button>
+              <button class="pl-arrow pl-arrow--next" type="button" aria-label="Next step"><img src="../../assets/sa/pl-arrow-b.svg" alt=""></button>
+            </div>
+            <div class="pl-dots" id="pl-dots"><i class="is-active"></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="pl-diagram">
+          <div class="pl-col pl-col--left">
+            <div class="pl-node" data-node="1"><span class="pl-pill">1. Discover</span><span class="pl-line"></span></div>
+            <div class="pl-node" data-node="3"><span class="pl-pill">3. Build</span><span class="pl-line"></span></div>
+            <div class="pl-node" data-node="5"><span class="pl-pill">5. Support</span><span class="pl-line"></span></div>
+          </div>
+          <div class="pl-col pl-col--right">
+            <div class="pl-node" data-node="2"><span class="pl-line"></span><span class="pl-pill">2. Design</span></div>
+            <div class="pl-node" data-node="4"><span class="pl-line"></span><span class="pl-pill">4. Go Live</span></div>
+          </div>
+
+          <div class="pl-stack">
+            <svg viewBox="0 0 190 258.226" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g class="pl-layer" data-layer="5">
+                <path class="face-top" d="M94.9703 154.243L0 182.059L94.9703 210.771L189.941 182.059L94.9703 154.243Z"/>
+                <path class="face-a" d="M189.941 182.059L94.9703 210.771V219.666L189.941 188.775V182.059Z"/>
+                <path class="face-b" d="M94.9703 210.771L0 182.059V188.327L94.9703 219.666V210.771Z"/>
+              </g>
+              <g class="pl-layer" data-layer="4">
+                <path class="face-top" d="M94.9703 115.682L0 143.499L94.9703 172.21L189.941 143.499L94.9703 115.682Z"/>
+                <path class="face-a" d="M189.941 143.499L94.9703 172.21V181.105L189.941 150.214V143.499Z"/>
+                <path class="face-b" d="M94.9703 172.21L0 143.499V149.766L94.9703 181.105V172.21Z"/>
+              </g>
+              <g class="pl-layer" data-layer="3">
+                <path class="face-top" d="M94.9703 77.1216L0 104.938L94.9703 133.649L189.941 104.938L94.9703 77.1216Z"/>
+                <path class="face-a" d="M189.941 104.938L94.9703 133.649V142.544L189.941 111.653V104.938Z"/>
+                <path class="face-b" d="M94.9703 133.649L0 104.938V111.205L94.9703 142.544V133.649Z"/>
+              </g>
+              <g class="pl-layer" data-layer="2">
+                <path class="face-top" d="M94.9703 38.5608L0 66.3769L94.9703 95.0884L189.941 66.3769L94.9703 38.5608Z"/>
+                <path class="face-a" d="M189.941 66.3769L94.9703 95.0884V103.983L189.941 73.0923V66.3769Z"/>
+                <path class="face-b" d="M94.9703 95.0884L0 66.3769V72.6446L94.9703 103.983V95.0884Z"/>
+              </g>
+              <g class="pl-layer" data-layer="1">
+                <path class="face-a" d="M189.941 27.8162L94.9703 56.5277V65.4224L189.941 34.5315V27.8162Z"/>
+                <path class="face-b" d="M94.9703 56.5277L0 27.8161V34.0839L94.9703 65.4224V56.5277Z"/>
+                <path class="face-top" d="M94.9703 0L0 27.8161L94.9703 56.5277L189.941 27.8162L94.9703 0Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= Technologies =================
+         Every tool here is one the site already names. The Odoo chip is a
+         drawn stand-in (assets/tech/odoo.svg): swap in the official logo file
+         when the team has it. -->
+    <section class="sa-tech ai-tech" id="tech-stack" aria-labelledby="dev-tech-title">
+      <div class="design-frame design-frame--fill">
+      <div class="sa-tech__head">
+        <div class="sa-tech__headcol">
+          <div class="sec-badge"><b>#</b>Technology</div>
+          <h2 class="sa-tech__title" id="dev-tech-title">Technologies <em>We Use</em></h2>
+        </div>
+        <p class="sa-tech__lede" data-copy="todo">An ERP runs your business for years. We use Odoo where it fits and well-known tools around it, so another team could maintain it later.</p>
+      </div>
+
+      <div class="sa-skills">
+        <div class="sa-orbit" aria-hidden="true">
+        <img class="mirror" src="../../assets/sa/or-v28.svg" alt="" style="left:421px;top:215px;width:118px;height:167px">
+        <img class="mirror" src="../../assets/sa/or-v29.svg" alt="" style="left:483px;top:215px;width:66px;height:173px">
+        <img class="mirror" src="../../assets/sa/or-v30.svg" alt="" style="left:532px;top:216px;width:21px;height:175px">
+        <img src="../../assets/sa/or-v27.svg" alt="" style="left:554.25px;top:216px;width:35px;height:165px">
+        <img src="../../assets/sa/or-v26.svg" alt="" style="left:570.25px;top:217px;width:71px;height:152px">
+        <img src="../../assets/sa/or-v25.svg" alt="" style="left:580px;top:216px;width:122px;height:148px">
+        <img src="../../assets/sa/or-e6.svg" alt="" style="left:299px;top:307px;width:542px;height:330px">
+        <img src="../../assets/sa/or-e21.svg" alt="" style="left:118px;top:340px;width:881px;height:269px">
+        <img src="../../assets/sa/or-e22.svg" alt="" style="left:181px;top:340px;width:764px;height:269px">
+        <img src="../../assets/sa/or-e23.svg" alt="" style="left:226px;top:340px;width:695px;height:269px">
+        <img src="../../assets/sa/or-g1907.svg" alt="" style="left:410px;top:268px;width:306px;height:275px">
+        <img src="../../assets/sa/or-e20.svg" alt="" style="left:468px;top:331px;width:180px;height:180px">
+        <img src="../../assets/ai/or-chip.svg" alt="" style="left:507px;top:370px;width:102px;height:102px">
+        <img src="../../assets/sa/or-l8.svg" alt="" style="inset:57.93% 71.64% 39.76% 26.94%">
+        <img src="../../assets/sa/or-l6.svg" alt="" style="inset:60.62% 24.97% 37.57% 73.06%">
+        <img src="../../assets/sa/or-l2.svg" alt="" style="inset:61.07% 21.38% 36.58% 77.3%">
+        <img src="../../assets/sa/or-l9.svg" alt="" style="inset:63.47% 80.69% 34.18% 18.02%">
+        <img src="../../assets/sa/or-l1.svg" alt="" style="inset:65.67% 13.07% 31.05% 84.89%">
+        <img src="../../assets/sa/or-l11.svg" alt="" style="inset:72.21% 78.62% 24.96% 19.79%">
+        <img src="../../assets/sa/or-l3.svg" alt="" style="inset:73.94% 9.89% 22.61% 88.43%">
+        <img src="../../assets/sa/or-l5.svg" alt="" style="inset:77.02% 16.43% 20.55% 82.24%">
+        <img src="../../assets/sa/or-l7.svg" alt="" style="inset:80.22% 85.25% 16.59% 13.34%">
+        <img src="../../assets/sa/or-l10.svg" alt="" style="inset:84.46% 76.97% 12.61% 21.02%">
+        <img src="../../assets/sa/or-l4.svg" alt="" style="inset:87.17% 20.76% 9.81% 78.09%">
+        </div>
+
+        <div class="sa-skills__cards">
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">ERP Platform</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="Odoo"><img src="../../assets/tech/odoo.svg" alt="Odoo" loading="lazy" style="width:32px;height:10px"></span>
+              <span class="tk-chip" title="Python"><img src="../../assets/sa/tk-python.svg" alt="Python" loading="lazy" style="width:24px;height:24px"></span>
+            </div>
+          </div>
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">Screens and Portals</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="React"><img src="../../assets/sa/tk-react.png" alt="React" loading="lazy" style="width:32px;height:28px"></span>
+              <span class="tk-chip" title="Next.js"><img src="../../assets/tech/nextjs.svg" alt="Next.js" loading="lazy" style="width:30px;height:30px"></span>
+              <span class="tk-chip" title="TypeScript"><img src="../../assets/tech/typescript.svg" alt="TypeScript" loading="lazy" style="width:22px;height:22px"></span>
+              <span class="tk-chip" title="Vue.js"><img src="../../assets/sa/tk-vue.svg" alt="Vue.js" loading="lazy" style="width:25px;height:25px"></span>
+              <span class="tk-chip" title="Angular"><img src="../../assets/sa/tk-angular.svg" alt="Angular" loading="lazy" style="width:25px;height:25px"></span>
+            </div>
+          </div>
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">Back End</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="Node.js"><img class="blend" src="../../assets/sa/tk-node.png" alt="Node.js" loading="lazy" style="width:32px;height:21px"></span>
+              <span class="tk-chip" title="Laravel"><img src="../../assets/tech/laravel.svg" alt="Laravel" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="Python"><img src="../../assets/sa/tk-python.svg" alt="Python" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="Django"><img class="tk-white" src="../../assets/tech/django.svg" alt="Django" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="PHP"><img src="../../assets/sa/tk-php.svg" alt="PHP" loading="lazy" style="width:25px;height:25px"></span>
+            </div>
+          </div>
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">Data, AI and Automation</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="OpenAI"><img src="../../assets/sa/tk-openai.svg" alt="OpenAI" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="Claude"><img src="../../assets/sa/tk-claude.svg" alt="Claude" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="Gemini"><img src="../../assets/sa/tk-gemini.svg" alt="Gemini" loading="lazy" style="width:30px;height:11px"></span>
+              <span class="tk-chip" title="MongoDB"><img src="../../assets/tech/mongodb.svg" alt="MongoDB" loading="lazy" style="width:25px;height:25px"></span>
+              <span class="tk-chip" title="n8n"><img src="../../assets/ai/tk-n8n.svg" alt="n8n" loading="lazy" style="width:34px;height:26px"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= What we build =================
+         AI Solutions' accordion (Script.js finds it by #teams-list). The rows
+         are buttons, so links to other service pages sit in the lede. -->
+    <section class="sa-teams" id="what-we-build" aria-labelledby="dev-build-title">
+      <div class="design-frame design-frame--fill">
+      <div class="sa-teams__head">
+        <div class="sa-teams__headcol">
+          <div class="sec-badge"><b>#</b>WhatWeBuild</div>
+          <h2 class="sa-teams__title" id="dev-build-title" data-copy="todo">ERP Modules <em>We Build</em></h2>
+        </div>
+        <p class="sa-teams__lede" data-copy="todo">Start with the modules you need most and add the rest later. See also <a href="/services/custom-software-development/">Custom Software Development</a> and <a href="/services/crm-development/">CRM Development</a>.</p>
+      </div>
+
+      <div class="sa-teams__list" id="teams-list">
+        <button class="tm is-open" type="button" aria-expanded="true">
+          <span class="tm__title">Sales and Orders</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2.500l2 11h10.500l2-7.500H6.300"/><circle cx="9.500" cy="19" r="1.500"/><circle cx="17" cy="19" r="1.500"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Quotes, orders and invoices in one flow, so sales and delivery always see the same order.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">Stock and Warehouses</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Stock levels across locations, updated as goods come in and go out, with alerts before you run short.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">Purchasing and Suppliers</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.500" y="6" width="11" height="10" rx="1.500"/><path d="M13.500 9.500h4l3 3.500v3h-7"/><circle cx="7" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Purchase requests, approvals and supplier orders, matched to what was received and billed.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">Finance and Invoicing</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.200"/><path d="M3 10h18M7 15h4"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Invoices, payments and reports that come straight from your orders, ready for your accountant.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">Staff and HR</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.200"/><path d="M3 19.500c.5-3.300 3-5 6-5s5.500 1.700 6 5"/><circle cx="17" cy="9" r="2.500"/><path d="M16.500 14.500c2.300.2 4 1.700 4.500 4.500"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Employee records, leave and timesheets in the same system as the rest of your operations.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">Odoo Setup and Customisation</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.800v2.600M12 18.600v2.600M2.800 12h2.600M18.600 12h2.600M5.500 5.500l1.800 1.800M16.700 16.700l1.800 1.800M5.500 18.500l1.800-1.800M16.700 7.300l1.800-1.800"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Odoo set up for your business, with custom modules where its standard apps fall short.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= Where you start ================= -->
+    <section class="ai-auto" id="start-from" aria-labelledby="dev-start-title">
+      <div class="design-frame design-frame--fill">
+      <div class="ai-auto__head">
+        <div class="ai-auto__headcol">
+          <div class="sec-badge"><b>#</b>StartingPoint</div>
+          <h2 class="ai-auto__title" id="dev-start-title" data-copy="todo">Start From Where<br>You Are Today</h2>
+        </div>
+        <p class="ai-auto__lede" data-copy="todo">Show us how your operations run today. It can be spreadsheets, separate tools, an Odoo setup or an older ERP.</p>
+      </div>
+
+      <div class="ai-auto__cards">
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">01</p>
+          <h3 class="au-card__title" data-copy="todo">Spreadsheets</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">Orders, stock and accounts tracked in shared files, moved into one system everyone uses.</p>
+        </article>
+
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">02</p>
+          <h3 class="au-card__title" data-copy="todo">Separate Tools</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">An accounting tool, a stock tool and a sales tool, joined so data is entered once.</p>
+        </article>
+
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">03</p>
+          <h3 class="au-card__title" data-copy="todo">Odoo Already in Use</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">An Odoo setup that needs custom modules, fixes or a cleaner way of working.</p>
+        </article>
+
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">04</p>
+          <h3 class="au-card__title" data-copy="todo">An Older ERP</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">An ERP that no longer fits, replaced one module at a time with your data brought across.</p>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= Case files =================
+         Real projects from the Case Studies page. Mortgage Assist Pro
+         uses its "-covered" picture: keep it that way. -->
+    <section class="ai-cases" id="work" aria-labelledby="dev-work-title">
+      <div class="design-frame ai-cases__frame">
+      <div class="ai-cases__head">
+        <div class="sec-badge sec-badge--white"><b>#</b>Case&nbsp;<b>Files</b></div>
+        <h2 class="ai-cases__title" id="dev-work-title"><span>Real problems.</span><span>Real solutions.</span></h2>
+      </div>
+
+      <div class="ai-cases__grid">
+        <a class="cf-card" id="callmewine" href="../../case-study.html#callmewine">
+          <div class="cf-card__media">
+            <img class="cf-card__shot" src="../../assets/case-callmewine.jpg" alt="Callmewine" loading="lazy">
+          </div>
+          <div class="cf-card__body">
+            <h3 class="cf-card__title">Callmewine</h3>
+            <p class="cf-card__text">An online wine shop with 8,000+ labels: a Laravel app behind a Shopify store.</p>
+            <div class="cf-card__tags"><span>eCommerce</span><span>Laravel</span><span>Shopify</span></div>
+          </div>
+        </a>
+
+        <a class="cf-card" id="argos" href="../../case-study.html#argos">
+          <div class="cf-card__media">
+            <img class="cf-card__shot" src="../../assets/case-argos.jpg" alt="Argos Multilingual" loading="lazy">
+          </div>
+          <div class="cf-card__body">
+            <h3 class="cf-card__title">Argos Multilingual</h3>
+            <p class="cf-card__text">AI and automation tools for a language services provider, supporting its localization platform and quality workflows.</p>
+            <div class="cf-card__tags"><span>Automation</span><span>Localization</span><span>AI Development</span></div>
+          </div>
+        </a>
+
+        <a class="cf-card" id="aztute" href="../../case-study.html#aztute">
+          <div class="cf-card__media">
+            <img class="cf-card__shot" src="../../assets/case-aztute.jpg" alt="Aztute Healthcare" loading="lazy">
+          </div>
+          <div class="cf-card__body">
+            <h3 class="cf-card__title">Aztute Healthcare</h3>
+            <p class="cf-card__text">Three AI features added to a live care platform, so care teams spend less time on notes.</p>
+            <div class="cf-card__tags"><span>AI Integration</span><span>Healthcare</span><span>Laravel</span></div>
+          </div>
+        </a>
+
+        <a class="cf-card" id="mortgage-assist-pro" href="../../case-study.html#mortgage-assist-pro">
+          <div class="cf-card__media">
+            <img class="cf-card__shot" src="../../assets/projects/mortgageai-1-covered.jpg" alt="Mortgage Assist Pro" loading="lazy">
+          </div>
+          <div class="cf-card__body">
+            <h3 class="cf-card__title">Mortgage Assist Pro</h3>
+            <p class="cf-card__text">An AI platform for UK mortgage brokers that checks payslips and bank statements and flags mismatches.</p>
+            <div class="cf-card__tags"><span>AI Development</span><span>Fintech</span><span>RAG</span></div>
+          </div>
+        </a>
+      </div>
+
+      <a class="pill-btn ai-cases__more" href="../../case-study.html">
+        <span class="pill-btn__label">See All</span>
+        <span class="pill-btn__circle"><img src="../../assets/ai/arrow.svg" alt=""></span>
+      </a>
+      </div>
+    </section>
+
+    <!-- ================= Benefits ================= -->
+    <section class="sa-ben ai-ben" id="benefits" aria-labelledby="dev-ben-title" data-nav-dark>
+      <div class="design-frame design-frame--fill">
+      <img class="sa-ben__art ai-ben__art" src="../../assets/ai/bn-art.svg" alt="">
+
+      <div class="sa-ben__inner">
+        <div class="sa-ben__head">
+          <div class="sa-ben__headcol">
+            <div class="sec-badge"><b>#</b>Benefits</div>
+            <h2 class="sa-ben__title" id="dev-ben-title" data-copy="todo">Benefits of Building<br>Your ERP With Us<br><b>(</b> <i>Ownership</i> <b>)</b></h2>
+          </div>
+        </div>
+
+        <div class="wp" id="benefits-card">
+          <div class="wp__bg" aria-hidden="true">
+            <img class="is-active" src="../../assets/ai/bn-ai-3.jpg" alt="" data-bg="0">
+            <img src="../../assets/sa/bn-3.png" alt="" data-bg="1">
+            <img src="../../assets/ind/ben-tech.jpg" alt="" data-bg="2">
+          </div>
+
+          <div class="wp__cols">
+            <button class="wp-col is-active" type="button" data-benefit="0">
+              <span class="wp-col__body">
+                <span class="wp-col__num">01.</span>
+                <span class="wp-col__title" data-copy="todo">Fits How You Operate</span>
+                <span class="wp-col__text" data-copy="todo">Modules shaped around your orders, stock and approvals, instead of your team working around the system.</span>
+              </span>
+            </button>
+            <button class="wp-col" type="button" data-benefit="1">
+              <span class="wp-col__body">
+                <span class="wp-col__num">02.</span>
+                <span class="wp-col__title" data-copy="todo">Connected to Your Tools</span>
+                <span class="wp-col__text" data-copy="todo">If your CRM, accounting, payment or shipping system has an API, your ERP can exchange data with it.</span>
+              </span>
+            </button>
+            <button class="wp-col" type="button" data-benefit="2">
+              <span class="wp-col__body">
+                <span class="wp-col__num">03.</span>
+                <span class="wp-col__title" data-copy="todo">You Own the Result</span>
+                <span class="wp-col__text" data-copy="todo">Source code, design files and credentials are handed over to you at the end, with full ownership.</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="wp__arrows">
+            <button class="wp__arrow wp__arrow--prev" type="button" aria-label="Previous benefit"><img src="../../assets/sa/bn-arrow-a.svg" alt=""></button>
+            <button class="wp__arrow wp__arrow--next" type="button" aria-label="Next benefit"><img src="../../assets/sa/bn-arrow-b.svg" alt=""></button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= Client reviews =================
+         The site's real reviews, copied from the Mobile App Development page
+         and index.html (keep all the copies in step). They are about HackerKernel
+         in general, not only ERP work, so the heading must not say otherwise.
+         Heading copy is a PLACEHOLDER (data-copy="todo"). -->
+    <section class="svc-reviews" id="reviews" aria-labelledby="svc-reviews-title">
+      <div class="svc-reviews__inner">
+        <div class="svc-reviews__head">
+          <div class="sec-badge"><b>#</b>Clients</div>
+          <h2 class="svc-reviews__title" id="svc-reviews-title" data-copy="todo">Trusted by the teams <em>we build&nbsp;for.</em></h2>
+          <p class="svc-reviews__lede" data-copy="todo">Every rating links to the site that published it, and below are a few words from the people we have worked&nbsp;with.</p>
+        </div>
+
+        <div class="svc-reviews__trust" data-nav-dark>
+          <div class="trust">
+          <p class="trust__label">Rated by the clients we build for</p>
+          <ul class="trust__list">
+            <li><a class="trust__item trust__item--clutch" href="https://clutch.co/profile/hackerkernel" target="_blank" rel="nofollow noopener">
+              <span class="trust__brand"><span class="trust__word">Clutch</span></span>
+              <span class="trust__score"><b>4.6</b><span class="trust__stars" style="--r: 4.6" role="img" aria-label="4.6 out of 5"></span></span>
+              <span class="trust__note">Verified client reviews</span>
+            </a></li>
+            <li><a class="trust__item trust__item--google" href="https://share.google/9wnqmaFqer3LHiZuW" target="_blank" rel="nofollow noopener">
+              <span class="trust__brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="trust__word">Google</span></span>
+              <span class="trust__score"><b>4.4</b><span class="trust__stars" style="--r: 4.4" role="img" aria-label="4.4 out of 5"></span></span>
+              <span class="trust__note">100 Google reviews</span>
+            </a></li>
+            <li><a class="trust__item trust__item--upwork" href="https://www.upwork.com/agencies/823464485838585856/" target="_blank" rel="nofollow noopener">
+              <span class="trust__brand"><span class="trust__word">Upwork</span></span>
+              <span class="trust__score"><b>100%</b><span class="trust__unit">Job<br>Success</span></span>
+              <span class="trust__note">Top Rated agency</span>
+            </a></li>
+            <li><a class="trust__item trust__item--justdial" href="https://www.justdial.com/jdmart/Bhopal/HackerKernel-Arera-Colony/0755PX755-X755-190524233820-U8L2_BZDET/catalogue" target="_blank" rel="nofollow noopener">
+              <span class="trust__brand"><span class="trust__word">Justdial</span></span>
+              <span class="trust__score"><b>4.4</b><span class="trust__stars" style="--r: 4.4" role="img" aria-label="4.4 out of 5"></span></span>
+              <span class="trust__note">100 ratings</span>
+            </a></li>
+            <li><a class="trust__item trust__item--getprojects" href="https://getprojects.ai/profile/hackerkernel" target="_blank" rel="nofollow noopener">
+              <span class="trust__brand"><span class="trust__word">GetProjects</span></span>
+              <span class="trust__score"><b>4.2</b><span class="trust__stars" style="--r: 4.2" role="img" aria-label="4.2 out of 5"></span></span>
+              <span class="trust__note">Verified agency profile</span>
+            </a></li>
+            <li><div class="trust__item trust__item--iso">
+              <span class="trust__brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.4v6.1c0 4.6 3.1 8.7 7.5 10 4.4-1.3 7.5-5.4 7.5-10V5.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 12.2 2.4 2.4 4.5-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="trust__word">ISO 27001</span></span>
+              <span class="trust__score trust__score--text">Certified</span>
+              <span class="trust__note">Information security</span>
+            </div></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+
+      <div class="reviews">
+        <div class="reviews__row reviews__row--1" data-marquee>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--blue" aria-hidden="true">IK</span>
+              <div class="review__id"><p class="review__name">Iqbal Khan</p><p class="review__role">Global Entrepreneur &middot; <span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;I had the pleasure of working with Mr. Hussain Safi on a couple of projects and found him extremely professional, humble, and genuinely kind.&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-blue.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--green" aria-hidden="true">CC</span>
+              <div class="review__id"><p class="review__name">Carter Calhoun</p><p class="review__role">Director of Development, El Nido Family Centers, USA &middot; <span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;With HackerKernel, Husain leads a tremendous talent pool, and is capable of implementing complex projects with attention to detail and adherence to budgets.&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-green.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--yellow" aria-hidden="true">AO</span>
+              <div class="review__id"><p class="review__name">Ajmi Ouerchfani</p><p class="review__role">CEO, DOCNET, Tunisia &middot; <a class="review__src" href="https://clutch.co/profile/hackerkernel#reviews" target="_blank" rel="noopener">Clutch review</a></p></div>
+            </div>
+            <p class="review__body">&ldquo;HackerKernel delivered a seamless QR code login system and an engaging post-like feature that enhanced user interaction.&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-yellow.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--blue" aria-hidden="true">RS</span>
+              <div class="review__id"><p class="review__name">Richard Schober</p><p class="review__role">Founder &amp; Owner, DFW Strong Roofing, USA &middot; <span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;I&rsquo;ve worked with Husain for over two years on multiple mobile and web application development projects, and he has consistently delivered high-quality, scalable solutions.&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-blue.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--green" aria-hidden="true">SS</span>
+              <div class="review__id"><p class="review__name">Steve Stone, SIOR</p><p class="review__role">Commercial Real Estate, USA &middot; <span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;Husain has been excellent to work with on an evolving and expanding project we started about a year ago.&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-green.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--yellow" aria-hidden="true">SK</span>
+              <div class="review__id"><p class="review__name">Dr Saileshkumar B Khandelwal</p><p class="review__role"><span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;Cool dude for the service front !! Hardworking and dedicated !!&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-yellow.svg" alt="">
+          </article>
+        </div>
+
+        <div class="reviews__row reviews__row--2" data-marquee>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--green" aria-hidden="true">SS</span>
+              <div class="review__id"><p class="review__name">Steve Stone, SIOR</p><p class="review__role">Commercial Real Estate, USA &middot; <span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;He and his team have been responsive and diligent, often times working later in the day to meet deadlines. I&rsquo;m looking forward to our final product!&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-green.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--blue" aria-hidden="true">AK</span>
+              <div class="review__id"><p class="review__name">Afzal Khan</p><p class="review__role">CEO, Loby Technologies, India &middot; <a class="review__src" href="https://clutch.co/profile/hackerkernel#reviews" target="_blank" rel="noopener">Clutch review</a></p></div>
+            </div>
+            <p class="review__body">&ldquo;To the client&rsquo;s delight, the app was completed ahead of schedule &mdash; HackerKernel completed the app within three months.&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-blue.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--yellow" aria-hidden="true">AP</span>
+              <div class="review__id"><p class="review__name">Dr. Abhishek Pareek</p><p class="review__role"><span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;Husain is a hardworking developer and a wonderful person to work with. He takes good care of his customers requirements and adds value to what is expected.&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-yellow.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--green" aria-hidden="true">CC</span>
+              <div class="review__id"><p class="review__name">Carter Calhoun</p><p class="review__role">CEO, Give River, Los Angeles &middot; <a class="review__src" href="https://clutch.co/profile/hackerkernel#reviews" target="_blank" rel="noopener">Clutch review</a></p></div>
+            </div>
+            <p class="review__body">&ldquo;The company described the HackerKernel team&rsquo;s project management as exceptional. The vendor was always responsive, communicative, interested, and engaged.&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-green.svg" alt="">
+          </article>
+          <article class="review">
+            <div class="review__head">
+              <span class="review__avatar review__avatar--blue" aria-hidden="true">IK</span>
+              <div class="review__id"><p class="review__name">Iqbal Khan</p><p class="review__role">Global Entrepreneur &middot; <span class="review__src">LinkedIn</span></p></div>
+            </div>
+            <p class="review__body">&ldquo;His dedication and commitment were truly impressive. He is an incredible person, and I highly recommend him.&rdquo;</p>
+            <img class="review__mark" src="../../assets/quote-blue.svg" alt="">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ =================
+         The home page's FAQ component on this page's column (.svc-faq).
+         Script.js finds the list by its id, so the id must stay
+         "tv-faq-list". PLACEHOLDER COPY (data-copy="todo"): hosting
+         in the client's account and data moves need the team's confirmation. -->
+    <section class="tv-faq home-faq svc-faq" id="faq" aria-labelledby="svc-faq-title">
+      <div class="tv-faq__inner">
+
+        <div class="tv-faq__col">
+          <div class="tv-faq__head">
+            <div class="sec-badge sec-badge--white"><b>#</b>FAQ</div>
+            <div class="tv-faq__headtext">
+              <h2 class="tv-faq__title" id="svc-faq-title" data-copy="todo">Before you build <em>your&nbsp;ERP.</em></h2>
+              <p class="tv-faq__lede" data-copy="todo">What people ask us about Odoo, cost, rollout and moving their data.</p>
+            </div>
+          </div>
+
+          <div class="tv-faq__foot">
+            <div class="tv-faq__still">
+              <p class="tv-faq__stilltitle">Still have a question?</p>
+              <p class="tv-faq__stilltext">Talk to a senior engineer, not a salesperson. Our team is ready to guide you through every step.</p>
+            </div>
+
+            <!-- opens the enquiry form: the chat window is only on the home page -->
+            <a class="tv-chat" href="/contact/" data-talk aria-controls="talk-form">
+              <span class="tv-chat__row">
+                <span class="tv-chat__label">Send Us a Question</span>
+                <span class="tv-chat__mark">
+                  <img src="../../assets/travel/fq-ring.svg" alt="">
+                  <i></i>
+                  <img class="tv-chat__arrow" src="../../assets/lt-cta-arrow.svg" alt="">
+                </span>
+              </span>
+              <span class="tv-chat__rule"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="tv-faq__list" id="tv-faq-list">
+          <button class="tv-q is-open" type="button" aria-expanded="true">
+            <span class="tv-q__body">
+              <span class="tv-q__title" data-copy="todo">Should we use Odoo or build a custom ERP?</span>
+              <span class="tv-q__answer" data-copy="todo">If most of your work fits what Odoo already does, extending it is usually quicker and cheaper. A fully custom ERP makes sense when your process is unusual, or when Odoo would need so many changes that it stops saving time. On the first call we will tell you which fits.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="../../assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title" data-copy="todo">How much does a custom ERP cost, and how long does it take?</span>
+              <span class="tv-q__answer" data-copy="todo">Both depend on scope: the modules, the number of teams and roles, and the systems it has to connect to. After a free 30-minute call with a senior engineer, we share a clear estimate of cost and timeline.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="../../assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title" data-copy="todo">Can we start with one module and add more later?</span>
+              <span class="tv-q__answer" data-copy="todo">Yes. Most businesses start with the module that causes the most trouble today, such as orders or stock, put it to use, then add the next. Each module works on its own and shares the same data.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="../../assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title" data-copy="todo">Can it connect to the systems we already use?</span>
+              <span class="tv-q__answer" data-copy="todo">In most cases, yes. If your CRM, accounting, payment or shipping system has an API, your ERP can exchange data with it. We check each connection at the start, so you know early if one of them is a problem.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="../../assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title" data-copy="todo">How do you move our data from spreadsheets or an old system?</span>
+              <span class="tv-q__answer" data-copy="todo">We look at how your data is kept today, agree what to bring across and test the move on a copy first. The old system can keep running until you are happy with the new one.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="../../assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title" data-copy="todo">Where is it hosted, and who pays for it?</span>
+              <span class="tv-q__answer" data-copy="todo">We recommend a cloud account in your company&rsquo;s name, so you own the ERP and its data. You pay the hosting provider directly, and the cost depends on how many people use it.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="../../assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title" data-copy="todo">Is our data safe, and who owns the code?</span>
+              <span class="tv-q__answer" data-copy="todo">We sign an NDA on request before you share any detail, and we are ISO 27001 certified. When the project ends, the source code, design files and credentials are handed over to you, with full ownership.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="../../assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Closing CTA ================= -->
+    <section class="sa-hire ai-cta" id="start" aria-labelledby="dev-cta-title">
+      <div class="design-frame sa-hire__frame">
+      <div class="sa-hire__left">
+        <h2 class="sa-hire__title" id="dev-cta-title" data-copy="todo"><span>Ready to Build Your</span><br><span>Own</span> <em>ERP</em>?</h2>
+      </div>
+
+      <div class="sa-hire__right">
+        <p class="sa-hire__text" data-copy="todo">Walk us through how your orders, stock and accounts are handled today. The call is free, takes 30 minutes and is with a senior engineer.</p>
+        <a class="pill-btn ai-cta__btn" href="/contact/" data-talk aria-controls="talk-form">
+          <span class="pill-btn__label">Book a Call</span>
+          <span class="pill-btn__circle"><img src="../../assets/ai/arrow.svg" alt=""></span>
+        </a>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= Footer =================
+         #contact points here now the enquiry section is gone, the same way it
+         does on the home page — the "Let's Talk" links keep working. -->
+    <footer class="footer" id="contact">
+      <div class="footer__inner">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="logo" href="../../index.html">
+              <img class="logo__mark" src="../../assets/hk-logo.png" alt="HackerKernel">
+              <span class="logo__text"><span>Hacker</span><span>Kernel</span></span>
+            </a>
+            <p class="footer__tagline">Discover the power of our secure Services</p>
+          </div>
+
+          <div class="footer__cols">
+            <div class="footer__col">
+              <h4>About us</h4>
+              <ul>
+                <li><a href="../../index.html#services">Features</a></li>
+                <li><a href="/contact/">Let&rsquo;s Talk</a></li>
+              </ul>
+            </div>
+
+            <div class="footer__col footer__col--wide">
+              <h4>Services</h4>
+              <ul>
+                <li><a href="../../ai-solution.html">Ai Solutions</a></li>
+                <li><a href="../../salesforce.html">Salesforce</a></li>
+                <li><a href="../../staff-augmentation.html">Staff Augmentation</a></li>
+                <li><a href="/services/mobile-app-development/">Mobile Development</a></li>
+                <li><a href="/services/web-app-development/">Web Development</a></li>
+                <li><a href="/services/saas-development/">SaaS Development</a></li>
+              </ul>
+            </div>
+
+            <div class="footer__col">
+              <h4>Social</h4>
+              <ul>
+                <li><a href="https://www.instagram.com/hackerkernel" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://www.facebook.com/hackerkernel" target="_blank" rel="noopener">Facebook</a></li>
+                <li><a href="https://www.linkedin.com/company/hackerkernel" target="_blank" rel="noopener">Linkedin</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__bar">
+          <p>copyright 2026 Hackerkernel All Rights Reserved</p>
+          <p class="footer__cookies">This page uses cookies. See cookies details here
+            <img src="../../assets/footer-underline.svg" alt="">
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+  </div>
+
+  <!-- The ≤768px navigation — burger and drawer both — is one shared
+       component built into every page by menu.js. Loaded ahead of Script.js
+       so the menu still works if anything in that file fails. -->
+  <script src="../../menu.js"></script>
+  <script src="../../Script.js"></script>
+</body>
+</html>

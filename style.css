@@ -4597,7 +4597,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   left: 0;
   right: 0;
   top: 701px;
-  height: 369px;
+  height: 440px;
   /* overflow: hidden; */
 }
 
@@ -4634,13 +4634,13 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 .reviews__row--1 {
   left: -185px;
   top: 0;
-  animation: review-left 46s linear infinite;
+  animation: review-left 100s linear infinite;
 }
 
 .reviews__row--2 {
   left: -390px;
-  top: 198px;
-  animation: review-right 52s linear infinite;
+  top: 232px;
+  animation: review-right 115s linear infinite;
 }
 
 .reviews:hover .reviews__row { animation-play-state: paused; }
@@ -4670,8 +4670,8 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   gap: 16px;
   align-items: flex-start;
   justify-content: center;
-  width: 379px;
-  height: 171px;
+  width: 440px;
+  height: 208px;
   padding: 32px 24px;
   border-radius: 16px;
   background: #fff;
@@ -4759,7 +4759,7 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
 }
 
 .home .test-sec .review__head > img { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #ece8e8; }
-.home .test-sec .review__body { line-height: 1.32; }
+.home .test-sec .review__body { line-height: 1.35; }
 
 /* the looser line height needs the room back: 3 lines + the head fit the
    fixed 171px card at 24px of vertical padding, not the base 32px */
@@ -5334,19 +5334,21 @@ a.trust__item:focus-visible {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 8px;
-  height: 24px;
+  gap: 10px;
+  height: 34px;
 }
 
 .trust__brand svg {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
 }
 
+/* the platform names are what a visitor looks for first, so they lead the
+   item: larger than the score, each in its own brand colour */
 .trust__word {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: clamp(20px, 1.72vw, 26px);
+  font-weight: 800;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
@@ -5355,9 +5357,9 @@ a.trust__item:focus-visible {
 .trust__item--clutch .trust__word::after {
   content: '';
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-left: 2px;
+  width: 8px;
+  height: 8px;
+  margin-left: 3px;
   border-radius: 50%;
   background: var(--primary-color);
 }
@@ -5439,7 +5441,9 @@ a.trust__item:focus-visible {
   .trust__list > li:nth-child(n) .trust__item { padding-left: 18px; }
   .trust__list > li:nth-child(odd) .trust__item { padding-left: 0; }
   .trust__item { gap: 8px; padding: 2px 8px 2px 18px; }
-  .trust__word { font-size: 15px; }
+  .trust__word { font-size: 19px; }
+  .trust__brand { height: 28px; }
+  .trust__brand svg { width: 22px; height: 22px; }
   .trust__score { min-height: 28px; }
   .trust__score b { font-size: 26px; }
   .trust__score--text { font-size: 16px; }
@@ -5560,7 +5564,7 @@ a.review__src:focus-visible { color: #ed313a; }
 }
 
 .review__name {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.075;
   color: var(--text-color);
@@ -5573,7 +5577,7 @@ a.review__src:focus-visible { color: #ed313a; }
   -webkit-line-clamp: 2;
   line-clamp: 2;
   overflow: hidden;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 400;
   line-height: 1.2;
   color: var(--sub-text-color);
@@ -5586,15 +5590,15 @@ a.review__src:focus-visible { color: #ed313a; }
   line-clamp: 3;
   overflow: hidden;
   width: 100%;
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 400;
-  line-height: 1.075;
+  line-height: 1.35;
   color: var(--sub-text-color);
 }
 
 .review__mark {
   position: absolute;
-  left: 305px;
+  right: 24px;
   top: 28px;
   width: 40.96px;
   height: 40.96px;
@@ -16193,7 +16197,7 @@ body.is-apply-open {
     left: auto;
     right: auto;
     top: auto;
-    height: 372px;
+    height: 436px;
   }
 
   .home .reviews::before,
@@ -16218,14 +16222,14 @@ body.is-apply-open {
   .home .reviews__row--2,
   .csd-page .reviews__row--2,
   .tv-page .reviews__row--2,
-  .svc-page .reviews__row--2 { left: -170px; top: 192px; }
+  .svc-page .reviews__row--2 { left: -170px; top: 220px; }
 
   .home .review,
   .csd-page .review,
   .tv-page .review,
   .svc-page .review {
-    width: 300px;
-    height: 172px;
+    width: 320px;
+    height: 204px;
     padding: 20px 18px;
   }
 
@@ -16255,17 +16259,17 @@ body.is-apply-open {
   .home .review__role,
   .csd-page .review__role,
   .tv-page .review__role,
-  .svc-page .review__role { font-size: 11px; }
+  .svc-page .review__role { font-size: 12px; }
 
   .home .review__name,
   .csd-page .review__name,
   .tv-page .review__name,
-  .svc-page .review__name { font-size: 16px; }
+  .svc-page .review__name { font-size: 17px; }
 
   .home .review__body,
   .csd-page .review__body,
   .tv-page .review__body,
-  .svc-page .review__body { font-size: 13px; line-height: 1.25; }
+  .svc-page .review__body { font-size: 15.5px; line-height: 1.32; }
 
   .home .review__mark,
   .csd-page .review__mark,
@@ -26511,7 +26515,7 @@ html.hk-loading { scrollbar-gutter: stable; }
 .svc-reviews > .reviews {
   position: relative;
   top: auto;
-  height: 380px;
+  height: 448px;
   margin-top: clamp(44px, 5vw, 64px);
 }
 
