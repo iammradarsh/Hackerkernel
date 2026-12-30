@@ -1087,6 +1087,38 @@
   guardEnquiry(document.getElementById('ct-form'));
   guardEnquiry(document.querySelector('#talk-form form'));
 
+  /* ---------- Global Presence: each office card's live time and workday ----------
+     The clock is the office's local time; the bar fills across its working
+     day, 9:00 to 18:00 local, Monday to Friday, and reads "Closed" outside
+     it. Nothing here is a claim about the team: it is only the clock. */
+  var gpxCards = document.querySelectorAll('[data-gpx-tz]');
+  if (gpxCards.length && window.Intl && Intl.DateTimeFormat) {
+    var gpxTick = function () {
+      var now = new Date();
+      Array.prototype.forEach.call(gpxCards, function (card) {
+        var tz = card.getAttribute('data-gpx-tz');
+        try {
+          var parts = {};
+          new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true, weekday: 'short' })
+            .formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
+          var h24 = +new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }).format(now) % 24;
+          var mins = h24 * 60 + (+parts.minute);
+          var weekend = parts.weekday === 'Sat' || parts.weekday === 'Sun';
+          card.querySelector('.gpx-card__clock').textContent = parts.hour + ':' + parts.minute + ' ' + parts.dayPeriod;
+          var open = !weekend && mins >= 540 && mins < 1080;
+          var pct = open ? Math.round((mins - 540) / 540 * 100) : 0;
+          var fill = card.querySelector('.gpx-card__track i');
+          if (fill) fill.style.setProperty('--p', pct + '%');
+          var label = card.querySelector('.gpx-card__pct');
+          if (label) label.textContent = open ? pct + '%' : 'Closed';
+          card.classList.toggle('is-open', open);
+        } catch (err) { /* an unknown zone leaves the card as authored */ }
+      });
+    };
+    gpxTick();
+    window.setInterval(gpxTick, 30000);
+  }
+
   /* ---------- Chat Bot modal ----------
      Kept as reference for future use or other pages. */
   var chatbot = document.getElementById('chatbot');

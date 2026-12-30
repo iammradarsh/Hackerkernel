@@ -27665,3 +27665,267 @@ html.hk-loading { scrollbar-gutter: stable; }
   .ct-form__grid,
   .ct-form__check .lt-check__list { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* ===========================================================
+   Global Presence (.gpx): globe left, very large heading right
+   =========================================================== */
+/* After the client's reference: one hairline splits the globe from a
+   right-aligned heading; a second, in the right column only, sets the
+   office details and the logo under it. The marks, the route and the cards
+   sit on the globe by percentage, so they scale with it. */
+.gpx {
+  padding: clamp(48px, 6vw, 88px) var(--shell-gutter);
+  background: #fff;
+}
+
+.gpx__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  max-width: 1244px;
+  margin: 0 auto;
+}
+
+.gpx__stage {
+  padding: 8px clamp(16px, 3vw, 40px) 8px 0;
+  border-right: 1px solid #e3e3e3;
+}
+
+.gpx__globe {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.gpx__map { position: relative; aspect-ratio: 1; }
+
+.gpx__earth { display: block; width: 100%; height: 100%; }
+
+.gpx__arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gpx__arc {
+  fill: none;
+  stroke: #111;
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+}
+
+.gpx__mark {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: #111;
+}
+
+.gpx-card {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: max-content;
+  min-width: 196px;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(17, 17, 17, 0.06);
+}
+
+.gpx-card--in { width: clamp(210px, 44%, 270px); min-width: 0; padding: 12px 14px; }
+
+.gpx-card__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gpx-card__flag {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f1f1f1;
+  overflow: hidden;
+}
+
+.gpx-card__flag svg { width: 20px; height: 14px; border-radius: 1px; }
+
+.gpx-card__id { flex: 1; min-width: 0; }
+
+.gpx-card__name {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #111;
+}
+
+.gpx-card__meta {
+  margin-top: 2px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 400;
+  color: #2b2b2b;
+  white-space: nowrap;
+}
+
+.gpx-card__check {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-left: 14px;
+  fill: none;
+  stroke: #111;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the working day so far, as ticks: done in black, still to come in grey */
+.gpx-card__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.gpx-card__track {
+  position: relative;
+  flex: 1;
+  height: 18px;
+  background: repeating-linear-gradient(90deg, #d4d4d4 0 1.5px, transparent 1.5px 4px);
+}
+
+.gpx-card__track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p, 0%);
+  background: repeating-linear-gradient(90deg, #111 0 1.5px, transparent 1.5px 4px);
+  transition: width 0.6s ease;
+}
+
+.gpx-card__pct {
+  flex: none;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: #2b2b2b;
+}
+
+.gpx__side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.gpx__title {
+  flex: 1;
+  padding: 0 0 clamp(28px, 3vw, 44px) 24px;
+  font-size: clamp(44px, 21cqw, 112px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  text-align: right;
+  color: #111;
+}
+
+.gpx__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px 0 0 clamp(20px, 3vw, 40px);
+  border-top: 1px solid #e3e3e3;
+}
+
+.gpx__offices {
+  display: grid;
+  gap: 24px;
+  list-style: none;
+}
+
+/* wide screens: the two offices side by side, each in a short measure */
+@media (min-width: 1180px) {
+  .gpx__offices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+}
+
+.gpx__city { font-size: 14px; font-weight: 500; color: #111; }
+
+.gpx__addr {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.6;
+  color: #6b6b6b;
+}
+
+.gpx__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.gpx__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #111;
+  text-decoration: underline;
+  text-decoration-color: rgba(17, 17, 17, 0.22);
+  text-underline-offset: 3px;
+}
+
+.gpx__links a:hover { color: var(--primary-color); }
+.gpx__links svg { width: 13px; height: 13px; fill: #111; }
+
+.gpx__end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gpx__logo { flex: none; width: 28px; height: 28px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gpx-card__track i { transition: none; }
+}
+
+/* tablets: the heading goes on top, the globe below it */
+@media (max-width: 1024px) {
+  .gpx__frame { grid-template-columns: 1fr; }
+  .gpx__side { order: -1; }
+  .gpx__title { flex: none; padding: 0 0 28px; font-size: clamp(44px, 12cqw, 88px); text-align: left; }
+  .gpx__title br:first-child { display: none; }
+  .gpx__foot { padding: 24px 0 32px; border-bottom: 1px solid #e3e3e3; }
+  .gpx__offices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .gpx__stage { padding: 32px 0 0; border-right: 0; }
+}
+
+/* phones and small tablets: the cards leave the globe and follow it as a list */
+@media (max-width: 768px) {
+  .gpx-card,
+  .gpx-card--in { position: static; width: auto; margin-top: 10px; }
+}
+
+@media (max-width: 600px) {
+  .gpx { padding-inline: 16px; }
+  .gpx__offices { grid-template-columns: 1fr; }
+  .gpx__title { font-size: clamp(48px, 17cqw, 72px); }
+  .gpx__mark { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
+  .gpx__end { flex-wrap: wrap; }
+}
