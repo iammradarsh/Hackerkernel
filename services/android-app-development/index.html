@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="../../assets/hk-logo.png">
   <link rel="stylesheet" href="../../style.css">
 </head>
-<body class="cs-page svc-page">
+<body class="cs-page svc-page ai-page dev-page">
 
   <!-- Fixed side tab — the handle for the slide-in enquiry form -->
   <button class="talk-tab" type="button" id="talk-toggle" aria-expanded="false" aria-controls="talk-form"><span>Let's Talk Business</span></button>
@@ -105,13 +105,6 @@
     </form>
   </aside>
 
-  <dialog class="video-box" id="video-box" aria-label="HackerKernel: AI-Enabled Product Engineering Company">
-    <button class="video-box__close" type="button" aria-label="Close video">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <div class="video-box__frame"></div>
-    <a class="video-box__link" href="https://youtu.be/oE7-pJV3Xy8" target="_blank" rel="noopener">Watch on YouTube</a>
-  </dialog>
 
 <div class="page-shell">
   <div class="wrap">
@@ -206,312 +199,485 @@
     </header>
 
     <!-- ================= Hero =================
-         The service page hero (.svc-hero) with Sploot on two Android phones.
-         PLACEHOLDER COPY (data-copy="todo") until this page's doc arrives. -->
-    <section class="svc-hero" aria-labelledby="svc-hero-title">
-      <div class="svc-hero__inner">
-        <div class="svc-hero__copy">
-          <div class="sec-badge"><b>#</b>AndroidAppDevelopment</div>
-          <h1 class="svc-hero__title" id="svc-hero-title" data-copy="todo">Android apps built for <em>the phones people&nbsp;own</em></h1>
-          <p class="svc-hero__lede" data-copy="todo">Native Android apps in Kotlin, designed for small screens and large ones, built by one team and published on Google Play.</p>
+         The AI Solutions page's hero (.ai-hero) with a picture in the SaaS hero's style.
+         Sizes that differ are under .dev-page in style.css. PLACEHOLDER COPY
+         (data-copy="todo") until this page's doc arrives. -->
+    <section class="ai-hero ai-hero--long" aria-labelledby="dev-hero-title">
+      <div class="design-frame design-frame--fill">
 
-          <ul class="svc-hero__points">
-            <li data-copy="todo"><span aria-hidden="true"></span>Native Kotlin, or cross-platform when it fits better</li>
-            <li data-copy="todo"><span aria-hidden="true"></span>Tested on real devices, not only in a simulator</li>
-            <li data-copy="todo"><span aria-hidden="true"></span>Google Play listing, release and updates handled</li>
-          </ul>
+        <img class="ai-hero__photo" src="../../assets/dev/hero-android.png" alt="">
+        <div class="ai-hero__fade" aria-hidden="true"></div>
 
-          <div class="svc-hero__actions">
-            <a class="pill-btn svc-hero__btn" href="/contact/" data-talk aria-controls="talk-form">
-              <span class="pill-btn__label">Book a Free 30-Min Call</span>
-              <span class="pill-btn__circle"><img src="../../assets/arrow-btn.svg" alt=""></span>
-            </a>
-            <!-- the navbar "Book a Call" component (.nav-links__cta), so the
-                 secondary CTA hovers exactly like it -->
-            <a class="nav-links__cta svc-hero__link" href="#work">
-              <span class="nav-links__cta-row">
-                See our Android work
-                <span class="nav-links__cta-icon" aria-hidden="true">
-                  <img class="nav-links__cta-ring" src="../../assets/lt-cta-ring.svg" alt="">
-                  <i class="nav-links__cta-disc"></i>
-                  <img class="nav-links__cta-arrow" src="../../assets/lt-cta-arrow.svg" alt="">
-                </span>
-              </span>
-              <span class="nav-links__cta-line"></span>
-            </a>
+        <div class="ai-hero__grid" aria-hidden="true"><img src="../../assets/box-line.png" alt=""></div>
+
+        <div class="ai-hero__copy">
+          <p class="ai-hero__eyebrow">Android App Development</p>
+
+          <h1 class="ai-hero__title" id="dev-hero-title" data-copy="todo">Android apps built for<br><em>the phones people own</em></h1>
+
+          <p class="ai-hero__lede" data-copy="todo">Native Android apps in Kotlin, designed for small screens and large ones, built by one team and published on Google Play.</p>
+
+          <a class="pill-btn ai-hero__btn" href="/contact/" data-talk aria-controls="talk-form">
+            <span class="pill-btn__label">Book a Call</span>
+            <span class="pill-btn__circle"><img src="../../assets/ai/arrow.svg" alt=""></span>
+          </a>
+
+          <div class="ai-hero__cards">
+            <article class="gl-card">
+              <span class="gl-card__icon gl-card__icon--red"><img src="../../assets/dev/ic-phone-red.svg" alt=""></span>
+              <div class="gl-card__body">
+                <div class="gl-card__head">
+                  <p data-copy="todo">Built in Kotlin</p>
+                  <span class="gl-card__rule"></span>
+                </div>
+                <p class="gl-card__text" data-copy="todo">Native for phones and tablets, or cross-platform when it fits better.</p>
+              </div>
+            </article>
+
+            <article class="gl-card gl-card--blue">
+              <div class="gl-card__body">
+                <span class="gl-card__icon gl-card__icon--blue"><img src="../../assets/dev/ic-launch.svg" alt=""></span>
+                <div class="gl-card__head">
+                  <p data-copy="todo">On Google Play</p>
+                  <span class="gl-card__rule"></span>
+                </div>
+                <p class="gl-card__text" data-copy="todo">Tested on real devices, then listing, release and updates handled.</p>
+              </div>
+            </article>
           </div>
-          <!-- from the Homepage v4 copy doc: the line under the hero CTA -->
-          <p class="svc-hero__note">Talk to a senior engineer, not a salesperson. NDA on request.</p>
-
-          <!-- Stats: site-wide numbers; 100K+ is Sploot on Google Play, as on
-               the Mobile App Development page. -->
-          <dl class="svc-hero__stats">
-            <div><dt>11+</dt><dd>Years Engineering</dd></div>
-            <div><dt>200+</dt><dd>In-House Engineers</dd></div>
-            <div><dt>100K+</dt><dd>Sploot Downloads</dd></div>
-          </dl>
-        </div>
-
-        <!-- Sploot on two Android phones. DRAWN, not screenshots: the site has
-             none yet. The screens show only what the app is known to do. -->
-        <div class="svc-hero__visual ios-stage and-stage" aria-hidden="true">
-          <span class="svc-hero__glow"></span>
-          <div class="ios-phone and-phone--back">
-            <div class="ios-screen">
-              <span class="and-cam"></span>
-              <b class="ios-h">Order fresh food</b>
-              <span class="and-bowl"><svg class="is-line" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0zM9 7.5c0-1.5 1-1.5 1-3M14 7.5c0-1.5 1-1.5 1-3"/></svg></span>
-              <span class="and-lab">Dog size</span>
-              <span class="ios-days"><i>Small</i><i class="is-on">Medium</i><i>Large</i></span>
-              <span class="ios-btn">Add to order</span>
-            </div>
-          </div>
-          <div class="ios-phone and-phone--front">
-            <div class="ios-screen">
-              <span class="and-cam"></span>
-              <span class="and-bar"><b>Sploot</b><i><svg viewBox="0 0 24 24"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="6.8" rx="2" ry="2.7"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11.5c-3 0-5.5 2.8-5.5 5 0 1.6 1.2 2.5 2.7 2.5 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.5 0 2.7-.9 2.7-2.5 0-2.2-2.5-5-5.5-5z"/></svg></i></span>
-              <b class="ios-h">Good care, sorted for the week</b>
-              <span class="and-rows"><span class="and-row"><i><svg class="is-line" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3 20 16M8.2 15.7 20 8"/></svg></i>Book grooming</span><span class="and-row"><i><svg viewBox="0 0 24 24"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="6.8" rx="2" ry="2.7"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11.5c-3 0-5.5 2.8-5.5 5 0 1.6 1.2 2.5 2.7 2.5 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.5 0 2.7-.9 2.7-2.5 0-2.2-2.5-5-5.5-5z"/></svg></i>Schedule a walk</span><span class="and-row"><i><svg class="is-line" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0zM9 7.5c0-1.5 1-1.5 1-3M14 7.5c0-1.5 1-1.5 1-3"/></svg></i>Order fresh food</span><span class="and-row"><i><svg class="is-line" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM8.5 8a3.5 3.5 0 0 1 7 0"/></svg></i>Shop for supplies</span></span>
-              <span class="ios-home"></span>
-            </div>
-          </div>
-          <p class="ios-cap"><b>Sploot</b>Pet Care &middot; Android and iOS</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= What we build =================
-         The Mobile page's cards (.svc-build). Five have no page of their own,
-         so they are plain (.svc-bcard--plain), not links; the last goes to
-         the Mobile App Development page. PLACEHOLDER COPY (data-copy="todo"):
-         no past Android project is claimed here. -->
-    <section class="svc-build" id="what-we-build" aria-labelledby="svc-build-title">
-      <div class="svc-build__inner">
-        <div class="svc-build__head">
-          <div class="svc-build__intro">
-            <div class="sec-badge"><b>#</b>What&nbsp;We&nbsp;Build</div>
-            <h2 class="svc-build__title" id="svc-build-title" data-copy="todo">One app, <em>every Android&nbsp;screen.</em></h2>
-          </div>
-          <p class="svc-build__lede" data-copy="todo">Android runs on phones, tablets, foldables and the devices your staff carry. Tell us which ones matter to you, and we design and build for those first.</p>
-        </div>
-
-        <ul class="svc-build__grid">
-          <li>
-            <div class="svc-bcard svc-bcard--plain">
-              <span class="svc-bcard__num">01</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
-              <h3 class="svc-bcard__title">Android Phone Apps</h3>
-              <p class="svc-bcard__text" data-copy="todo">Native apps in Kotlin that stay clear and quick on a budget phone as well as on the newest one.</p>
-              <p class="svc-bcard__for"><span>Good for</span> <b data-copy="todo">A new product or customer app</b></p>
-            </div>
-          </li>
-          <li>
-            <div class="svc-bcard svc-bcard--plain">
-              <span class="svc-bcard__num">02</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.2"/><path d="M12 3.5v17M15.500 17.500h2"/></svg></span>
-              <h3 class="svc-bcard__title">Tablets and Foldables</h3>
-              <p class="svc-bcard__text" data-copy="todo">Layouts that use the extra room, and adjust when a phone is unfolded or turned on its side.</p>
-              <p class="svc-bcard__for"><span>Good for</span> <b data-copy="todo">Reading, booking and catalogue apps</b></p>
-            </div>
-          </li>
-          <li>
-            <div class="svc-bcard svc-bcard--plain">
-              <span class="svc-bcard__num">03</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h12.5l-2.5 4 2.5 4H5"/></svg></span>
-              <h3 class="svc-bcard__title">First Releases</h3>
-              <p class="svc-bcard__text" data-copy="todo">The few features that prove the idea, on Google Play and in real hands, before you pay for the rest.</p>
-              <p class="svc-bcard__for"><span>Good for</span> <b data-copy="todo">Founders testing an idea</b></p>
-            </div>
-          </li>
-          <li>
-            <div class="svc-bcard svc-bcard--plain">
-              <span class="svc-bcard__num">04</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.500M3.500 4.500v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2.500M20.500 19.500v-5h-5"/></svg></span>
-              <h3 class="svc-bcard__title">Rebuilds in Kotlin</h3>
-              <p class="svc-bcard__text" data-copy="todo">Older Java apps moved to Kotlin screen by screen, so the app stays live while the work goes on.</p>
-              <p class="svc-bcard__for"><span>Good for</span> <b data-copy="todo">Apps that are slow to change</b></p>
-            </div>
-          </li>
-          <li>
-            <div class="svc-bcard svc-bcard--plain">
-              <span class="svc-bcard__num">05</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M8 9v6M12 9v6M16 9v6"/></svg></span>
-              <h3 class="svc-bcard__title">Apps for Work Devices</h3>
-              <p class="svc-bcard__text" data-copy="todo">Apps for the handhelds, tablets and kiosks your staff use, with barcode scanning and offline use where the job needs it.</p>
-              <p class="svc-bcard__for"><span>Good for</span> <b data-copy="todo">Warehouses, shops and delivery teams</b></p>
-            </div>
-          </li>
-          <li>
-            <a class="svc-bcard" href="/services/mobile-app-development/">
-              <span class="svc-bcard__num">06</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="8" height="14" rx="1.8"/><rect x="13.5" y="5" width="8" height="14" rx="1.8"/><path d="M10.5 12h3"/></svg></span>
-              <h3 class="svc-bcard__title">Android and iPhone Together</h3>
-              <p class="svc-bcard__text" data-copy="todo">One Flutter or React Native codebase for both stores, when both have to launch at the same time.</p>
-              <span class="svc-bcard__more">Mobile App Development</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ================= Tech stack =================
-         The Mobile page's band (.svc-tech) with native first. Every tool
-         listed is one the site already names; Jetpack Compose and Android
-         Studio are left out until the team confirms them. Descriptions are
-         PLACEHOLDER COPY (data-copy="todo"). -->
-    <section class="svc-tech" id="tech-stack" aria-labelledby="svc-tech-title" data-nav-dark>
-      <div class="svc-tech__inner">
-        <div class="svc-tech__head">
-          <div class="sec-badge"><b>#</b>Tech&nbsp;Stack</div>
-          <h2 class="svc-tech__title" id="svc-tech-title" data-copy="todo">Kotlin first, <em>then what the app&nbsp;needs.</em></h2>
-          <p class="svc-tech__lede" data-copy="todo">Kotlin is where we start for an Android app. If you need an iPhone version as well, we compare the cost of one shared codebase with two native ones before you choose.</p>
-        </div>
-
-        <div class="svc-tech__grid">
-          <article class="svc-tgroup">
-            <p class="svc-tgroup__num">01</p>
-            <h3 class="svc-tgroup__title">Native Android</h3>
-            <p class="svc-tgroup__text" data-copy="todo">Kotlin for new work, Java for older apps.</p>
-            <ul class="svc-tgroup__chips">
-              <li><img src="../../assets/tech/kotlin.svg" alt="" width="20" height="20">Kotlin</li>
-              <li><img src="../../assets/sa/tk-java.svg" alt="" width="20" height="20">Java</li>
-              <li><img src="../../assets/sa/tk-android.svg" alt="" width="20" height="20">Android</li>
-            </ul>
-          </article>
-
-          <article class="svc-tgroup">
-            <p class="svc-tgroup__num">02</p>
-            <h3 class="svc-tgroup__title">Cross-Platform</h3>
-            <p class="svc-tgroup__text" data-copy="todo">When iPhone users matter as much.</p>
-            <ul class="svc-tgroup__chips">
-              <li><img src="../../assets/tech/flutter.svg" alt="" width="20" height="20">Flutter</li>
-              <li><img src="../../assets/tech/reactnative.svg" alt="" width="20" height="20">React Native</li>
-              <li><img src="../../assets/tech/typescript.svg" alt="" width="20" height="20">TypeScript</li>
-            </ul>
-          </article>
-
-          <article class="svc-tgroup">
-            <p class="svc-tgroup__num">03</p>
-            <h3 class="svc-tgroup__title">Backend</h3>
-            <p class="svc-tgroup__text" data-copy="todo">Accounts, data and the admin panel.</p>
-            <ul class="svc-tgroup__chips">
-              <li><img src="../../assets/tech/nodejs.svg" alt="" width="20" height="20">Node.js</li>
-              <li><img src="../../assets/tech/laravel.svg" alt="" width="20" height="20">Laravel</li>
-              <li><img src="../../assets/tech/python.svg" alt="" width="20" height="20">Python</li>
-              <li><img src="../../assets/tech/php.svg" alt="" width="20" height="20">PHP</li>
-              <li><img src="../../assets/tech/mongodb.svg" alt="" width="20" height="20">MongoDB</li>
-            </ul>
-          </article>
-
-          <article class="svc-tgroup">
-            <p class="svc-tgroup__num">04</p>
-            <h3 class="svc-tgroup__title">AI in Apps</h3>
-            <p class="svc-tgroup__text" data-copy="todo">Chat, search and suggestions.</p>
-            <ul class="svc-tgroup__chips">
-              <li><img src="../../assets/tech/openai.svg" alt="" width="20" height="20">OpenAI</li>
-              <li><img src="../../assets/sa/tk-claude.svg" alt="" width="20" height="20">Claude</li>
-              <li><svg class="svc-chip-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="svc-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset="1" stop-color="#9b72cb"/></linearGradient></defs><path fill="url(#svc-gem)" d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10z"/></svg>Gemini</li>
-            </ul>
-          </article>
         </div>
       </div>
     </section>
 
     <!-- ================= Our process =================
-         The Mobile page's timeline (.svc-proc) with the Google Play steps.
-         PLACEHOLDER COPY (data-copy="todo"): no durations are promised, and
-         Google's approval is not promised either. -->
-    <section class="svc-proc" id="process" aria-labelledby="svc-proc-title">
-      <div class="svc-proc__inner">
-        <div class="svc-proc__head">
-          <div class="sec-badge"><b>#</b>Our&nbsp;Process</div>
-          <h2 class="svc-proc__title" id="svc-proc-title" data-copy="todo">From a device list to <em>Google&nbsp;Play.</em></h2>
-          <p class="svc-proc__lede" data-copy="todo">Android runs on thousands of different phones. We agree which ones matter before design starts, then design, build and test for that list.</p>
+         AI Solutions' process carousel: Script.js drives it by #pl-track and
+         #pl-dots, so the ids must stay. PLACEHOLDER COPY: no durations are
+         promised. -->
+    <section class="sa-proc" id="process" aria-labelledby="dev-proc-title">
+      <div class="design-frame design-frame--fill">
+      <div class="sa-proc__head">
+        <div class="sa-proc__headcol">
+          <div class="sec-badge"><b>#</b>OurProcess</div>
+          <h2 class="sa-proc__title" id="dev-proc-title" data-copy="todo">From a device list <em>to Google Play.</em></h2>
+        </div>
+        <p class="sa-proc__lede" data-copy="todo">Android runs on thousands of different phones. We agree which ones matter before design starts, then design, build and test for that list.</p>
+      </div>
+
+      <div class="sa-proc__steps" id="process-steps">
+        <div class="pl-panel">
+          <div class="pl-viewport">
+            <div class="pl-track" id="pl-track">
+            <article class="pl-slide" data-node="1">
+              <p class="pl-slide__num">01.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Discover</h3>
+                <p class="pl-slide__text" data-copy="todo">We learn who will use the app, which phones they carry and what the first release must do.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Scope, roadmap and device list</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="2">
+              <p class="pl-slide__num">02.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Design</h3>
+                <p class="pl-slide__text" data-copy="todo">Screens for small and large phones, and for tablets if you need them, in a prototype you can tap through.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Clickable prototype</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="3">
+              <p class="pl-slide__num">03.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Build</h3>
+                <p class="pl-slide__text" data-copy="todo">The app and its backend in short sprints, with a test build on your Android phone after each one.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Regular test builds</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="4">
+              <p class="pl-slide__num">04.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Release</h3>
+                <p class="pl-slide__text" data-copy="todo">Testing on the phones we agreed, then the listing, Google&rsquo;s review and a rollout to a few users first.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Release build and store listing</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="5">
+              <p class="pl-slide__num">05.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Support</h3>
+                <p class="pl-slide__text" data-copy="todo">Crash fixes, new features and updates for each new Android version, guided by how people use the app.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Updates and new features</b></p>
+              </div>
+            </article>
+            </div>
+          </div>
+
+          <div class="pl-controls">
+            <div class="pl-arrows">
+              <button class="pl-arrow pl-arrow--prev" type="button" aria-label="Previous step"><img src="../../assets/sa/pl-arrow-a.svg" alt=""></button>
+              <button class="pl-arrow pl-arrow--next" type="button" aria-label="Next step"><img src="../../assets/sa/pl-arrow-b.svg" alt=""></button>
+            </div>
+            <div class="pl-dots" id="pl-dots"><i class="is-active"></i><i></i><i></i><i></i><i></i></div>
+          </div>
         </div>
 
-        <ol class="svc-proc__steps">
-          <li class="svc-step">
-            <span class="svc-step__dot" aria-hidden="true">01</span>
-            <h3 class="svc-step__title">Discover</h3>
-            <p class="svc-step__text" data-copy="todo">We learn who will use the app, which phones they carry and what the first release must do.</p>
-            <p class="svc-step__out"><span>You get</span> <b data-copy="todo">Scope, roadmap and device list</b></p>
-          </li>
-          <li class="svc-step">
-            <span class="svc-step__dot" aria-hidden="true">02</span>
-            <h3 class="svc-step__title">Design</h3>
-            <p class="svc-step__text" data-copy="todo">Screens for small and large phones, and for tablets if you need them, in a prototype you can tap through.</p>
-            <p class="svc-step__out"><span>You get</span> <b data-copy="todo">Clickable prototype</b></p>
-          </li>
-          <li class="svc-step">
-            <span class="svc-step__dot" aria-hidden="true">03</span>
-            <h3 class="svc-step__title">Build</h3>
-            <p class="svc-step__text" data-copy="todo">The app and its backend in short sprints, with a test build on your Android phone after each one.</p>
-            <p class="svc-step__out"><span>You get</span> <b data-copy="todo">Regular test builds</b></p>
-          </li>
-          <li class="svc-step">
-            <span class="svc-step__dot" aria-hidden="true">04</span>
-            <h3 class="svc-step__title">Release</h3>
-            <p class="svc-step__text" data-copy="todo">Testing on the phones we agreed, then the listing, Google&rsquo;s review and a rollout to a few users first.</p>
-            <p class="svc-step__out"><span>You get</span> <b data-copy="todo">Release build and store listing</b></p>
-          </li>
-          <li class="svc-step">
-            <span class="svc-step__dot" aria-hidden="true">05</span>
-            <h3 class="svc-step__title">Support</h3>
-            <p class="svc-step__text" data-copy="todo">Crash fixes, new features and updates for each new Android version, guided by how people use the app.</p>
-            <p class="svc-step__out"><span>You get</span> <b data-copy="todo">Updates and new features</b></p>
-          </li>
-        </ol>
+        <div class="pl-diagram">
+          <div class="pl-col pl-col--left">
+            <div class="pl-node" data-node="1"><span class="pl-pill">1. Discover</span><span class="pl-line"></span></div>
+            <div class="pl-node" data-node="3"><span class="pl-pill">3. Build</span><span class="pl-line"></span></div>
+            <div class="pl-node" data-node="5"><span class="pl-pill">5. Support</span><span class="pl-line"></span></div>
+          </div>
+          <div class="pl-col pl-col--right">
+            <div class="pl-node" data-node="2"><span class="pl-line"></span><span class="pl-pill">2. Design</span></div>
+            <div class="pl-node" data-node="4"><span class="pl-line"></span><span class="pl-pill">4. Release</span></div>
+          </div>
+
+          <div class="pl-stack">
+            <svg viewBox="0 0 190 258.226" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g class="pl-layer" data-layer="5">
+                <path class="face-top" d="M94.9703 154.243L0 182.059L94.9703 210.771L189.941 182.059L94.9703 154.243Z"/>
+                <path class="face-a" d="M189.941 182.059L94.9703 210.771V219.666L189.941 188.775V182.059Z"/>
+                <path class="face-b" d="M94.9703 210.771L0 182.059V188.327L94.9703 219.666V210.771Z"/>
+              </g>
+              <g class="pl-layer" data-layer="4">
+                <path class="face-top" d="M94.9703 115.682L0 143.499L94.9703 172.21L189.941 143.499L94.9703 115.682Z"/>
+                <path class="face-a" d="M189.941 143.499L94.9703 172.21V181.105L189.941 150.214V143.499Z"/>
+                <path class="face-b" d="M94.9703 172.21L0 143.499V149.766L94.9703 181.105V172.21Z"/>
+              </g>
+              <g class="pl-layer" data-layer="3">
+                <path class="face-top" d="M94.9703 77.1216L0 104.938L94.9703 133.649L189.941 104.938L94.9703 77.1216Z"/>
+                <path class="face-a" d="M189.941 104.938L94.9703 133.649V142.544L189.941 111.653V104.938Z"/>
+                <path class="face-b" d="M94.9703 133.649L0 104.938V111.205L94.9703 142.544V133.649Z"/>
+              </g>
+              <g class="pl-layer" data-layer="2">
+                <path class="face-top" d="M94.9703 38.5608L0 66.3769L94.9703 95.0884L189.941 66.3769L94.9703 38.5608Z"/>
+                <path class="face-a" d="M189.941 66.3769L94.9703 95.0884V103.983L189.941 73.0923V66.3769Z"/>
+                <path class="face-b" d="M94.9703 95.0884L0 66.3769V72.6446L94.9703 103.983V95.0884Z"/>
+              </g>
+              <g class="pl-layer" data-layer="1">
+                <path class="face-a" d="M189.941 27.8162L94.9703 56.5277V65.4224L189.941 34.5315V27.8162Z"/>
+                <path class="face-b" d="M94.9703 56.5277L0 27.8161V34.0839L94.9703 65.4224V56.5277Z"/>
+                <path class="face-top" d="M94.9703 0L0 27.8161L94.9703 56.5277L189.941 27.8162L94.9703 0Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
 
-    <!-- ================= Android work =================
-         One project: Sploot, the only one the site confirms is on Google
-         Play. The first tile is its Google Play figure, 100K+ downloads.
-         The tiles are drawn, not screenshots; swap in real ones when they
-         come. PLACEHOLDER COPY is marked data-copy="todo". -->
-    <section class="proj-sec svc-work svc-work--one" id="work" aria-labelledby="svc-work-title">
-      <div class="proj-sec__head svc-work__head">
-        <div class="sec-head__top">
-          <div class="sec-badge"><b>#</b>Android&nbsp;Work</div>
-          <h2 class="sec-title proj-sec__title" id="svc-work-title" data-copy="todo">An Android app <em>people&nbsp;downloaded.</em></h2>
+    <!-- ================= Technologies =================
+         Every tool here is one the site already names; payment, database and
+         hosting tools are added once the team names them. -->
+    <section class="sa-tech ai-tech" id="tech-stack" aria-labelledby="dev-tech-title">
+      <div class="design-frame design-frame--fill">
+      <div class="sa-tech__head">
+        <div class="sa-tech__headcol">
+          <div class="sec-badge"><b>#</b>Technology</div>
+          <h2 class="sa-tech__title" id="dev-tech-title">Technologies <em>We Use</em></h2>
         </div>
-        <a class="pill-btn svc-work__all" href="../../case-study.html">
-          <span class="pill-btn__label">View All Case Studies</span>
-          <span class="pill-btn__circle"><img src="../../assets/arrow-btn.svg" alt=""></span>
-        </a>
+        <p class="sa-tech__lede" data-copy="todo">Kotlin is where we start for an Android app. If you need iPhone as well, we compare one shared codebase with two native ones first.</p>
       </div>
 
-      <div class="proj-stack">
-        <article class="proj-card" id="sploot" data-tags="mobile" style="--i: 0; --card: #c25a16; --card-deep: #2b1205; --card-tint: #ffcf9e; --card-bg: none" aria-label="Sploot">
-          <div class="proj-card__inner">
-            <div class="proj-card__top">
-              <h3 class="proj-card__title">Sploot. <span data-copy="todo">All-in-One Pet Care App.</span></h3>
-              <div class="proj-card__meta" aria-hidden="true"><span class="proj-card__logo"><span class="proj-card__logo-name">Sploot</span></span></div>
+      <div class="sa-skills">
+        <div class="sa-orbit" aria-hidden="true">
+        <img class="mirror" src="../../assets/sa/or-v28.svg" alt="" style="left:421px;top:215px;width:118px;height:167px">
+        <img class="mirror" src="../../assets/sa/or-v29.svg" alt="" style="left:483px;top:215px;width:66px;height:173px">
+        <img class="mirror" src="../../assets/sa/or-v30.svg" alt="" style="left:532px;top:216px;width:21px;height:175px">
+        <img src="../../assets/sa/or-v27.svg" alt="" style="left:554.25px;top:216px;width:35px;height:165px">
+        <img src="../../assets/sa/or-v26.svg" alt="" style="left:570.25px;top:217px;width:71px;height:152px">
+        <img src="../../assets/sa/or-v25.svg" alt="" style="left:580px;top:216px;width:122px;height:148px">
+        <img src="../../assets/sa/or-e6.svg" alt="" style="left:299px;top:307px;width:542px;height:330px">
+        <img src="../../assets/sa/or-e21.svg" alt="" style="left:118px;top:340px;width:881px;height:269px">
+        <img src="../../assets/sa/or-e22.svg" alt="" style="left:181px;top:340px;width:764px;height:269px">
+        <img src="../../assets/sa/or-e23.svg" alt="" style="left:226px;top:340px;width:695px;height:269px">
+        <img src="../../assets/sa/or-g1907.svg" alt="" style="left:410px;top:268px;width:306px;height:275px">
+        <img src="../../assets/sa/or-e20.svg" alt="" style="left:468px;top:331px;width:180px;height:180px">
+        <img src="../../assets/ai/or-chip.svg" alt="" style="left:507px;top:370px;width:102px;height:102px">
+        <img src="../../assets/sa/or-l8.svg" alt="" style="inset:57.93% 71.64% 39.76% 26.94%">
+        <img src="../../assets/sa/or-l6.svg" alt="" style="inset:60.62% 24.97% 37.57% 73.06%">
+        <img src="../../assets/sa/or-l2.svg" alt="" style="inset:61.07% 21.38% 36.58% 77.3%">
+        <img src="../../assets/sa/or-l9.svg" alt="" style="inset:63.47% 80.69% 34.18% 18.02%">
+        <img src="../../assets/sa/or-l1.svg" alt="" style="inset:65.67% 13.07% 31.05% 84.89%">
+        <img src="../../assets/sa/or-l11.svg" alt="" style="inset:72.21% 78.62% 24.96% 19.79%">
+        <img src="../../assets/sa/or-l3.svg" alt="" style="inset:73.94% 9.89% 22.61% 88.43%">
+        <img src="../../assets/sa/or-l5.svg" alt="" style="inset:77.02% 16.43% 20.55% 82.24%">
+        <img src="../../assets/sa/or-l7.svg" alt="" style="inset:80.22% 85.25% 16.59% 13.34%">
+        <img src="../../assets/sa/or-l10.svg" alt="" style="inset:84.46% 76.97% 12.61% 21.02%">
+        <img src="../../assets/sa/or-l4.svg" alt="" style="inset:87.17% 20.76% 9.81% 78.09%">
+        </div>
+
+        <div class="sa-skills__cards">
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">Native Android</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="Kotlin"><img src="../../assets/sa/tk-kotlin.svg" alt="Kotlin" loading="lazy" style="width:25px;height:25px"></span>
+              <span class="tk-chip" title="Java"><img src="../../assets/sa/tk-java.svg" alt="Java" loading="lazy" style="width:25px;height:25px"></span>
+              <span class="tk-chip" title="Android"><img src="../../assets/sa/tk-android.svg" alt="Android" loading="lazy" style="width:25px;height:25px"></span>
             </div>
-            <p class="proj-card__desc" data-copy="todo">Dog owners use Sploot to book grooming and walks, and to order fresh food and supplies. It is on Google Play, and on iPhone&nbsp;too.</p>
-            <ul class="proj-card__chips" aria-label="Tech and sector"><li>Mobile App</li><li>Pet Care</li><li>Android &amp; iOS</li></ul>
+          </div>
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">Cross-Platform</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="Flutter"><img src="../../assets/sa/tk-flutter.svg" alt="Flutter" loading="lazy" style="width:25px;height:25px"></span>
+              <span class="tk-chip" title="React Native"><img src="../../assets/sa/tk-rn.svg" alt="React Native" loading="lazy" style="width:25px;height:25px"></span>
+              <span class="tk-chip" title="TypeScript"><img src="../../assets/tech/typescript.svg" alt="TypeScript" loading="lazy" style="width:22px;height:22px"></span>
+            </div>
+          </div>
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">Backend</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="Node.js"><img class="blend" src="../../assets/sa/tk-node.png" alt="Node.js" loading="lazy" style="width:32px;height:21px"></span>
+              <span class="tk-chip" title="Laravel"><img src="../../assets/tech/laravel.svg" alt="Laravel" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="Python"><img src="../../assets/sa/tk-python.svg" alt="Python" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="PHP"><img src="../../assets/sa/tk-php.svg" alt="PHP" loading="lazy" style="width:25px;height:25px"></span>
+              <span class="tk-chip" title="MongoDB"><img src="../../assets/tech/mongodb.svg" alt="MongoDB" loading="lazy" style="width:25px;height:25px"></span>
+            </div>
+          </div>
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">AI in Apps</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="OpenAI"><img src="../../assets/sa/tk-openai.svg" alt="OpenAI" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="Claude"><img src="../../assets/sa/tk-claude.svg" alt="Claude" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="Gemini"><img src="../../assets/sa/tk-gemini.svg" alt="Gemini" loading="lazy" style="width:30px;height:11px"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
 
-            <div class="proj-card__bottom">
-              <div class="proj-card__aside">
-                <p class="proj-card__label">What we built</p>
-                <ul class="proj-card__facts" data-copy="todo">
-                  <li>Android and iOS apps</li>
-                  <li>Grooming and walk bookings</li>
-                  <li>Food and supplies shop</li>
-                </ul>
-              </div>
+    <!-- ================= What we build =================
+         AI Solutions' accordion (Script.js finds it by #teams-list). The rows
+         are buttons, so links to other service pages sit in the lede. -->
+    <section class="sa-teams" id="what-we-build" aria-labelledby="dev-build-title">
+      <div class="design-frame design-frame--fill">
+      <div class="sa-teams__head">
+        <div class="sa-teams__headcol">
+          <div class="sec-badge"><b>#</b>WhatWeBuild</div>
+          <h2 class="sa-teams__title" id="dev-build-title" data-copy="todo">Android Apps <em>We Build</em></h2>
+        </div>
+        <p class="sa-teams__lede" data-copy="todo">Phones, tablets, foldables and the devices your staff carry. See also <a href="/services/ios-app-development/">iOS App Development</a> and <a href="/services/mobile-app-development/">Mobile App Development</a>.</p>
+      </div>
 
-              <div class="proj-card__gallery">
-                <div class="svc-care">
+      <div class="sa-teams__list" id="teams-list">
+        <button class="tm is-open" type="button" aria-expanded="true">
+          <span class="tm__title">Android Phone Apps</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Native apps in Kotlin that stay clear and quick on a budget phone as well as on the newest one.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">Tablets and Foldables</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.2"/><path d="M12 3.5v17M15.500 17.500h2"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Layouts that use the extra room, and adjust when a phone is unfolded or turned on its side.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">First Releases</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h12.5l-2.5 4 2.5 4H5"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">The few features that prove the idea, on Google Play and in real hands, before you pay for the rest.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">Rebuilds in Kotlin</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.500M3.500 4.500v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2.500M20.500 19.500v-5h-5"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Older Java apps moved to Kotlin screen by screen, so the app stays live while the work goes on.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">Apps for Work Devices</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M8 9v6M12 9v6M16 9v6"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Apps for the handhelds, tablets and kiosks your staff use, with barcode scanning and offline use where the job needs it.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">Android and iPhone Together</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="8" height="14" rx="1.8"/><rect x="13.5" y="5" width="8" height="14" rx="1.8"/><path d="M10.5 12h3"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">One Flutter or React Native codebase for both stores, when both have to launch at the same time.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= Where you start ================= -->
+    <section class="ai-auto" id="start-from" aria-labelledby="dev-start-title">
+      <div class="design-frame design-frame--fill">
+      <div class="ai-auto__head">
+        <div class="ai-auto__headcol">
+          <div class="sec-badge"><b>#</b>StartingPoint</div>
+          <h2 class="ai-auto__title" id="dev-start-title" data-copy="todo">Start From Where<br>You Are Today</h2>
+        </div>
+        <p class="ai-auto__lede" data-copy="todo">Tell us who will use the app and which devices they carry. That is enough to begin.</p>
+      </div>
+
+      <div class="ai-auto__cards">
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">01</p>
+          <h3 class="au-card__title" data-copy="todo">A New Idea</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">The few features that prove it, on Google Play and in real hands.</p>
+        </article>
+
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">02</p>
+          <h3 class="au-card__title" data-copy="todo">An Old Java App</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">Moved to Kotlin screen by screen, while the app stays live.</p>
+        </article>
+
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">03</p>
+          <h3 class="au-card__title" data-copy="todo">Staff Devices</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">An app for the handhelds, tablets or kiosks your team uses.</p>
+        </article>
+
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">04</p>
+          <h3 class="au-card__title" data-copy="todo">An iPhone App</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">An Android version for the users you do not reach yet.</p>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= Case files =================
+         Real projects from the Case Studies page. -->
+    <section class="ai-cases" id="work" aria-labelledby="dev-work-title">
+      <div class="design-frame ai-cases__frame">
+      <div class="ai-cases__head">
+        <div class="sec-badge sec-badge--white"><b>#</b>Case&nbsp;<b>Files</b></div>
+        <h2 class="ai-cases__title" id="dev-work-title"><span>Real problems.</span><span>Real solutions.</span></h2>
+      </div>
+
+      <div class="ai-cases__grid">
+        <!-- Sploot has no case study page or screenshots yet: a drawn card -->
+        <article class="cf-card cf-card--wide" id="sploot" style="--card: #c25a16; --card-deep: #2b1205; --card-tint: #ffcf9e">
+          <div class="cf-card__media">
+            <div class="svc-care">
                   <span class="proj-card__tile svc-tile svc-tile--stat"><b>100K+</b><span>downloads on Google&nbsp;Play</span></span>
                   <span class="proj-card__tile svc-tile svc-tile--care"><svg class="is-line" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3 20 16M8.2 15.7 20 8"/></svg><b data-copy="todo">Book grooming</b></span>
                   <span class="proj-card__tile svc-tile svc-tile--care"><svg viewBox="0 0 24 24"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="6.8" rx="2" ry="2.7"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11.5c-3 0-5.5 2.8-5.5 5 0 1.6 1.2 2.5 2.7 2.5 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.5 0 2.7-.9 2.7-2.5 0-2.2-2.5-5-5.5-5z"/></svg><b data-copy="todo">Schedule dog walks</b></span>
                   <span class="proj-card__tile svc-tile svc-tile--care"><svg class="is-line" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0zM9 7.5c0-1.5 1-1.5 1-3M14 7.5c0-1.5 1-1.5 1-3"/></svg><b data-copy="todo">Order fresh food</b></span>
                 </div>
-              </div>
-            </div>
+          </div>
+          <div class="cf-card__body">
+            <h3 class="cf-card__title">Sploot</h3>
+            <p class="cf-card__text" data-copy="todo">A pet care app for dog owners, on iPhone and Android. They book grooming, schedule walks, order fresh food and shop for supplies in one place.</p>
+            <div class="cf-card__tags"><span>Mobile App</span><span>Pet Care</span><span>iOS &amp; Android</span></div>
           </div>
         </article>
+      </div>
+
+      <a class="pill-btn ai-cases__more" href="../../case-study.html">
+        <span class="pill-btn__label">See All</span>
+        <span class="pill-btn__circle"><img src="../../assets/ai/arrow.svg" alt=""></span>
+      </a>
+      </div>
+    </section>
+
+    <!-- ================= Benefits ================= -->
+    <section class="sa-ben ai-ben" id="benefits" aria-labelledby="dev-ben-title" data-nav-dark>
+      <div class="design-frame design-frame--fill">
+      <img class="sa-ben__art ai-ben__art" src="../../assets/ai/bn-art.svg" alt="">
+
+      <div class="sa-ben__inner">
+        <div class="sa-ben__head">
+          <div class="sa-ben__headcol">
+            <div class="sec-badge"><b>#</b>Benefits</div>
+            <h2 class="sa-ben__title" id="dev-ben-title" data-copy="todo">Benefits of Building<br>Your Android App With Us<br><b>(</b> <i>Ownership</i> <b>)</b></h2>
+          </div>
+        </div>
+
+        <div class="wp" id="benefits-card">
+          <div class="wp__bg" aria-hidden="true">
+            <img class="is-active" src="../../assets/sa/bn-2.png" alt="" data-bg="0">
+            <img src="../../assets/ai/bn-ai-3.jpg" alt="" data-bg="1">
+            <img src="../../assets/ind/ben-tech.jpg" alt="" data-bg="2">
+          </div>
+
+          <div class="wp__cols">
+            <button class="wp-col is-active" type="button" data-benefit="0">
+              <span class="wp-col__body">
+                <span class="wp-col__num">01.</span>
+                <span class="wp-col__title" data-copy="todo">Tested on Your List</span>
+                <span class="wp-col__text" data-copy="todo">We agree on the phones, screen sizes and oldest Android version that cover your users, and test on those.</span>
+              </span>
+            </button>
+            <button class="wp-col" type="button" data-benefit="1">
+              <span class="wp-col__body">
+                <span class="wp-col__num">02.</span>
+                <span class="wp-col__title" data-copy="todo">Your Own Store Account</span>
+                <span class="wp-col__text" data-copy="todo">We recommend publishing under your company&rsquo;s account, so the app, its reviews and its sales stay with you.</span>
+              </span>
+            </button>
+            <button class="wp-col" type="button" data-benefit="2">
+              <span class="wp-col__body">
+                <span class="wp-col__num">03.</span>
+                <span class="wp-col__title" data-copy="todo">You Own the Result</span>
+                <span class="wp-col__text" data-copy="todo">Source code, design files and credentials are handed over to you at the end, with full ownership.</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="wp__arrows">
+            <button class="wp__arrow wp__arrow--prev" type="button" aria-label="Previous benefit"><img src="../../assets/sa/bn-arrow-a.svg" alt=""></button>
+            <button class="wp__arrow wp__arrow--next" type="button" aria-label="Next benefit"><img src="../../assets/sa/bn-arrow-b.svg" alt=""></button>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -762,30 +928,20 @@
       </div>
     </section>
 
-    <!-- ================= Closing CTA =================
-         The Mobile page's card (.svc-cta) with Android copy. The button opens the
-         enquiry form (data-talk). PLACEHOLDER COPY (data-copy="todo"): the
-         points repeat what the FAQ says, nothing new is promised. -->
-    <section class="svc-cta" id="start" aria-labelledby="svc-cta-title">
-      <div class="svc-cta__card" data-nav-dark>
-        <div class="svc-cta__copy">
-          <h2 class="svc-cta__title" id="svc-cta-title" data-copy="todo">Tell us who <em>your app is&nbsp;for.</em></h2>
-          <p class="svc-cta__lede" data-copy="todo">Who will use it and what they need to do is enough to start. The call is free, takes 30 minutes and is with a senior engineer, not a salesperson.</p>
-          <a class="pill-btn svc-cta__btn" href="/contact/" data-talk aria-controls="talk-form">
-            <span class="pill-btn__label">Book a Free 30-Min Call</span>
-            <span class="pill-btn__circle"><img src="../../assets/arrow-btn.svg" alt=""></span>
-          </a>
-          <p class="svc-cta__mail">Prefer to write? <a href="mailto:hello@hackerkernel.com">hello@hackerkernel.com</a></p>
-        </div>
+    <!-- ================= Closing CTA ================= -->
+    <section class="sa-hire ai-cta" id="start" aria-labelledby="dev-cta-title">
+      <div class="design-frame sa-hire__frame">
+      <div class="sa-hire__left">
+        <h2 class="sa-hire__title" id="dev-cta-title" data-copy="todo"><span>Ready to Build Your</span><br><em>Android App</em>?</h2>
+      </div>
 
-        <div class="svc-cta__gets">
-          <h3 class="svc-cta__label" data-copy="todo">What you get from the call</h3>
-          <ul class="svc-cta__list">
-            <li><b data-copy="todo">Kotlin or cross-platform</b><span data-copy="todo">Which one suits your app, and why.</span></li>
-            <li><b data-copy="todo">Which phones to support</b><span data-copy="todo">Where to draw the line for your users.</span></li>
-            <li><b data-copy="todo">A clear estimate afterwards</b><span data-copy="todo">Cost and timeline, based on your scope.</span></li>
-          </ul>
-        </div>
+      <div class="sa-hire__right">
+        <p class="sa-hire__text" data-copy="todo">Tell us who will use it and what they need to do. The call is free, takes 30 minutes and is with a senior engineer.</p>
+        <a class="pill-btn ai-cta__btn" href="/contact/" data-talk aria-controls="talk-form">
+          <span class="pill-btn__label">Book a Call</span>
+          <span class="pill-btn__circle"><img src="../../assets/ai/arrow.svg" alt=""></span>
+        </a>
+      </div>
       </div>
     </section>
 

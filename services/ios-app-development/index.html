@@ -15,7 +15,7 @@
   <link rel="icon" type="image/png" href="../../assets/hk-logo.png">
   <link rel="stylesheet" href="../../style.css">
 </head>
-<body class="cs-page svc-page">
+<body class="cs-page svc-page ai-page dev-page">
 
   <!-- Fixed side tab — the handle for the slide-in enquiry form -->
   <button class="talk-tab" type="button" id="talk-toggle" aria-expanded="false" aria-controls="talk-form"><span>Let's Talk Business</span></button>
@@ -105,13 +105,6 @@
     </form>
   </aside>
 
-  <dialog class="video-box" id="video-box" aria-label="HackerKernel: AI-Enabled Product Engineering Company">
-    <button class="video-box__close" type="button" aria-label="Close video">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <div class="video-box__frame"></div>
-    <a class="video-box__link" href="https://youtu.be/oE7-pJV3Xy8" target="_blank" rel="noopener">Watch on YouTube</a>
-  </dialog>
 
 <div class="page-shell">
   <div class="wrap">
@@ -206,316 +199,484 @@
     </header>
 
     <!-- ================= Hero =================
-         The service page hero (.svc-hero, see mobile-app-development) with
-         its own picture. PLACEHOLDER COPY (data-copy="todo") until this
-         page's doc arrives. -->
-    <section class="svc-hero" aria-labelledby="svc-hero-title">
-      <div class="svc-hero__inner">
-        <div class="svc-hero__copy">
-          <div class="sec-badge"><b>#</b>iOSAppDevelopment</div>
-          <h1 class="svc-hero__title" id="svc-hero-title" data-copy="todo">iOS apps that feel <em>at&nbsp;home on iPhone</em></h1>
-          <p class="svc-hero__lede" data-copy="todo">Native iPhone and iPad apps in Swift, designed to Apple&rsquo;s guidelines, built by one team and taken through App Store review.</p>
+         The AI Solutions page's hero (.ai-hero) with a picture in the SaaS hero's style.
+         Sizes that differ are under .dev-page in style.css. PLACEHOLDER COPY
+         (data-copy="todo") until this page's doc arrives. -->
+    <section class="ai-hero ai-hero--long" aria-labelledby="dev-hero-title">
+      <div class="design-frame design-frame--fill">
 
-          <ul class="svc-hero__points">
-            <li data-copy="todo"><span aria-hidden="true"></span>Native Swift, or cross-platform when it fits better</li>
-            <li data-copy="todo"><span aria-hidden="true"></span>App Store listing, testing and review handled</li>
-            <li data-copy="todo"><span aria-hidden="true"></span>iOS updates and new features after launch</li>
-          </ul>
+        <img class="ai-hero__photo" src="../../assets/dev/hero-ios.png" alt="">
+        <div class="ai-hero__fade" aria-hidden="true"></div>
 
-          <div class="svc-hero__actions">
-            <a class="pill-btn svc-hero__btn" href="/contact/" data-talk aria-controls="talk-form">
-              <span class="pill-btn__label">Book a Free 30-Min Call</span>
-              <span class="pill-btn__circle"><img src="../../assets/arrow-btn.svg" alt=""></span>
-            </a>
-            <!-- the navbar "Book a Call" component (.nav-links__cta), so the
-                 secondary CTA hovers exactly like it -->
-            <a class="nav-links__cta svc-hero__link" href="#work">
-              <span class="nav-links__cta-row">
-                See our iOS work
-                <span class="nav-links__cta-icon" aria-hidden="true">
-                  <img class="nav-links__cta-ring" src="../../assets/lt-cta-ring.svg" alt="">
-                  <i class="nav-links__cta-disc"></i>
-                  <img class="nav-links__cta-arrow" src="../../assets/lt-cta-arrow.svg" alt="">
-                </span>
-              </span>
-              <span class="nav-links__cta-line"></span>
-            </a>
+        <div class="ai-hero__grid" aria-hidden="true"><img src="../../assets/box-line.png" alt=""></div>
+
+        <div class="ai-hero__copy">
+          <p class="ai-hero__eyebrow">iOS App Development</p>
+
+          <h1 class="ai-hero__title" id="dev-hero-title" data-copy="todo">iOS apps that feel<br><em>at home on iPhone</em></h1>
+
+          <p class="ai-hero__lede" data-copy="todo">Native iPhone and iPad apps in Swift, designed to Apple&rsquo;s guidelines, built by one team and taken through App Store review.</p>
+
+          <a class="pill-btn ai-hero__btn" href="/contact/" data-talk aria-controls="talk-form">
+            <span class="pill-btn__label">Book a Call</span>
+            <span class="pill-btn__circle"><img src="../../assets/ai/arrow.svg" alt=""></span>
+          </a>
+
+          <div class="ai-hero__cards">
+            <article class="gl-card">
+              <span class="gl-card__icon gl-card__icon--red"><img src="../../assets/dev/ic-phone-red.svg" alt=""></span>
+              <div class="gl-card__body">
+                <div class="gl-card__head">
+                  <p data-copy="todo">Built in Swift</p>
+                  <span class="gl-card__rule"></span>
+                </div>
+                <p class="gl-card__text" data-copy="todo">Native for iPhone and iPad, or cross-platform when it fits better.</p>
+              </div>
+            </article>
+
+            <article class="gl-card gl-card--blue">
+              <div class="gl-card__body">
+                <span class="gl-card__icon gl-card__icon--blue"><img src="../../assets/dev/ic-launch.svg" alt=""></span>
+                <div class="gl-card__head">
+                  <p data-copy="todo">App Store Ready</p>
+                  <span class="gl-card__rule"></span>
+                </div>
+                <p class="gl-card__text" data-copy="todo">Listing, testing and review handled, then updates after launch.</p>
+              </div>
+            </article>
           </div>
-          <!-- from the Homepage v4 copy doc: the line under the hero CTA -->
-          <p class="svc-hero__note">Talk to a senior engineer, not a salesperson. NDA on request.</p>
-
-          <!-- Stats: site-wide numbers. The 100K+ downloads on the Mobile page
-               are Google Play alone, so they must not be used here; 4.6 is
-               the Clutch rating from the reviews section. -->
-          <dl class="svc-hero__stats">
-            <div><dt>11+</dt><dd>Years Engineering</dd></div>
-            <div><dt>200+</dt><dd>In-House Engineers</dd></div>
-            <div><dt>4.6</dt><dd>Rating on Clutch</dd></div>
-          </dl>
-        </div>
-
-        <!-- Sploot on two iPhones. DRAWN, not screenshots: the site has none
-             yet. The screens show only what the app is known to do (grooming,
-             walks, fresh food, supplies). Swap in real ones when they come. -->
-        <div class="svc-hero__visual ios-stage" aria-hidden="true">
-          <span class="svc-hero__glow"></span>
-          <div class="ios-phone ios-phone--back">
-            <div class="ios-screen">
-              <span class="ios-island"></span>
-              <b class="ios-h">Schedule a walk</b>
-              <span class="ios-days"><i>Mon</i><i class="is-on">Tue</i><i>Wed</i><i>Thu</i></span>
-              <span class="ios-slot">Morning</span>
-              <span class="ios-slot is-on">Afternoon</span>
-              <span class="ios-slot">Evening</span>
-              <span class="ios-btn">Book walk</span>
-            </div>
-          </div>
-          <div class="ios-phone ios-phone--front">
-            <div class="ios-screen">
-              <span class="ios-island"></span>
-              <small class="ios-brand">Sploot</small>
-              <b class="ios-h">What does your dog need today?</b>
-              <span class="ios-card"><span>All their care in one app</span><svg viewBox="0 0 24 24"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="6.8" rx="2" ry="2.7"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11.5c-3 0-5.5 2.8-5.5 5 0 1.6 1.2 2.5 2.7 2.5 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.5 0 2.7-.9 2.7-2.5 0-2.2-2.5-5-5.5-5z"/></svg></span>
-              <span class="ios-tiles"><span class="ios-tile"><svg class="is-line" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3 20 16M8.2 15.7 20 8"/></svg>Grooming</span><span class="ios-tile"><svg viewBox="0 0 24 24"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="6.8" rx="2" ry="2.7"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11.5c-3 0-5.5 2.8-5.5 5 0 1.6 1.2 2.5 2.7 2.5 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.5 0 2.7-.9 2.7-2.5 0-2.2-2.5-5-5.5-5z"/></svg>Walks</span><span class="ios-tile"><svg class="is-line" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0zM9 7.5c0-1.5 1-1.5 1-3M14 7.5c0-1.5 1-1.5 1-3"/></svg>Fresh food</span><span class="ios-tile"><svg class="is-line" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM8.5 8a3.5 3.5 0 0 1 7 0"/></svg>Supplies</span></span>
-              <span class="ios-home"></span>
-            </div>
-          </div>
-          <p class="ios-cap"><b>Sploot</b>Pet Care &middot; iOS and Android</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= What we build =================
-         The Mobile page's cards (.svc-build). Five have no page of their own,
-         so they are plain (.svc-bcard--plain), not links; the last goes to
-         the Mobile App Development page. PLACEHOLDER COPY (data-copy="todo"):
-         no past iOS project is claimed here. -->
-    <section class="svc-build" id="what-we-build" aria-labelledby="svc-build-title">
-      <div class="svc-build__inner">
-        <div class="svc-build__head">
-          <div class="svc-build__intro">
-            <div class="sec-badge"><b>#</b>What&nbsp;We&nbsp;Build</div>
-            <h2 class="svc-build__title" id="svc-build-title" data-copy="todo">New app or old one, <em>built&nbsp;for&nbsp;iOS.</em></h2>
-          </div>
-          <p class="svc-build__lede" data-copy="todo">Start from an idea, or bring the app you already have. The same team designs it, builds it and looks after it once it is on the App Store.</p>
-        </div>
-
-        <ul class="svc-build__grid">
-          <li>
-            <div class="svc-bcard svc-bcard--plain">
-              <span class="svc-bcard__num">01</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
-              <h3 class="svc-bcard__title">iPhone Apps</h3>
-              <p class="svc-bcard__text" data-copy="todo">Native apps in Swift that follow the gestures, type sizes and layouts iPhone users already know.</p>
-              <p class="svc-bcard__for"><span>Good for</span> <b data-copy="todo">A new product or customer app</b></p>
-            </div>
-          </li>
-          <li>
-            <div class="svc-bcard svc-bcard--plain">
-              <span class="svc-bcard__num">02</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><path d="M9 4.5v15"/></svg></span>
-              <h3 class="svc-bcard__title">iPad Apps</h3>
-              <p class="svc-bcard__text" data-copy="todo">Layouts designed for the larger screen, with split views and landscape, not a stretched phone app.</p>
-              <p class="svc-bcard__for"><span>Good for</span> <b data-copy="todo">Field teams, clinics and front desks</b></p>
-            </div>
-          </li>
-          <li>
-            <div class="svc-bcard svc-bcard--plain">
-              <span class="svc-bcard__num">03</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h12.5l-2.5 4 2.5 4H5"/></svg></span>
-              <h3 class="svc-bcard__title">First Releases</h3>
-              <p class="svc-bcard__text" data-copy="todo">The smallest version worth putting in front of users, built so the next release adds to it instead of replacing it.</p>
-              <p class="svc-bcard__for"><span>Good for</span> <b data-copy="todo">Founders testing an idea</b></p>
-            </div>
-          </li>
-          <li>
-            <div class="svc-bcard svc-bcard--plain">
-              <span class="svc-bcard__num">04</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.500M3.500 4.500v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2.500M20.500 19.500v-5h-5"/></svg></span>
-              <h3 class="svc-bcard__title">Rebuilds in Swift</h3>
-              <p class="svc-bcard__text" data-copy="todo">Older Objective-C or slow, hard-to-change apps moved to Swift, a part at a time where that is safer.</p>
-              <p class="svc-bcard__for"><span>Good for</span> <b data-copy="todo">Apps that are costly to update</b></p>
-            </div>
-          </li>
-          <li>
-            <div class="svc-bcard svc-bcard--plain">
-              <span class="svc-bcard__num">05</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.500" width="7" height="7" rx="1.800"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.800"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.800"/><path d="M17 3.500v7M13.500 7h7"/></svg></span>
-              <h3 class="svc-bcard__title">iPhone Features</h3>
-              <p class="svc-bcard__text" data-copy="todo">Apple Pay, Face ID, widgets, push notifications and other iOS features added to the app you already have.</p>
-              <p class="svc-bcard__for"><span>Good for</span> <b data-copy="todo">Live apps that need more</b></p>
-            </div>
-          </li>
-          <li>
-            <a class="svc-bcard" href="/services/mobile-app-development/">
-              <span class="svc-bcard__num">06</span>
-              <span class="svc-bcard__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="8" height="14" rx="1.8"/><rect x="13.5" y="5" width="8" height="14" rx="1.8"/><path d="M10.5 12h3"/></svg></span>
-              <h3 class="svc-bcard__title">iPhone and Android Together</h3>
-              <p class="svc-bcard__text" data-copy="todo">One Flutter or React Native codebase for both stores, when you need to reach everyone from the first release.</p>
-              <span class="svc-bcard__more">Mobile App Development</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ================= Tech stack =================
-         The Mobile page's band (.svc-tech) with native first. Every tool
-         listed is one the site already names; SwiftUI, UIKit and TestFlight
-         are left out until the team confirms them. Descriptions are
-         PLACEHOLDER COPY (data-copy="todo"). -->
-    <section class="svc-tech" id="tech-stack" aria-labelledby="svc-tech-title" data-nav-dark>
-      <div class="svc-tech__inner">
-        <div class="svc-tech__head">
-          <div class="sec-badge"><b>#</b>Tech&nbsp;Stack</div>
-          <h2 class="svc-tech__title" id="svc-tech-title" data-copy="todo">Swift first, <em>and the rest to match.</em></h2>
-          <p class="svc-tech__lede" data-copy="todo">We build native in Swift unless your app gains more from sharing code with Android. The backend is chosen the same way: by what the app has to do.</p>
-        </div>
-
-        <div class="svc-tech__grid">
-          <article class="svc-tgroup">
-            <p class="svc-tgroup__num">01</p>
-            <h3 class="svc-tgroup__title">Native iOS</h3>
-            <p class="svc-tgroup__text" data-copy="todo">Our first choice for iPhone and iPad.</p>
-            <ul class="svc-tgroup__chips">
-              <li><img src="../../assets/tech/swift.svg" alt="" width="20" height="20">Swift</li>
-              <li><img class="svc-chip-dark" src="../../assets/sa/tk-ios.svg" alt="" width="20" height="20">iOS</li>
-            </ul>
-          </article>
-
-          <article class="svc-tgroup">
-            <p class="svc-tgroup__num">02</p>
-            <h3 class="svc-tgroup__title">Cross-Platform</h3>
-            <p class="svc-tgroup__text" data-copy="todo">When Android has to ship too.</p>
-            <ul class="svc-tgroup__chips">
-              <li><img src="../../assets/tech/flutter.svg" alt="" width="20" height="20">Flutter</li>
-              <li><img src="../../assets/tech/reactnative.svg" alt="" width="20" height="20">React Native</li>
-              <li><img src="../../assets/tech/typescript.svg" alt="" width="20" height="20">TypeScript</li>
-            </ul>
-          </article>
-
-          <article class="svc-tgroup">
-            <p class="svc-tgroup__num">03</p>
-            <h3 class="svc-tgroup__title">Backend</h3>
-            <p class="svc-tgroup__text" data-copy="todo">The APIs and admin panel behind the app.</p>
-            <ul class="svc-tgroup__chips">
-              <li><img src="../../assets/tech/nodejs.svg" alt="" width="20" height="20">Node.js</li>
-              <li><img src="../../assets/tech/laravel.svg" alt="" width="20" height="20">Laravel</li>
-              <li><img src="../../assets/tech/python.svg" alt="" width="20" height="20">Python</li>
-              <li><img src="../../assets/tech/php.svg" alt="" width="20" height="20">PHP</li>
-              <li><img src="../../assets/tech/mongodb.svg" alt="" width="20" height="20">MongoDB</li>
-            </ul>
-          </article>
-
-          <article class="svc-tgroup">
-            <p class="svc-tgroup__num">04</p>
-            <h3 class="svc-tgroup__title">AI in Apps</h3>
-            <p class="svc-tgroup__text" data-copy="todo">Chat, search and smart features.</p>
-            <ul class="svc-tgroup__chips">
-              <li><img src="../../assets/tech/openai.svg" alt="" width="20" height="20">OpenAI</li>
-              <li><img src="../../assets/sa/tk-claude.svg" alt="" width="20" height="20">Claude</li>
-              <li><svg class="svc-chip-ico" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="svc-gem" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset="1" stop-color="#9b72cb"/></linearGradient></defs><path fill="url(#svc-gem)" d="M12 2c.6 5.3 4.7 9.4 10 10-5.3.6-9.4 4.7-10 10-.6-5.3-4.7-9.4-10-10 5.3-.6 9.4-4.7 10-10z"/></svg>Gemini</li>
-            </ul>
-          </article>
         </div>
       </div>
     </section>
 
     <!-- ================= Our process =================
-         The Mobile page's timeline (.svc-proc) with the App Store steps.
-         PLACEHOLDER COPY (data-copy="todo"): no durations are promised, and
-         Apple's approval is not promised either. -->
-    <section class="svc-proc" id="process" aria-labelledby="svc-proc-title">
-      <div class="svc-proc__inner">
-        <div class="svc-proc__head">
-          <div class="sec-badge"><b>#</b>Our&nbsp;Process</div>
-          <h2 class="svc-proc__title" id="svc-proc-title" data-copy="todo">From first sketch to <em>the&nbsp;App&nbsp;Store.</em></h2>
-          <p class="svc-proc__lede" data-copy="todo">We plan for Apple&rsquo;s review from the first design, so its rules shape the app early instead of holding up the launch.</p>
+         AI Solutions' process carousel: Script.js drives it by #pl-track and
+         #pl-dots, so the ids must stay. PLACEHOLDER COPY: no durations are
+         promised. -->
+    <section class="sa-proc" id="process" aria-labelledby="dev-proc-title">
+      <div class="design-frame design-frame--fill">
+      <div class="sa-proc__head">
+        <div class="sa-proc__headcol">
+          <div class="sec-badge"><b>#</b>OurProcess</div>
+          <h2 class="sa-proc__title" id="dev-proc-title" data-copy="todo">From first sketch <em>to the App Store.</em></h2>
+        </div>
+        <p class="sa-proc__lede" data-copy="todo">We plan for Apple&rsquo;s review from the first design, so its rules shape the app early instead of holding up the launch.</p>
+      </div>
+
+      <div class="sa-proc__steps" id="process-steps">
+        <div class="pl-panel">
+          <div class="pl-viewport">
+            <div class="pl-track" id="pl-track">
+            <article class="pl-slide" data-node="1">
+              <p class="pl-slide__num">01.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Discover</h3>
+                <p class="pl-slide__text" data-copy="todo">We learn who the app is for and what the first release must do, then settle native or cross-platform.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Scope and roadmap</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="2">
+              <p class="pl-slide__num">02.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Design</h3>
+                <p class="pl-slide__text" data-copy="todo">Screens laid out for iPhone, and for iPad if you need it, in a prototype you can tap through.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Clickable prototype</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="3">
+              <p class="pl-slide__num">03.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Build</h3>
+                <p class="pl-slide__text" data-copy="todo">The app and its backend in short sprints, with a test build on your iPhone after each one.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Regular test builds</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="4">
+              <p class="pl-slide__num">04.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Submit</h3>
+                <p class="pl-slide__text" data-copy="todo">Testing on real devices, then the store listing, privacy details and Apple&rsquo;s review.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Store-ready app and listing</b></p>
+              </div>
+            </article>
+            <article class="pl-slide" data-node="5">
+              <p class="pl-slide__num">05.</p>
+              <div class="pl-slide__body">
+                <h3 class="pl-slide__title">Support</h3>
+                <p class="pl-slide__text" data-copy="todo">Fixes, new features and updates for each new iOS version, guided by how people use the app.</p>
+                <p class="pl-slide__text dev-get">You get: <b data-copy="todo">Updates and new features</b></p>
+              </div>
+            </article>
+            </div>
+          </div>
+
+          <div class="pl-controls">
+            <div class="pl-arrows">
+              <button class="pl-arrow pl-arrow--prev" type="button" aria-label="Previous step"><img src="../../assets/sa/pl-arrow-a.svg" alt=""></button>
+              <button class="pl-arrow pl-arrow--next" type="button" aria-label="Next step"><img src="../../assets/sa/pl-arrow-b.svg" alt=""></button>
+            </div>
+            <div class="pl-dots" id="pl-dots"><i class="is-active"></i><i></i><i></i><i></i><i></i></div>
+          </div>
         </div>
 
-        <ol class="svc-proc__steps">
-          <li class="svc-step">
-            <span class="svc-step__dot" aria-hidden="true">01</span>
-            <h3 class="svc-step__title">Discover</h3>
-            <p class="svc-step__text" data-copy="todo">We learn who the app is for and what the first release must do, then settle native or cross-platform.</p>
-            <p class="svc-step__out"><span>You get</span> <b data-copy="todo">Scope and roadmap</b></p>
-          </li>
-          <li class="svc-step">
-            <span class="svc-step__dot" aria-hidden="true">02</span>
-            <h3 class="svc-step__title">Design</h3>
-            <p class="svc-step__text" data-copy="todo">Screens laid out for iPhone, and for iPad if you need it, in a prototype you can tap through.</p>
-            <p class="svc-step__out"><span>You get</span> <b data-copy="todo">Clickable prototype</b></p>
-          </li>
-          <li class="svc-step">
-            <span class="svc-step__dot" aria-hidden="true">03</span>
-            <h3 class="svc-step__title">Build</h3>
-            <p class="svc-step__text" data-copy="todo">The app and its backend in short sprints, with a test build on your iPhone after each one.</p>
-            <p class="svc-step__out"><span>You get</span> <b data-copy="todo">Regular test builds</b></p>
-          </li>
-          <li class="svc-step">
-            <span class="svc-step__dot" aria-hidden="true">04</span>
-            <h3 class="svc-step__title">Submit</h3>
-            <p class="svc-step__text" data-copy="todo">Testing on real devices, then the store listing, privacy details and Apple&rsquo;s review.</p>
-            <p class="svc-step__out"><span>You get</span> <b data-copy="todo">Store-ready app and listing</b></p>
-          </li>
-          <li class="svc-step">
-            <span class="svc-step__dot" aria-hidden="true">05</span>
-            <h3 class="svc-step__title">Support</h3>
-            <p class="svc-step__text" data-copy="todo">Fixes, new features and updates for each new iOS version, guided by how people use the app.</p>
-            <p class="svc-step__out"><span>You get</span> <b data-copy="todo">Updates and new features</b></p>
-          </li>
-        </ol>
+        <div class="pl-diagram">
+          <div class="pl-col pl-col--left">
+            <div class="pl-node" data-node="1"><span class="pl-pill">1. Discover</span><span class="pl-line"></span></div>
+            <div class="pl-node" data-node="3"><span class="pl-pill">3. Build</span><span class="pl-line"></span></div>
+            <div class="pl-node" data-node="5"><span class="pl-pill">5. Support</span><span class="pl-line"></span></div>
+          </div>
+          <div class="pl-col pl-col--right">
+            <div class="pl-node" data-node="2"><span class="pl-line"></span><span class="pl-pill">2. Design</span></div>
+            <div class="pl-node" data-node="4"><span class="pl-line"></span><span class="pl-pill">4. Submit</span></div>
+          </div>
+
+          <div class="pl-stack">
+            <svg viewBox="0 0 190 258.226" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g class="pl-layer" data-layer="5">
+                <path class="face-top" d="M94.9703 154.243L0 182.059L94.9703 210.771L189.941 182.059L94.9703 154.243Z"/>
+                <path class="face-a" d="M189.941 182.059L94.9703 210.771V219.666L189.941 188.775V182.059Z"/>
+                <path class="face-b" d="M94.9703 210.771L0 182.059V188.327L94.9703 219.666V210.771Z"/>
+              </g>
+              <g class="pl-layer" data-layer="4">
+                <path class="face-top" d="M94.9703 115.682L0 143.499L94.9703 172.21L189.941 143.499L94.9703 115.682Z"/>
+                <path class="face-a" d="M189.941 143.499L94.9703 172.21V181.105L189.941 150.214V143.499Z"/>
+                <path class="face-b" d="M94.9703 172.21L0 143.499V149.766L94.9703 181.105V172.21Z"/>
+              </g>
+              <g class="pl-layer" data-layer="3">
+                <path class="face-top" d="M94.9703 77.1216L0 104.938L94.9703 133.649L189.941 104.938L94.9703 77.1216Z"/>
+                <path class="face-a" d="M189.941 104.938L94.9703 133.649V142.544L189.941 111.653V104.938Z"/>
+                <path class="face-b" d="M94.9703 133.649L0 104.938V111.205L94.9703 142.544V133.649Z"/>
+              </g>
+              <g class="pl-layer" data-layer="2">
+                <path class="face-top" d="M94.9703 38.5608L0 66.3769L94.9703 95.0884L189.941 66.3769L94.9703 38.5608Z"/>
+                <path class="face-a" d="M189.941 66.3769L94.9703 95.0884V103.983L189.941 73.0923V66.3769Z"/>
+                <path class="face-b" d="M94.9703 95.0884L0 66.3769V72.6446L94.9703 103.983V95.0884Z"/>
+              </g>
+              <g class="pl-layer" data-layer="1">
+                <path class="face-a" d="M189.941 27.8162L94.9703 56.5277V65.4224L189.941 34.5315V27.8162Z"/>
+                <path class="face-b" d="M94.9703 56.5277L0 27.8161V34.0839L94.9703 65.4224V56.5277Z"/>
+                <path class="face-top" d="M94.9703 0L0 27.8161L94.9703 56.5277L189.941 27.8162L94.9703 0Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
 
-    <!-- ================= iOS work =================
-         One project: Sploot, the only one the site confirms is on iOS. Same
-         card as the Mobile page's, without its Google Play download figure.
-         The tiles are drawn, not screenshots; swap in real ones when they
-         come. PLACEHOLDER COPY is marked data-copy="todo". -->
-    <section class="proj-sec svc-work svc-work--one" id="work" aria-labelledby="svc-work-title">
-      <div class="proj-sec__head svc-work__head">
-        <div class="sec-head__top">
-          <div class="sec-badge"><b>#</b>iOS&nbsp;Work</div>
-          <h2 class="sec-title proj-sec__title" id="svc-work-title" data-copy="todo">An iOS app <em>we&nbsp;shipped.</em></h2>
+    <!-- ================= Technologies =================
+         Every tool here is one the site already names; payment, database and
+         hosting tools are added once the team names them. -->
+    <section class="sa-tech ai-tech" id="tech-stack" aria-labelledby="dev-tech-title">
+      <div class="design-frame design-frame--fill">
+      <div class="sa-tech__head">
+        <div class="sa-tech__headcol">
+          <div class="sec-badge"><b>#</b>Technology</div>
+          <h2 class="sa-tech__title" id="dev-tech-title">Technologies <em>We Use</em></h2>
         </div>
-        <a class="pill-btn svc-work__all" href="../../case-study.html">
-          <span class="pill-btn__label">View All Case Studies</span>
-          <span class="pill-btn__circle"><img src="../../assets/arrow-btn.svg" alt=""></span>
-        </a>
+        <p class="sa-tech__lede" data-copy="todo">We build native in Swift unless your app gains more from sharing code with Android. The backend is chosen the same way.</p>
       </div>
 
-      <div class="proj-stack">
-        <article class="proj-card" id="sploot" data-tags="mobile" style="--i: 0; --card: #c25a16; --card-deep: #2b1205; --card-tint: #ffcf9e; --card-bg: none" aria-label="Sploot">
-          <div class="proj-card__inner">
-            <div class="proj-card__top">
-              <h3 class="proj-card__title">Sploot. <span data-copy="todo">All-in-One Pet Care App.</span></h3>
-              <div class="proj-card__meta" aria-hidden="true"><span class="proj-card__logo"><span class="proj-card__logo-name">Sploot</span></span></div>
+      <div class="sa-skills">
+        <div class="sa-orbit" aria-hidden="true">
+        <img class="mirror" src="../../assets/sa/or-v28.svg" alt="" style="left:421px;top:215px;width:118px;height:167px">
+        <img class="mirror" src="../../assets/sa/or-v29.svg" alt="" style="left:483px;top:215px;width:66px;height:173px">
+        <img class="mirror" src="../../assets/sa/or-v30.svg" alt="" style="left:532px;top:216px;width:21px;height:175px">
+        <img src="../../assets/sa/or-v27.svg" alt="" style="left:554.25px;top:216px;width:35px;height:165px">
+        <img src="../../assets/sa/or-v26.svg" alt="" style="left:570.25px;top:217px;width:71px;height:152px">
+        <img src="../../assets/sa/or-v25.svg" alt="" style="left:580px;top:216px;width:122px;height:148px">
+        <img src="../../assets/sa/or-e6.svg" alt="" style="left:299px;top:307px;width:542px;height:330px">
+        <img src="../../assets/sa/or-e21.svg" alt="" style="left:118px;top:340px;width:881px;height:269px">
+        <img src="../../assets/sa/or-e22.svg" alt="" style="left:181px;top:340px;width:764px;height:269px">
+        <img src="../../assets/sa/or-e23.svg" alt="" style="left:226px;top:340px;width:695px;height:269px">
+        <img src="../../assets/sa/or-g1907.svg" alt="" style="left:410px;top:268px;width:306px;height:275px">
+        <img src="../../assets/sa/or-e20.svg" alt="" style="left:468px;top:331px;width:180px;height:180px">
+        <img src="../../assets/ai/or-chip.svg" alt="" style="left:507px;top:370px;width:102px;height:102px">
+        <img src="../../assets/sa/or-l8.svg" alt="" style="inset:57.93% 71.64% 39.76% 26.94%">
+        <img src="../../assets/sa/or-l6.svg" alt="" style="inset:60.62% 24.97% 37.57% 73.06%">
+        <img src="../../assets/sa/or-l2.svg" alt="" style="inset:61.07% 21.38% 36.58% 77.3%">
+        <img src="../../assets/sa/or-l9.svg" alt="" style="inset:63.47% 80.69% 34.18% 18.02%">
+        <img src="../../assets/sa/or-l1.svg" alt="" style="inset:65.67% 13.07% 31.05% 84.89%">
+        <img src="../../assets/sa/or-l11.svg" alt="" style="inset:72.21% 78.62% 24.96% 19.79%">
+        <img src="../../assets/sa/or-l3.svg" alt="" style="inset:73.94% 9.89% 22.61% 88.43%">
+        <img src="../../assets/sa/or-l5.svg" alt="" style="inset:77.02% 16.43% 20.55% 82.24%">
+        <img src="../../assets/sa/or-l7.svg" alt="" style="inset:80.22% 85.25% 16.59% 13.34%">
+        <img src="../../assets/sa/or-l10.svg" alt="" style="inset:84.46% 76.97% 12.61% 21.02%">
+        <img src="../../assets/sa/or-l4.svg" alt="" style="inset:87.17% 20.76% 9.81% 78.09%">
+        </div>
+
+        <div class="sa-skills__cards">
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">Native iOS</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="Swift"><img src="../../assets/tech/swift.svg" alt="Swift" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="iOS"><img src="../../assets/sa/tk-ios.svg" alt="iOS" loading="lazy" style="width:25px;height:25px"></span>
             </div>
-            <p class="proj-card__desc" data-copy="todo">A pet care app for dog owners, on iPhone and Android. Bookings and shopping sit side by side, so everyday care takes one app.</p>
-            <ul class="proj-card__chips" aria-label="Tech and sector"><li>Mobile App</li><li>Pet Care</li><li>iOS &amp; Android</li></ul>
+          </div>
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">Cross-Platform</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="Flutter"><img src="../../assets/sa/tk-flutter.svg" alt="Flutter" loading="lazy" style="width:25px;height:25px"></span>
+              <span class="tk-chip" title="React Native"><img src="../../assets/sa/tk-rn.svg" alt="React Native" loading="lazy" style="width:25px;height:25px"></span>
+              <span class="tk-chip" title="TypeScript"><img src="../../assets/tech/typescript.svg" alt="TypeScript" loading="lazy" style="width:22px;height:22px"></span>
+            </div>
+          </div>
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">Backend</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="Node.js"><img class="blend" src="../../assets/sa/tk-node.png" alt="Node.js" loading="lazy" style="width:32px;height:21px"></span>
+              <span class="tk-chip" title="Laravel"><img src="../../assets/tech/laravel.svg" alt="Laravel" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="Python"><img src="../../assets/sa/tk-python.svg" alt="Python" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="PHP"><img src="../../assets/sa/tk-php.svg" alt="PHP" loading="lazy" style="width:25px;height:25px"></span>
+              <span class="tk-chip" title="MongoDB"><img src="../../assets/tech/mongodb.svg" alt="MongoDB" loading="lazy" style="width:25px;height:25px"></span>
+            </div>
+          </div>
+          <div class="tk-card tk-card--glass">
+            <span class="tk-card__sheen" aria-hidden="true"></span>
+            <h3 class="tk-card__title">AI in Apps</h3>
+            <div class="tk-card__icons" style="left:50%;width:162px;transform:translateX(-50%)">
+              <span class="tk-chip" title="OpenAI"><img src="../../assets/sa/tk-openai.svg" alt="OpenAI" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="Claude"><img src="../../assets/sa/tk-claude.svg" alt="Claude" loading="lazy" style="width:24px;height:24px"></span>
+              <span class="tk-chip" title="Gemini"><img src="../../assets/sa/tk-gemini.svg" alt="Gemini" loading="lazy" style="width:30px;height:11px"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
 
-            <div class="proj-card__bottom">
-              <div class="proj-card__aside">
-                <p class="proj-card__label">What we built</p>
-                <ul class="proj-card__facts" data-copy="todo">
-                  <li>iOS and Android apps</li>
-                  <li>Grooming and walk bookings</li>
-                  <li>Food and supplies shop</li>
-                </ul>
-              </div>
+    <!-- ================= What we build =================
+         AI Solutions' accordion (Script.js finds it by #teams-list). The rows
+         are buttons, so links to other service pages sit in the lede. -->
+    <section class="sa-teams" id="what-we-build" aria-labelledby="dev-build-title">
+      <div class="design-frame design-frame--fill">
+      <div class="sa-teams__head">
+        <div class="sa-teams__headcol">
+          <div class="sec-badge"><b>#</b>WhatWeBuild</div>
+          <h2 class="sa-teams__title" id="dev-build-title" data-copy="todo">iOS Apps <em>We Build</em></h2>
+        </div>
+        <p class="sa-teams__lede" data-copy="todo">Start from an idea, or bring the app you already have. See also <a href="/services/android-app-development/">Android App Development</a> and <a href="/services/mobile-app-development/">Mobile App Development</a>.</p>
+      </div>
 
-              <div class="proj-card__gallery">
-                <div class="svc-care">
+      <div class="sa-teams__list" id="teams-list">
+        <button class="tm is-open" type="button" aria-expanded="true">
+          <span class="tm__title">iPhone Apps</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Native apps in Swift that follow the gestures, type sizes and layouts iPhone users already know.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">iPad Apps</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.2"/><path d="M9 4.5v15"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Layouts designed for the larger screen, with split views and landscape, not a stretched phone app.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">First Releases</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4.5h12.5l-2.5 4 2.5 4H5"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">The smallest version worth putting in front of users, built so the next release adds to it instead of replacing it.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">Rebuilds in Swift</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.500M3.500 4.500v5h5M4 13a8 8 0 0 0 14.300 4l2.200-2.500M20.500 19.500v-5h-5"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Older Objective-C or slow, hard-to-change apps moved to Swift, a part at a time where that is safer.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">iPhone Features</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.500" width="7" height="7" rx="1.800"/><rect x="3.500" y="13.500" width="7" height="7" rx="1.800"/><rect x="13.500" y="13.500" width="7" height="7" rx="1.800"/><path d="M17 3.500v7M13.500 7h7"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">Apple Pay, Face ID, widgets, push notifications and other iOS features added to the app you already have.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+
+        <button class="tm" type="button" aria-expanded="false">
+          <span class="tm__title">iPhone and Android Together</span>
+          <span class="tm__right">
+            <span class="tm__panel">
+              <span class="tm__tile"><span class="tm__glyph dev-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="8" height="14" rx="1.8"/><rect x="13.5" y="5" width="8" height="14" rx="1.8"/><path d="M10.5 12h3"/></svg></span></span>
+              <span class="tm__desc" data-copy="todo">One Flutter or React Native codebase for both stores, when you need to reach everyone from the first release.</span>
+            </span>
+            <span class="tm__plus">
+              <img class="tm__ico tm__ico--shut" src="../../assets/ai/plus.svg" alt="">
+              <img class="tm__ico tm__ico--open" src="../../assets/ai/minus.svg" alt="">
+            </span>
+          </span>
+        </button>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= Where you start ================= -->
+    <section class="ai-auto" id="start-from" aria-labelledby="dev-start-title">
+      <div class="design-frame design-frame--fill">
+      <div class="ai-auto__head">
+        <div class="ai-auto__headcol">
+          <div class="sec-badge"><b>#</b>StartingPoint</div>
+          <h2 class="ai-auto__title" id="dev-start-title" data-copy="todo">Start From Where<br>You Are Today</h2>
+        </div>
+        <p class="ai-auto__lede" data-copy="todo">The same team can design a new iPhone app, or look after the one you already have on the App Store.</p>
+      </div>
+
+      <div class="ai-auto__cards">
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">01</p>
+          <h3 class="au-card__title" data-copy="todo">A New Idea</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">The smallest version worth putting in front of users.</p>
+        </article>
+
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">02</p>
+          <h3 class="au-card__title" data-copy="todo">A Live App</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">Widgets, Face ID, Apple Pay or notifications added to your app.</p>
+        </article>
+
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">03</p>
+          <h3 class="au-card__title" data-copy="todo">An Older App</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">Objective-C moved to Swift, a part at a time where that is safer.</p>
+        </article>
+
+        <article class="au-card">
+          <span class="au-card__shape"></span>
+          <p class="au-card__num">04</p>
+          <h3 class="au-card__title" data-copy="todo">An Android App</h3>
+          <p class="au-card__text" style="width:210px" data-copy="todo">An iPhone version for the users you do not reach yet.</p>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- ================= Case files =================
+         Real projects from the Case Studies page. -->
+    <section class="ai-cases" id="work" aria-labelledby="dev-work-title">
+      <div class="design-frame ai-cases__frame">
+      <div class="ai-cases__head">
+        <div class="sec-badge sec-badge--white"><b>#</b>Case&nbsp;<b>Files</b></div>
+        <h2 class="ai-cases__title" id="dev-work-title"><span>Real problems.</span><span>Real solutions.</span></h2>
+      </div>
+
+      <div class="ai-cases__grid">
+        <!-- Sploot has no case study page or screenshots yet: a drawn card -->
+        <article class="cf-card cf-card--wide" id="sploot" style="--card: #c25a16; --card-deep: #2b1205; --card-tint: #ffcf9e">
+          <div class="cf-card__media">
+            <div class="svc-care">
                   <span class="proj-card__tile svc-tile svc-tile--care"><svg class="is-line" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3 20 16M8.2 15.7 20 8"/></svg><b data-copy="todo">Book grooming</b></span>
                   <span class="proj-card__tile svc-tile svc-tile--care"><svg viewBox="0 0 24 24"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="6.8" rx="2" ry="2.7"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11.5c-3 0-5.5 2.8-5.5 5 0 1.6 1.2 2.5 2.7 2.5 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.5 0 2.7-.9 2.7-2.5 0-2.2-2.5-5-5.5-5z"/></svg><b data-copy="todo">Schedule dog walks</b></span>
                   <span class="proj-card__tile svc-tile svc-tile--care"><svg class="is-line" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0zM9 7.5c0-1.5 1-1.5 1-3M14 7.5c0-1.5 1-1.5 1-3"/></svg><b data-copy="todo">Order fresh food</b></span>
                   <span class="proj-card__tile svc-tile svc-tile--care"><svg class="is-line" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM8.5 8a3.5 3.5 0 0 1 7 0"/></svg><b data-copy="todo">Shop for supplies</b></span>
                 </div>
-              </div>
-            </div>
+          </div>
+          <div class="cf-card__body">
+            <h3 class="cf-card__title">Sploot</h3>
+            <p class="cf-card__text" data-copy="todo">A pet care app for dog owners, on iPhone and Android. They book grooming, schedule walks, order fresh food and shop for supplies in one place.</p>
+            <div class="cf-card__tags"><span>Mobile App</span><span>Pet Care</span><span>iOS &amp; Android</span></div>
           </div>
         </article>
+      </div>
+
+      <a class="pill-btn ai-cases__more" href="../../case-study.html">
+        <span class="pill-btn__label">See All</span>
+        <span class="pill-btn__circle"><img src="../../assets/ai/arrow.svg" alt=""></span>
+      </a>
+      </div>
+    </section>
+
+    <!-- ================= Benefits ================= -->
+    <section class="sa-ben ai-ben" id="benefits" aria-labelledby="dev-ben-title" data-nav-dark>
+      <div class="design-frame design-frame--fill">
+      <img class="sa-ben__art ai-ben__art" src="../../assets/ai/bn-art.svg" alt="">
+
+      <div class="sa-ben__inner">
+        <div class="sa-ben__head">
+          <div class="sa-ben__headcol">
+            <div class="sec-badge"><b>#</b>Benefits</div>
+            <h2 class="sa-ben__title" id="dev-ben-title" data-copy="todo">Benefits of Building<br>Your iOS App With Us<br><b>(</b> <i>Ownership</i> <b>)</b></h2>
+          </div>
+        </div>
+
+        <div class="wp" id="benefits-card">
+          <div class="wp__bg" aria-hidden="true">
+            <img class="is-active" src="../../assets/ai/bn-ai-3.jpg" alt="" data-bg="0">
+            <img src="../../assets/ai/bn-ai.png" alt="" data-bg="1">
+            <img src="../../assets/sa/bn-3.png" alt="" data-bg="2">
+          </div>
+
+          <div class="wp__cols">
+            <button class="wp-col is-active" type="button" data-benefit="0">
+              <span class="wp-col__body">
+                <span class="wp-col__num">01.</span>
+                <span class="wp-col__title" data-copy="todo">Made for Apple Review</span>
+                <span class="wp-col__text" data-copy="todo">We build to Apple&rsquo;s guidelines from the first design. If the review raises a problem, we fix it and submit again.</span>
+              </span>
+            </button>
+            <button class="wp-col" type="button" data-benefit="1">
+              <span class="wp-col__body">
+                <span class="wp-col__num">02.</span>
+                <span class="wp-col__title" data-copy="todo">Your Own Store Account</span>
+                <span class="wp-col__text" data-copy="todo">We recommend publishing under your company&rsquo;s account, so the app, its reviews and its sales stay with you.</span>
+              </span>
+            </button>
+            <button class="wp-col" type="button" data-benefit="2">
+              <span class="wp-col__body">
+                <span class="wp-col__num">03.</span>
+                <span class="wp-col__title" data-copy="todo">You Own the Result</span>
+                <span class="wp-col__text" data-copy="todo">Source code, design files and credentials are handed over to you at the end, with full ownership.</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="wp__arrows">
+            <button class="wp__arrow wp__arrow--prev" type="button" aria-label="Previous benefit"><img src="../../assets/sa/bn-arrow-a.svg" alt=""></button>
+            <button class="wp__arrow wp__arrow--next" type="button" aria-label="Next benefit"><img src="../../assets/sa/bn-arrow-b.svg" alt=""></button>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
 
@@ -767,30 +928,20 @@
       </div>
     </section>
 
-    <!-- ================= Closing CTA =================
-         The Mobile page's card (.svc-cta) with iOS copy. The button opens the
-         enquiry form (data-talk). PLACEHOLDER COPY (data-copy="todo"): the
-         points repeat what the FAQ says, nothing new is promised. -->
-    <section class="svc-cta" id="start" aria-labelledby="svc-cta-title">
-      <div class="svc-cta__card" data-nav-dark>
-        <div class="svc-cta__copy">
-          <h2 class="svc-cta__title" id="svc-cta-title" data-copy="todo">Planning an iOS app? <em>Let&rsquo;s talk it through.</em></h2>
-          <p class="svc-cta__lede" data-copy="todo">Bring a rough idea or the app you already have. The call is free, takes 30 minutes and is with a senior engineer, not a salesperson.</p>
-          <a class="pill-btn svc-cta__btn" href="/contact/" data-talk aria-controls="talk-form">
-            <span class="pill-btn__label">Book a Free 30-Min Call</span>
-            <span class="pill-btn__circle"><img src="../../assets/arrow-btn.svg" alt=""></span>
-          </a>
-          <p class="svc-cta__mail">Prefer to write? <a href="mailto:hello@hackerkernel.com">hello@hackerkernel.com</a></p>
-        </div>
+    <!-- ================= Closing CTA ================= -->
+    <section class="sa-hire ai-cta" id="start" aria-labelledby="dev-cta-title">
+      <div class="design-frame sa-hire__frame">
+      <div class="sa-hire__left">
+        <h2 class="sa-hire__title" id="dev-cta-title" data-copy="todo"><span>Ready to Build Your</span><br><em>iOS App</em>?</h2>
+      </div>
 
-        <div class="svc-cta__gets">
-          <h3 class="svc-cta__label" data-copy="todo">What you get from the call</h3>
-          <ul class="svc-cta__list">
-            <li><b data-copy="todo">Swift or cross-platform</b><span data-copy="todo">Which one suits your app, and why.</span></li>
-            <li><b data-copy="todo">What to build first</b><span data-copy="todo">The features a first release needs, and what can wait.</span></li>
-            <li><b data-copy="todo">A clear estimate afterwards</b><span data-copy="todo">Cost and timeline, based on your scope.</span></li>
-          </ul>
-        </div>
+      <div class="sa-hire__right">
+        <p class="sa-hire__text" data-copy="todo">Bring a rough idea or the app you already have. The call is free, takes 30 minutes and is with a senior engineer.</p>
+        <a class="pill-btn ai-cta__btn" href="/contact/" data-talk aria-controls="talk-form">
+          <span class="pill-btn__label">Book a Call</span>
+          <span class="pill-btn__circle"><img src="../../assets/ai/arrow.svg" alt=""></span>
+        </a>
+      </div>
       </div>
     </section>
 

@@ -27222,3 +27222,259 @@ html.hk-loading { scrollbar-gutter: stable; }
   .and-stage:hover .and-phone--front { transform: rotate(5deg) translate(1em, -1em); }
   .and-stage:hover .and-phone--back { transform: rotate(-9deg) translate(-1em, 0); }
 }
+
+/* ===========================================================
+   DEVELOPMENT PAGES ON THE AI SOLUTIONS DESIGN (.dev-page)
+   ===========================================================
+   The body also carries .ai-page, so every section reads the AI
+   Solutions rules, its phone and wide-screen blocks included. Only what
+   differs is here. AI Solutions itself does not carry .dev-page.
+   =========================================================== */
+
+/* the illustration's subject is centred in its file, unlike the brain,
+   so it gets a box of its own to the right of the copy */
+.dev-page .ai-hero__photo {
+  left: auto;
+  right: -4%;
+  top: 116px;
+  width: 64%;
+  height: auto;
+}
+
+.dev-page .ai-hero__lede { text-wrap: balance; }
+
+/* the 1244 frame is wider than the panel here and lost both its edges:
+   let it follow the panel instead */
+@media (min-width: 769px) and (max-width: 1294px) {
+  .dev-page .ai-hero .design-frame--fill {
+    left: 0;
+    width: 100%;
+    transform: none;
+  }
+
+  /* the grid plate's opaque wash reaches the illustration here and cut it
+     down the middle: lift the illustration, and the copy above that */
+  .dev-page .ai-hero__photo { z-index: 1; }
+  .dev-page .ai-hero__copy { z-index: 2; left: clamp(59px, 9.7%, 121px); }
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .dev-page .ai-hero__lede { width: min(603px, 48vw); }
+}
+
+/* titles longer than the SaaS one: smaller on tablets, so they keep clear
+   of the lede and of the picture */
+@media (min-width: 769px) and (max-width: 1100px) {
+  .dev-page .ai-hero--long .ai-hero__title { font-size: clamp(34px, 4.6vw, 54px); }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .dev-page .ai-hero__photo { right: -7%; top: 150px; width: 52%; }
+}
+
+/* phones: in the flow under the copy, whole rather than cropped */
+@media (max-width: 768px) {
+  .dev-page .ai-hero__photo {
+    width: 100%;
+    height: auto;
+    margin-top: 8px;
+    object-fit: contain;
+  }
+}
+
+/* ── development pages: small additions to the AI Solutions sections ── */
+
+/* accordion icons are line drawings here, not image files */
+.dev-glyph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dev-page .sa-teams__lede a { color: var(--primary-color); text-decoration: underline; text-underline-offset: 3px; }
+.dev-page .dev-get { font-size: 16px; }
+.dev-page .dev-get b { font-weight: 600; color: var(--text-color); }
+.tk-chip img.tk-white { filter: brightness(0) invert(1); }
+.dev-page .sa-ben__title { width: 520px; }
+
+/* a project without a picture or case study page: one full-width card */
+.cf-card--wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  height: auto;
+}
+
+.cf-card--wide .cf-card__media {
+  flex: 0 0 62%;
+  padding: 24px;
+  background: var(--card-deep);
+}
+
+.cf-card--wide .cf-card__body { flex: 1 1 0; min-width: 0; }
+.cf-card--wide .cf-card__tags { flex-wrap: wrap; }
+.dev-page .cf-card--wide .svc-tile { border-radius: 16px; }
+
+/* 1025-1294: the 1244 frame is wider than the panel and lost its edges.
+   Scaling the section keeps the design whole at every step. */
+@media (min-width: 1025px) and (max-width: 1294px) {
+  .dev-page .sa-proc,
+  .dev-page .sa-tech,
+  .dev-page .sa-teams,
+  .dev-page .ai-auto,
+  .dev-page .ai-cases,
+  .dev-page .sa-ben,
+  .dev-page .sa-hire { zoom: 0.945; }
+}
+
+@media (min-width: 1025px) and (max-width: 1229px) {
+  .dev-page .sa-proc,
+  .dev-page .sa-tech,
+  .dev-page .sa-teams,
+  .dev-page .ai-auto,
+  .dev-page .ai-cases,
+  .dev-page .sa-ben,
+  .dev-page .sa-hire { zoom: 0.88; }
+}
+
+@media (min-width: 1025px) and (max-width: 1159px) {
+  .dev-page .sa-proc,
+  .dev-page .sa-tech,
+  .dev-page .sa-teams,
+  .dev-page .ai-auto,
+  .dev-page .ai-cases,
+  .dev-page .sa-ben,
+  .dev-page .sa-hire { zoom: 0.78; }
+}
+
+/* tablets: the scaled text would be too small, so the sections flow */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .dev-page .sa-proc,
+  .dev-page .sa-tech,
+  .dev-page .sa-teams,
+  .dev-page .ai-auto,
+  .dev-page .sa-ben,
+  .dev-page .sa-hire { height: auto; }
+
+  .dev-page .sa-proc .design-frame,
+  .dev-page .sa-tech .design-frame,
+  .dev-page .sa-teams .design-frame,
+  .dev-page .ai-auto .design-frame,
+  .dev-page .ai-cases__frame,
+  .dev-page .sa-ben .design-frame,
+  .dev-page .sa-hire__frame {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    transform: none;
+    padding: 48px var(--shell-gutter);
+  }
+
+  .dev-page .ai-cases__frame { padding-top: 8px; }
+
+  .dev-page .sa-proc__head,
+  .dev-page .sa-tech__head,
+  .dev-page .sa-teams__head,
+  .dev-page .ai-auto__head {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    width: auto;
+    height: auto;
+    margin-bottom: 36px;
+  }
+
+  .dev-page .sa-proc__headcol,
+  .dev-page .sa-tech__headcol,
+  .dev-page .sa-teams__headcol,
+  .dev-page .ai-auto__headcol { position: static; gap: 14px; width: auto; }
+
+  .dev-page .sa-proc__title,
+  .dev-page .sa-tech__title,
+  .dev-page .sa-teams__title,
+  .dev-page .ai-auto__title {
+    position: static;
+    width: auto;
+    margin-top: 0;
+    font-size: 32px;
+    white-space: normal;
+  }
+
+  .dev-page .sa-proc__lede,
+  .dev-page .sa-tech .sa-tech__lede,
+  .dev-page .sa-teams__lede,
+  .dev-page .ai-auto__lede {
+    position: static;
+    width: auto;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* process: the carousel beside the stack; its chips need 732px */
+  .dev-page .sa-proc__steps { position: relative; left: auto; top: auto; width: auto; }
+  .dev-page .pl-diagram { left: 378px; right: 0; width: auto; --pl-stack-cx: 50%; }
+  .dev-page .pl-col { display: none; }
+
+  .dev-page .sa-skills { position: static; width: auto; height: auto; transform: none; }
+  .dev-page .sa-orbit { display: none; }
+  .dev-page .sa-skills__cards { position: static; flex-wrap: wrap; justify-content: center; gap: 20px; transform: none; }
+  .dev-page .tk-card { background: rgba(255, 255, 255, 0.6); }
+
+  .dev-page .sa-teams__list { position: static; gap: 0; width: auto; }
+  .dev-page .tm__title { flex: 1 1 0; min-width: 0; font-size: 22px; line-height: 1.2; white-space: normal; }
+  .dev-page .tm__panel { width: 96px; }
+  .dev-page .tm.is-open .tm__panel { width: 420px; }
+  .dev-page .tm.is-open .tm__tile { left: 20px; }
+  .dev-page .tm__desc { left: 120px; width: 285px; font-size: 15px; line-height: 1.4; }
+
+  .dev-page .ai-auto__cards { position: static; flex-wrap: wrap; width: auto; }
+  .dev-page .au-card { width: 50%; height: 240px; }
+  .dev-page .au-card__text { top: auto; bottom: 22px; }
+
+  .dev-page .ai-cases__grid { gap: 24px; }
+  .dev-page .cf-card { gap: 20px; height: 480px; padding: 18px; }
+  .dev-page .cf-card__tags { flex-wrap: wrap; }
+  .dev-page .cf-card--wide { height: auto; }
+  .dev-page .cf-card--wide .svc-care { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .dev-page .sa-ben__art { left: auto; right: var(--shell-gutter); top: 40px; width: 240px; height: 170px; }
+  .dev-page .sa-ben__inner { position: static; width: auto; height: auto; }
+  .dev-page .sa-ben__head { width: auto; height: auto; }
+  .dev-page .sa-ben__title { width: auto; font-size: 32px; }
+  .dev-page .wp { position: relative; top: auto; width: auto; margin-top: 32px; }
+  .dev-page .wp__cols { width: 100%; }
+  .dev-page .wp-col { padding: 24px 18px; }
+  .dev-page .wp-col__body { width: 100%; }
+  .dev-page .wp-col__title { font-size: 21px; }
+  .dev-page .wp-col__text { font-size: 15px; }
+  .dev-page .wp__arrows { left: auto; right: 18px; bottom: 18px; }
+
+  .dev-page .sa-hire__frame { gap: 32px; padding-block: 32px; }
+  .dev-page .sa-hire__left,
+  .dev-page .sa-hire__right { flex: 1 1 0; width: auto; min-width: 0; padding: 0; }
+  .dev-page .sa-hire__title { font-size: 32px; white-space: normal; }
+  .dev-page .sa-hire .sa-hire__text { width: auto; font-size: 17px; }
+}
+
+@media (max-width: 768px) {
+  .dev-page .dev-get { font-size: 14px; }
+  .dev-page .sa-ben__title { width: auto; }
+  .dev-page .cf-card--wide { flex-direction: column; align-items: stretch; }
+  .dev-page .cf-card--wide .cf-card__media { flex: 0 0 auto; aspect-ratio: auto; padding: 14px; }
+  .dev-page .cf-card--wide .cf-card__body { flex: 0 0 auto; }
+}
+
+/* the slide is 302px wide for Script.js, a little more than a 320 screen's
+   panel: the inset keeps its text off the panel's edges */
+@media (max-width: 374px) {
+  .dev-page .pl-slide,
+  .dev-page .pl-controls { padding-inline: 16px; }
+}
