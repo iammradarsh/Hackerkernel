@@ -1051,27 +1051,41 @@
     });
   });
 
-  /* the contact page's own enquiry form: no endpoint yet either. Stop the
-     submit (a plain GET would put every field in the URL), check the
-     fields, then say plainly that nothing was sent. */
-  var ctForm = document.getElementById('ct-form');
-  if (ctForm) {
-    var ctBoxes = ctForm.querySelectorAll('input[name="services"]');
-    var ctStatus = ctForm.querySelector('.ct-form__status');
-    var ctPicked = function () {
-      for (var ctK = 0; ctK < ctBoxes.length; ctK++) if (ctBoxes[ctK].checked) return true;
+  /* the enquiry forms (the contact page's own and the slide-in Book a Call
+     card on every page) have no endpoint yet. Stop the submit (a plain GET
+     would reload the page with every field in the URL), check the fields,
+     then say plainly that nothing was sent. The slide-in card has no status
+     line in its markup, so it gets the contact page's one. */
+  var guardEnquiry = function (form) {
+    if (!form) return;
+    var boxes = form.querySelectorAll('input[name="services"]');
+    var status = form.querySelector('.ct-form__status');
+    if (!status) {
+      status = document.createElement('p');
+      status.className = 'ct-form__status';
+      status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
+      status.hidden = true;
+      status.innerHTML = 'This form is not connected yet, so nothing was sent. Please email <a class="ct-mail" href="mailto:hello@hackerkernel.com">hello@hackerkernel.com</a> for now.';
+      var submit = form.querySelector('[type="submit"]');
+      if (submit) submit.insertAdjacentElement('afterend', status); else form.appendChild(status);
+    }
+    var picked = function () {
+      for (var k = 0; k < boxes.length; k++) if (boxes[k].checked) return true;
       return false;
     };
-    for (var ctN = 0; ctN < ctBoxes.length; ctN++) {
-      ctBoxes[ctN].addEventListener('change', function () { ctBoxes[0].setCustomValidity(''); });
+    for (var n = 0; n < boxes.length; n++) {
+      boxes[n].addEventListener('change', function () { boxes[0].setCustomValidity(''); });
     }
-    ctForm.addEventListener('submit', function (e) {
+    form.addEventListener('submit', function (e) {
       e.preventDefault();
-      ctBoxes[0].setCustomValidity(ctPicked() ? '' : 'Please choose at least one service.');
-      if (!ctForm.reportValidity()) return;
-      if (ctStatus) ctStatus.hidden = false;
+      if (boxes.length) boxes[0].setCustomValidity(picked() ? '' : 'Please choose at least one service.');
+      if (!form.reportValidity()) return;
+      status.hidden = false;
     });
-  }
+  };
+  guardEnquiry(document.getElementById('ct-form'));
+  guardEnquiry(document.querySelector('#talk-form form'));
 
   /* ---------- Chat Bot modal ----------
      Kept as reference for future use or other pages. */

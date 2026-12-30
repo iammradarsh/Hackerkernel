@@ -7892,7 +7892,7 @@ body.is-menu-open .talk-tab {
   font-weight: 400;
   line-height: 1.35;
   color: var(--sub-text-color);
-  font-family: "poppins";
+  font-family: var(--font-poppins);
 }
 
 /* controls */
@@ -20918,7 +20918,7 @@ body.is-chatbot-open { overflow: hidden; }
 
   /* three link columns side by side, set `nowrap` so the desktop row can
      never break mid-label - both have to go together, or "Staff
-     Augumentation" pushes the panel wider than the viewport */
+     Augmentation" pushes the panel wider than the viewport */
   .cr-page .footer__cols {
     flex-direction: column;
     gap: 20px;
@@ -21655,7 +21655,7 @@ body.is-chatbot-open { overflow: hidden; }
 
   /* three link columns side by side, set `nowrap` so the desktop row can
      never break mid-label - both have to go together, or "Staff
-     Augumentation" pushes the panel wider than the viewport */
+     Augmentation" pushes the panel wider than the viewport */
   .jd-page .footer__cols {
     flex-direction: column;
     gap: 20px;
@@ -22575,7 +22575,7 @@ body.is-chatbot-open { overflow: hidden; }
 
   /* three link columns side by side, set `nowrap` so the desktop row can
      never break mid-label - both have to go together, or "Staff
-     Augumentation" pushes the panel wider than the viewport */
+     Augmentation" pushes the panel wider than the viewport */
   .id-page .footer__cols {
     flex-direction: column;
     gap: 20px;
@@ -23325,7 +23325,7 @@ body.is-chatbot-open { overflow: hidden; }
 
   /* three link columns side by side, set `nowrap` so the desktop row can
      never break mid-label - both have to go together, or "Staff
-     Augumentation" pushes the panel wider than the viewport */
+     Augmentation" pushes the panel wider than the viewport */
   .csd-page .footer__cols {
     flex-direction: column;
     gap: 20px;
