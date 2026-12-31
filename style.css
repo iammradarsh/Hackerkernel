@@ -28115,6 +28115,11 @@ html.hk-loading { scrollbar-gutter: stable; }
 @keyframes gpx-rock { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
 @keyframes gpx-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.25; transform: scale(0.6); } }
 
+/* Script.js draws the turning globe on a canvas over the picture, and hides
+   the picture once it has drawn */
+.gpx__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gpx__map.has-canvas .gpx__earth { visibility: hidden; }
+
 /* the route between the offices, and what moves on it */
 .gpx__plane { fill: var(--primary-color, #e8323c); opacity: 0; }
 .gpx__globe.is-in .gpx__plane { animation: gpx-plane-in 0.3s 1.6s forwards; }

@@ -1117,19 +1117,193 @@
     window.setInterval(gpxTick, 30000);
   }
 
+  /* ---------- Global Presence: the globe turns like the Earth ----------
+     The globe is drawn on a canvas from assets/presence/world.js (loaded
+     only when this section exists), in the same orthographic view as
+     assets/presence/globe.svg, which stays as the picture until it is
+     ready, or if it never loads. When the section scrolls into view the
+     Earth turns one full circle west to east and comes to rest with both
+     offices on show; the route, pins and cards then come in, and the
+     globe keeps creeping a few degrees to and fro so it never looks
+     frozen. The pins and the route ride on the globe; the cards stay put. */
   var gpxGlobe = document.querySelector('.gpx__globe');
-  if (gpxGlobe && window.IntersectionObserver) {
-    gpxGlobe.classList.add('is-armed');
-    var gpxFly = gpxGlobe.querySelector('.gpx__plane animateMotion');
-    var gpxStill = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var gpxIo = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
+  if (gpxGlobe) (function () {
+    var map = gpxGlobe.querySelector('.gpx__map');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fly = gpxGlobe.querySelector('.gpx__plane animateMotion');
+    var marks = gpxGlobe.querySelectorAll('.gpx__mark');
+    var arc = gpxGlobe.querySelector('.gpx__arc');
+    var VIEW_LON = 5, VIEW_LAT = 45, R = 480;           /* fitted to globe.svg */
+    var CITIES = [[-75.75, 39.68], [77.41, 23.26]];      /* Newark, Bhopal */
+    var RAD = Math.PI / 180;
+    var sinP = Math.sin(VIEW_LAT * RAD), cosP = Math.cos(VIEW_LAT * RAD);
+    var canvas, ctx, world, grat, lon0 = VIEW_LON, size = 0;
+    var entered = false, running = false, spinning = false, inView = false, t0 = 0;
+
+    /* lon/lat to [x, y, depth] in the 1000-unit square; depth > 0 is the near side */
+    function project(lon, lat) {
+      var l = (lon - lon0) * RAD, p = lat * RAD, cp = Math.cos(p);
+      return [500 + R * cp * Math.sin(l),
+              500 - R * (cosP * Math.sin(p) - sinP * cp * Math.cos(l)),
+              sinP * Math.sin(p) + cosP * cp * Math.cos(l)];
+    }
+    function edge(a, b) {                               /* where a line crosses the rim */
+      var t = a[2] / (a[2] - b[2]);
+      var x = a[0] + (b[0] - a[0]) * t - 500, y = a[1] + (b[1] - a[1]) * t - 500;
+      var k = R / (Math.sqrt(x * x + y * y) || 1);
+      return [500 + x * k, 500 + y * k];
+    }
+    /* a line: only its near-side stretches are drawn, each ending at the rim */
+    function line(flat) {
+      var prev = null, n = flat.length / 2;
+      for (var i = 0; i < n; i++) {
+        var cur = project(flat[2 * i], flat[2 * i + 1]);
+        if (cur[2] > 0) {
+          if (!prev) ctx.moveTo(cur[0], cur[1]);
+          else if (prev[2] <= 0) { var e = edge(prev, cur); ctx.moveTo(e[0], e[1]); ctx.lineTo(cur[0], cur[1]); }
+          else ctx.lineTo(cur[0], cur[1]);
+        } else if (prev && prev[2] > 0) { var x = edge(prev, cur); ctx.lineTo(x[0], x[1]); }
+        prev = cur;
+      }
+    }
+    /* a shape: the hidden side is cut away and the cut closed along the rim,
+       so the fill stops at the edge of the globe */
+    function ring(flat) {
+      var n = flat.length / 2, pts = [], i, vis = 0;
+      for (i = 0; i < n; i++) { var q = project(flat[2 * i], flat[2 * i + 1]); pts.push(q); if (q[2] > 0) vis++; }
+      if (!vis) return;
+      if (vis === n) {
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (i = 1; i < n; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.closePath();
+        return;
+      }
+      var s = 0; while (pts[s][2] > 0) s++;             /* begin on the hidden side */
+      var prev = pts[s], exitAng = null, firstAng = null;
+      for (var j = 1; j <= n; j++) {
+        var cur = pts[(s + j) % n];
+        if (prev[2] <= 0 && cur[2] > 0) {
+          var e = edge(prev, cur), ang = Math.atan2(e[1] - 500, e[0] - 500);
+          if (exitAng === null) { ctx.moveTo(e[0], e[1]); firstAng = ang; }
+          else rimTo(exitAng, ang);
+          ctx.lineTo(cur[0], cur[1]);
+        } else if (prev[2] > 0 && cur[2] > 0) {
+          ctx.lineTo(cur[0], cur[1]);
+        } else if (prev[2] > 0) {
+          var x = edge(prev, cur);
+          ctx.lineTo(x[0], x[1]);
+          exitAng = Math.atan2(x[1] - 500, x[0] - 500);
+        }
+        prev = cur;
+      }
+      if (exitAng !== null) { rimTo(exitAng, firstAng); ctx.closePath(); }
+    }
+    function rimTo(from, to) {                          /* the shorter way round the rim */
+      var d = to - from;
+      while (d > Math.PI) d -= 2 * Math.PI;
+      while (d < -Math.PI) d += 2 * Math.PI;
+      ctx.arc(500, 500, R, from, from + d, d < 0);
+    }
+    function graticule() {
+      var g = [], lo, la, line;
+      for (lo = -180; lo < 180; lo += 10) {
+        var full = lo % 90 === 0; line = [];
+        for (la = full ? -90 : -80; la <= (full ? 90 : 80); la += 2.5) line.push(lo, la);
+        g.push(line);
+      }
+      for (la = -80; la <= 80; la += 10) {
+        line = []; for (lo = -180; lo <= 180; lo += 2.5) line.push(lo, la); g.push(line);
+      }
+      return g;
+    }
+
+    function draw() {
+      var w = map.clientWidth; if (!w) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), px = Math.round(w * dpr);
+      if (px !== size) { canvas.width = canvas.height = size = px; }
+      ctx.setTransform(px / 1000, 0, 0, px / 1000, 0, 0);
+      ctx.clearRect(0, 0, 1000, 1000);
+      ctx.beginPath(); ctx.arc(500, 500, R, 0, 2 * Math.PI); ctx.fillStyle = '#fff'; ctx.fill();
+      ctx.lineJoin = 'round';
+      [0, 1].forEach(function (hi) {
+        ctx.beginPath();
+        world.c.forEach(function (c) { if (c[0] === hi) c[1].forEach(ring); });
+        ctx.fillStyle = hi ? '#ED313A' : '#e6e6e6'; ctx.fill('evenodd');
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 0.6; ctx.stroke();
+      });
+      ctx.beginPath(); grat.forEach(line);
+      ctx.strokeStyle = '#d2d2d2'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(500, 500, R, 0, 2 * Math.PI);
+      ctx.strokeStyle = '#cfcfcf'; ctx.lineWidth = 1.2; ctx.stroke();
+      /* the pins and route ride on the globe */
+      var a = project(CITIES[0][0], CITIES[0][1]), b = project(CITIES[1][0], CITIES[1][1]);
+      if (marks[0]) { marks[0].style.setProperty('--x', a[0] / 10 + '%'); marks[0].style.setProperty('--y', a[1] / 10 + '%'); }
+      if (marks[1]) { marks[1].style.setProperty('--x', b[0] / 10 + '%'); marks[1].style.setProperty('--y', b[1] / 10 + '%'); }
+      if (arc) {
+        var dx = (a[0] - 135.4 + b[0] - 920.4) / 2, dy = (a[1] - 325.3 + b[1] - 460.2) / 2;
+        arc.setAttribute('d', 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' C ' + (300 + dx).toFixed(1) + ' ' + (90 + dy).toFixed(1) + ' ' + (760 + dx).toFixed(1) + ' ' + (110 + dy).toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1));
+      }
+    }
+
+    function land() {
+      if (entered) return; entered = true;
       gpxGlobe.classList.add('is-in');
-      if (gpxFly && !gpxStill && gpxFly.beginElementAt) gpxFly.beginElementAt(1.6);
-      gpxIo.disconnect();
-    }, { threshold: 0.3 });
-    gpxIo.observe(gpxGlobe);
-  }
+      if (fly && !still && fly.beginElementAt) fly.beginElementAt(1.6);
+    }
+    function frame(now) {
+      if (!t0) t0 = now;
+      var t = now - t0, SPIN = 3200;
+      if (spinning) {
+        var k = Math.min(t / SPIN, 1), e = 1 - Math.pow(1 - k, 3);
+        lon0 = VIEW_LON + 360 * (1 - e);                /* the Earth turns west to east */
+        if (k >= 1) { spinning = false; t0 = now; lon0 = VIEW_LON; land(); }
+      } else {
+        lon0 = VIEW_LON + 3 * Math.sin(t / 24000 * 2 * Math.PI);
+      }
+      draw();
+      if (inView || spinning) requestAnimationFrame(frame); else running = false;
+    }
+    function run() { if (!running && !still && canvas) { running = true; requestAnimationFrame(frame); } }
+
+    function ready() {
+      world = window.HK_WORLD; if (!world || canvas) return;
+      grat = graticule();
+      canvas = document.createElement('canvas');
+      canvas.className = 'gpx__canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+      ctx = canvas.getContext('2d');
+      var pic = map.querySelector('.gpx__earth');
+      map.insertBefore(canvas, pic ? pic.nextSibling : map.firstChild);
+      draw();
+      map.classList.add('has-canvas');
+      window.addEventListener('resize', function () { if (!running) draw(); });
+      if (inView && !entered) { spinning = !still; if (spinning) run(); else land(); }
+    }
+
+    if (window.IntersectionObserver) {
+      gpxGlobe.classList.add('is-armed');
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (!inView) return;
+        if (!entered) {
+          if (canvas && !still) { spinning = true; t0 = 0; }
+          else if (!canvas) { setTimeout(function () { if (!canvas) land(); }, 1500); }
+          else land();
+        }
+        run();
+      }, { threshold: 0.3 }).observe(gpxGlobe);
+    }
+
+    var tag = document.querySelector('script[src$="Script.js"]');
+    var root = tag ? tag.getAttribute('src').replace(/Script\.js$/, '') : '';
+    if (window.HK_WORLD) ready();
+    else {
+      var s = document.createElement('script');
+      s.src = root + 'assets/presence/world.js';
+      s.onload = ready;
+      document.body.appendChild(s);
+    }
+  })();
 
   /* ---------- Chat Bot modal ----------
      Kept as reference for future use or other pages. */
