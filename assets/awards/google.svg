@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" font-family="Gilroy, 'Segoe UI', Arial, sans-serif">
+<defs><linearGradient id="half"><stop offset=".5" stop-color="#fbbc04"/><stop offset=".5" stop-color="#d9d9d9"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path d="M100.0 8.0 L176.2 52.0 L176.2 140.0 L100.0 184.0 L23.8 140.0 L23.8 52.0 Z" fill="#ffffff" stroke="#e6e6e6" stroke-width="2"/>
+<path d="M100.0 8.0 L176.2 52.0 L176.2 140.0 L100.0 184.0 L23.8 140.0 L23.8 52.0 Z" fill="url(#sheen)"/>
+<path d="M100.0 18.0 L167.5 57.0 L167.5 135.0 L100.0 174.0 L32.5 135.0 L32.5 57.0 Z" fill="none" stroke="#e3e3e3" stroke-width="1.5"/>
+<text x="100" y="62" text-anchor="middle" font-size="21" font-weight="800" fill="#202124"><tspan fill="#4285f4">G</tspan><tspan fill="#ea4335">o</tspan><tspan fill="#fbbc04">o</tspan><tspan fill="#4285f4">g</tspan><tspan fill="#34a853">l</tspan><tspan fill="#ea4335">e</tspan></text>
+<text x="100" y="112" text-anchor="middle" font-size="40" font-weight="800" fill="#202124">4.4</text><polygon points="66.0,125.5 67.7,129.6 72.2,130.0 68.8,132.9 69.8,137.3 66.0,134.9 62.2,137.3 63.2,132.9 59.8,130.0 64.3,129.6" fill="#fbbc04"/><polygon points="83.0,125.5 84.7,129.6 89.2,130.0 85.8,132.9 86.8,137.3 83.0,134.9 79.2,137.3 80.2,132.9 76.8,130.0 81.3,129.6" fill="#fbbc04"/><polygon points="100.0,125.5 101.7,129.6 106.2,130.0 102.8,132.9 103.8,137.3 100.0,134.9 96.2,137.3 97.2,132.9 93.8,130.0 98.3,129.6" fill="#fbbc04"/><polygon points="117.0,125.5 118.7,129.6 123.2,130.0 119.8,132.9 120.8,137.3 117.0,134.9 113.2,137.3 114.2,132.9 110.8,130.0 115.3,129.6" fill="#fbbc04"/><polygon points="134.0,125.5 135.7,129.6 140.2,130.0 136.8,132.9 137.8,137.3 134.0,134.9 130.2,137.3 131.2,132.9 127.8,130.0 132.3,129.6" fill="url(#half)"/>
+<path d="M38 158h124l-8 11 8 11H38l8-11z" fill="#4285f4"/>
+<text x="100" y="173" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1.6" fill="#fff">100 REVIEWS</text>
+</svg>

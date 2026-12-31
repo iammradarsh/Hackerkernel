@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" font-family="Gilroy, 'Segoe UI', Arial, sans-serif">
+<defs><linearGradient id="half"><stop offset=".5" stop-color="#ffd24a"/><stop offset=".5" stop-color="rgba(255,255,255,.28)"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path d="M100.0 8.0 L176.2 52.0 L176.2 140.0 L100.0 184.0 L23.8 140.0 L23.8 52.0 Z" fill="#1d2a44" stroke="none" stroke-width="2"/>
+<path d="M100.0 8.0 L176.2 52.0 L176.2 140.0 L100.0 184.0 L23.8 140.0 L23.8 52.0 Z" fill="url(#sheen)"/>
+<path d="M100.0 18.0 L167.5 57.0 L167.5 135.0 L100.0 174.0 L32.5 135.0 L32.5 57.0 Z" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
+<text x="100" y="62" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff">ISO 27001</text>
+<path d="M100 78 82 85v14c0 11 7.5 20.5 18 23.5 10.5-3 18-12.5 18-23.5V85z" fill="none" stroke="#c9a24a" stroke-width="3.2" stroke-linejoin="round"/><path d="m91 101 6 6 12-12" fill="none" stroke="#c9a24a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><text x="100" y="140" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.5" fill="rgba(255,255,255,.72)">INFORMATION SECURITY</text>
+<path d="M38 158h124l-8 11 8 11H38l8-11z" fill="#c9a24a"/>
+<text x="100" y="173" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="1.6" fill="#fff">CERTIFIED</text>
+</svg>
