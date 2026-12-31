@@ -28069,35 +28069,78 @@ html.hk-loading { scrollbar-gutter: stable; }
   stroke-linejoin: round;
 }
 
-/* the working day so far, as ticks: done in black, still to come in grey */
-.gpx-card__bar {
+/* day or night where the office is: a warm strip with a turning sun, or a
+   cool one with a rocking moon and two twinkling stars; Script.js sets
+   .is-night and fills the weekday */
+.gpx-card__sky {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.gpx-card__track {
-  position: relative;
-  flex: 1;
-  height: 18px;
-  background: repeating-linear-gradient(90deg, #d4d4d4 0 1.5px, transparent 1.5px 4px);
-}
-
-.gpx-card__track i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--p, 0%);
-  background: repeating-linear-gradient(90deg, #111 0 1.5px, transparent 1.5px 4px);
-  transition: width 0.6s ease;
-}
-
-.gpx-card__pct {
-  flex: none;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 999px;
+  background: #fff6e6;
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  font-size: 12px;
-  color: #2b2b2b;
+  font-size: 11.5px;
+  color: #6b4a12;
+  transition: background 0.4s ease, color 0.4s ease;
 }
+
+.gpx-card.is-night .gpx-card__sky { background: #eef0f8; color: #2f3a5c; }
+
+.gpx-card__state { flex: 1; }
+.gpx-card__day { flex: none; opacity: 0.75; }
+
+.gpx-sky { flex: none; width: 18px; height: 18px; overflow: visible; }
+
+.gpx-sky__sun circle { fill: #f5a524; }
+.gpx-sky__rays {
+  fill: none;
+  stroke: #f5a524;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transform-origin: 12px 12px;
+  animation: gpx-spin 9s linear infinite;
+}
+
+.gpx-sky__moon { display: none; transform-origin: 12px 12px; animation: gpx-rock 5s ease-in-out infinite; }
+.gpx-sky__moon > path:first-child { fill: #4a5a8c; }
+.gpx-sky__star { fill: #f2b93b; transform-box: fill-box; transform-origin: center; animation: gpx-twinkle 2.4s ease-in-out infinite; }
+.gpx-sky__star--2 { animation-delay: -1.2s; }
+
+.gpx-card.is-night .gpx-sky__sun { display: none; }
+.gpx-card.is-night .gpx-sky__moon { display: inline; }
+
+@keyframes gpx-spin { to { transform: rotate(360deg); } }
+@keyframes gpx-rock { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+@keyframes gpx-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.25; transform: scale(0.6); } }
+
+/* the route between the offices, and what moves on it */
+.gpx__plane { fill: var(--primary-color, #e8323c); opacity: 0; }
+.gpx__globe.is-in .gpx__plane { animation: gpx-plane-in 0.3s 1.6s forwards; }
+@keyframes gpx-plane-in { to { opacity: 1; } }
+
+.gpx__mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--primary-color, #e8323c);
+  opacity: 0;
+}
+.gpx__globe.is-in .gpx__mark::after { animation: gpx-pulse 2.4s 1.2s ease-out infinite; }
+.gpx__globe.is-in .gpx__mark--2::after { animation-delay: 2.4s; }
+@keyframes gpx-pulse { 0% { opacity: 0.9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+
+/* the entrance, only once the script has armed it (no script: all shown) */
+.gpx__globe.is-armed .gpx__arc { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.gpx__globe.is-armed .gpx__mark { transform: scale(0); }
+.gpx__globe.is-armed .gpx-card { opacity: 0; transform: translateY(14px); }
+.gpx__globe.is-in .gpx__arc { stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s; }
+.gpx__globe.is-in .gpx__mark { transform: scale(1); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.gpx__globe.is-in .gpx__mark--2 { transition-delay: 1.6s; }
+.gpx__globe.is-in .gpx-card { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.gpx__globe.is-in .gpx-card--us { transition-delay: 0.35s; }
+.gpx__globe.is-in .gpx-card--in { transition-delay: 1.75s; }
 
 .gpx__side {
   display: flex;
@@ -28179,7 +28222,12 @@ html.hk-loading { scrollbar-gutter: stable; }
 .gpx__logo { flex: none; width: 28px; height: 28px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gpx-card__track i { transition: none; }
+  .gpx-sky__rays, .gpx-sky__moon, .gpx-sky__star { animation: none; }
+  .gpx__plane { display: none; }
+  .gpx__globe.is-in .gpx__mark::after { animation: none; }
+  .gpx__globe.is-armed .gpx__arc,
+  .gpx__globe.is-armed .gpx__mark,
+  .gpx__globe.is-armed .gpx-card { stroke-dashoffset: 0; transform: none; opacity: 1; transition: none; }
 }
 
 /* tablets: the heading goes on top, the globe below it */

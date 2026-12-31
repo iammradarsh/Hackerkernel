@@ -1087,10 +1087,11 @@
   guardEnquiry(document.getElementById('ct-form'));
   guardEnquiry(document.querySelector('#talk-form form'));
 
-  /* ---------- Global Presence: each office card's live time and workday ----------
-     The clock is the office's local time; the bar fills across its working
-     day, 9:00 to 18:00 local, Monday to Friday, and reads "Closed" outside
-     it. Nothing here is a claim about the team: it is only the clock. */
+  /* ---------- Global Presence: each office card's live time, day or night ----------
+     The clock is the office's local time; 6:00 to 18:00 there counts as day
+     (a sun), the rest as night (a moon), with the local weekday beside it.
+     Once the globe scrolls into view the route draws from Newark to Bhopal,
+     the pins land, the cards rise in and a dot starts flying the route. */
   var gpxCards = document.querySelectorAll('[data-gpx-tz]');
   if (gpxCards.length && window.Intl && Intl.DateTimeFormat) {
     var gpxTick = function () {
@@ -1099,24 +1100,35 @@
         var tz = card.getAttribute('data-gpx-tz');
         try {
           var parts = {};
-          new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true, weekday: 'short' })
+          new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit', hour12: true, weekday: 'long' })
             .formatToParts(now).forEach(function (p) { parts[p.type] = p.value; });
           var h24 = +new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }).format(now) % 24;
-          var mins = h24 * 60 + (+parts.minute);
-          var weekend = parts.weekday === 'Sat' || parts.weekday === 'Sun';
+          var day = h24 >= 6 && h24 < 18;
           card.querySelector('.gpx-card__clock').textContent = parts.hour + ':' + parts.minute + ' ' + parts.dayPeriod;
-          var open = !weekend && mins >= 540 && mins < 1080;
-          var pct = open ? Math.round((mins - 540) / 540 * 100) : 0;
-          var fill = card.querySelector('.gpx-card__track i');
-          if (fill) fill.style.setProperty('--p', pct + '%');
-          var label = card.querySelector('.gpx-card__pct');
-          if (label) label.textContent = open ? pct + '%' : 'Closed';
-          card.classList.toggle('is-open', open);
+          var state = card.querySelector('.gpx-card__state');
+          if (state) state.textContent = day ? 'Daytime' : 'Night-time';
+          var wd = card.querySelector('.gpx-card__day');
+          if (wd) wd.textContent = parts.weekday;
+          card.classList.toggle('is-night', !day);
         } catch (err) { /* an unknown zone leaves the card as authored */ }
       });
     };
     gpxTick();
     window.setInterval(gpxTick, 30000);
+  }
+
+  var gpxGlobe = document.querySelector('.gpx__globe');
+  if (gpxGlobe && window.IntersectionObserver) {
+    gpxGlobe.classList.add('is-armed');
+    var gpxFly = gpxGlobe.querySelector('.gpx__plane animateMotion');
+    var gpxStill = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var gpxIo = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      gpxGlobe.classList.add('is-in');
+      if (gpxFly && !gpxStill && gpxFly.beginElementAt) gpxFly.beginElementAt(1.6);
+      gpxIo.disconnect();
+    }, { threshold: 0.3 });
+    gpxIo.observe(gpxGlobe);
   }
 
   /* ---------- Chat Bot modal ----------
