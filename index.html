@@ -1010,8 +1010,8 @@
             <img class="bg" src="assets/industry-bg.png" alt="">
             <div class="ind-card__head"><img src="assets/ind-realestate.svg" alt=""><p>Real Estate</p></div>
             <div class="ind-card__foot">
-              <p class="ind-card__desc">CRMs, listing platforms and deal workflows for commercial and residential real estate teams.</p>
-              <p class="ind-card__proof"><b>Proof:</b> Mortgage Assist Pro &middot; Salesforce for CRE</p>
+              <p class="ind-card__desc">CRMs, AI lead qualification and deal workflows for commercial and residential real estate teams.</p>
+              <p class="ind-card__proof"><b>Proof:</b> AI Real Estate Lead Qualification Bot &middot; Salesforce for CRE</p>
             </div>
           </article>
 
@@ -1274,7 +1274,10 @@
           <h2 class="aw-sec__title" id="aw-title">Awards &amp; <em>Recognition</em></h2>
           <p class="aw-sec__lede">Rated by the platforms clients use to choose a partner, and covered by the national press: a Bhopal startup that began in 2015 with less than &#8377;5,000.</p>
         </div>
-        <p class="aw-sec__num"><span class="aw-sec__fig">10</span><span class="aw-sec__unit">media<br>features</span></p>
+        <!-- the doc's fallback while the press cards are hidden: HackerKernel
+             began in 2015, so 11+ years holds until its 2027 anniversary; make it 12+
+             from then -->
+        <p class="aw-sec__num"><span class="aw-sec__fig">11+</span><span class="aw-sec__unit">years</span></p>
       </div>
 
       <!-- Ratings row, after fluper.com's awards row: a looping row of award
@@ -1379,6 +1382,10 @@
         </div>
       </div>
 
+      <!-- "In the news" is HIDDEN FOR NOW (2 Jan 2027, at the user's request):
+           take out the wrapper's `hidden` and inline display:none to show the
+           story cards again. -->
+      <div class="aw-news" hidden style="display:none">
       <p class="aw-group__label">In the news</p>
       <ul class="aw-stories">
         <li class="aw-story aw-story--lead">
@@ -1417,8 +1424,11 @@
           </a>
         </li>
       </ul>
+      </div>
 
-      <div class="aw-also">
+      <!-- "Also featured in" is hidden with "In the news", for the same
+           reason: remove `hidden` and the inline display:none to show it. -->
+      <div class="aw-also" hidden style="display:none">
         <p class="aw-also__label">Also featured in</p>
         <ul class="aw-also__logos">
           <li><img src="assets/press/money-bhaskar.png" alt="Money Bhaskar" width="92" height="92" loading="lazy"></li>
