@@ -1401,7 +1401,10 @@
            row: make it a looping carousel like Row A once there are enough
            to fill the width. Each award is also in the Organization schema's
            "award" list in <head>: keep the two in step. -->
-      <div class="aw-awards">
+      <!-- HIDDEN FOR NOW (2 Jan 2027): its four cards repeat Row A, so it
+           waits for its own awards, cards 1, 6 and 7. To show it, take off
+           hidden and the inline display:none. -->
+      <div class="aw-awards" hidden style="display:none">
         <div class="awd-sec__head">
           <div class="sec-badge sec-badge--white"><b>#</b>Our&nbsp;Awards</div>
           <h2 class="awd-sec__title" id="aw-awards-title">Awards by <em>Global Leaders</em></h2>
