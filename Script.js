@@ -244,7 +244,7 @@
   var CLUTCH = 'https://clutch.co/profile/hackerkernel#reviews';
   var REVIEW_POOL = [
     /* row 1 */
-    { who: 'iqbal', name: 'Iqbal Khan', role: 'Global Entrepreneur', src: 'linkedin', tone: 'blue',
+    { who: 'iqbal', name: 'Iqbal Khan', role: 'CEO, Adam Impex', src: 'linkedin', tone: 'blue',
       quote: 'I had the pleasure of working with Mr. Hussain Safi on a couple of projects and found him extremely professional, humble, and genuinely kind.' },
     { who: 'carter', name: 'Carter Calhoun', role: 'Director of Development, El Nido Family Centers, USA', src: 'linkedin', tone: 'green',
       quote: 'With HackerKernel, Husain leads a tremendous talent pool, and is capable of implementing complex projects with attention to detail and adherence to budgets.' },
@@ -266,7 +266,7 @@
       quote: 'Husain is a hardworking developer and a wonderful person to work with. He takes good care of his customers requirements and adds value to what is expected.' },
     { who: 'carter', name: 'Carter Calhoun', role: 'CEO, Give River, Los Angeles', src: 'clutch', tone: 'green',
       quote: 'The company described the HackerKernel team&rsquo;s project management as exceptional. The vendor was always responsive, communicative, interested, and engaged.' },
-    { who: 'iqbal', name: 'Iqbal Khan', role: 'Global Entrepreneur', src: 'linkedin', tone: 'blue',
+    { who: 'iqbal', name: 'Iqbal Khan', role: 'CEO, Adam Impex', src: 'linkedin', tone: 'blue',
       quote: 'His dedication and commitment were truly impressive. He is an incredible person, and I highly recommend him.' }
   ];
   var REVIEW_ROW_START = [0, 6];   /* where each row's authored run begins */
