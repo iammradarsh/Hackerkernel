@@ -14166,6 +14166,21 @@ body.is-menu-open .talk-tab {
    way before the heading column does */
 .home-faq .tv-faq__list { flex: 0 1 620px; width: auto; min-width: 0; }
 
+/* Side by side (above 900): the heading and "Still have a question?" sit
+   together and stay in view while the ten rows scroll past, instead of the
+   base column's space-between leaving a tall gap beside the list. Sticky
+   needs the shell's overflow: clip, not hidden. Below 900 the column is
+   display: contents, so none of this applies there. */
+@media (min-width: 901px) {
+  .home-faq .tv-faq__col {
+    position: sticky;
+    top: 110px;
+    align-self: flex-start;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+}
+
 .home-faq .tv-q { cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
 
 @media (hover: hover) and (pointer: fine) {

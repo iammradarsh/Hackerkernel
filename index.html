@@ -17,7 +17,8 @@
   <link rel="icon" type="image/png" href="assets/hk-logo.png">
   <link rel="stylesheet" href="style.css">
 
-  <!-- Structured data: company, website and the hero video. Addresses are the
+  <!-- Structured data: company, website, the hero video and the FAQ (kept
+       word for word with the FAQ section). Addresses are the
        two in the live site's footer; change them here if an office moves. -->
   <script type="application/ld+json">
   {
@@ -81,6 +82,92 @@
         "publisher": {
           "@id": "https://hackerkernel.com/#organization"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://hackerkernel.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does HackerKernel do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HackerKernel is an AI-enabled product engineering company. Our 200+ in-house engineers design, build and scale AI solutions, SaaS products, Salesforce systems, mobile and web apps and ERP software for startups and global brands, and we add expert developers to your team through staff augmentation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you use AI in software development?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We build AI features such as agents, chatbots, RAG search and document processing into your product, and our engineers use AI coding tools like Claude Code to move faster. Every line is still reviewed, tested and owned by a senior engineer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does your development process work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Seven steps: requirement gathering, business analysis, UI/UX design, product development, quality analysis, deployment and ongoing support. You get a dedicated project manager and see working software at every stage, not only on launch day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does it cost to build an app or software product, and how long does it take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cost and timeline depend on scope: the features, platforms and integrations you need. After a free 30-minute call with a senior engineer, we share a clear estimate of cost and timeline, with an MVP option if you want to launch faster."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I hire dedicated developers for my own team?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Through staff augmentation you interview every developer first, start with a 10-day free trial, and work with full time-zone overlap. You can add one engineer or a full dedicated team with a project manager and QA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which countries and industries do you work with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We work with clients across the USA, UK, Europe, the Middle East, Africa and Australia, from our offices in Newark, Delaware and Bhopal, India. Our main industries are fintech, healthcare, eCommerce, media, real estate and travel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my idea and data be kept confidential?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We sign an NDA on request before you share any detail, and we are ISO 27001 certified for information security. Access to your code, data and systems is limited to the people working on your project."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who owns the source code after the project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You do. Every line of code, design file and credential we produce is handed over to you at the end of the engagement, with full ownership and no lock-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer support after launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We offer ongoing maintenance, bug fixes, performance monitoring and new feature work after launch, on a monthly plan or as needed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get started?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Book a free 30-minute call. Tell us what you are building, and we will suggest the right team, stack and next steps, usually within one business day."
+            }
+          }
+        ]
       }
     ]
   }
@@ -1510,10 +1597,11 @@
          The Travel Tech page's FAQ component (.tv-faq / .tv-q), re-laid for the
          home page by .home-faq in style.css. Script.js opens one row at a time
          off the list's id, so the id must stay "tv-faq-list".
-         DRAFT COPY for approval: every answer repeats a promise the site already
-         makes (the process steps, the free 30-minute call, NDA, ISO 27001,
-         interview-first hiring, the 10-day trial, time-zone overlap, code
-         ownership). Change none of them into a new promise without checking. -->
+         Copy: Homepage v4 Updates (Jan 2027), point 5. The FAQPage schema in
+         <head> carries the same questions and answers word for word: change
+         both together. If the list must go back to 7, the doc drops "Do you
+         offer support after launch?" and "Which countries and industries"
+         first. -->
     <section class="tv-faq home-faq" id="faq" aria-labelledby="faq-title">
       <div class="tv-faq__inner">
 
@@ -1532,9 +1620,10 @@
               <p class="tv-faq__stilltext">Talk to a senior engineer, not a salesperson. Our team is ready to guide you through every step.</p>
             </div>
 
-            <a class="tv-chat" href="#contact" data-chat>
+            <!-- opens the chat window; /contact/ is where it goes without script -->
+            <a class="tv-chat" href="/contact/" data-chat>
               <span class="tv-chat__row">
-                <span class="tv-chat__label">Chat with Expert</span>
+                <span class="tv-chat__label">Chat with an Expert</span>
                 <span class="tv-chat__mark">
                   <img src="assets/travel/fq-ring.svg" alt="">
                   <i></i>
@@ -1550,7 +1639,15 @@
           <button class="tv-q is-open" type="button" aria-expanded="true">
             <span class="tv-q__body">
               <span class="tv-q__title">What does HackerKernel do?</span>
-              <span class="tv-q__answer">We are an AI-enabled product engineering company. Our in-house engineers design, build and scale AI solutions, Salesforce, mobile and web apps, ERP and SaaS products for startups and global brands.</span>
+              <span class="tv-q__answer">HackerKernel is an AI-enabled product engineering company. Our 200+ in-house engineers design, build and scale AI solutions, SaaS products, Salesforce systems, mobile and web apps and ERP software for startups and global brands, and we add expert developers to your team through staff augmentation.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">How do you use AI in software development?</span>
+              <span class="tv-q__answer">We build AI features such as agents, chatbots, RAG search and document processing into your product, and our engineers use AI coding tools like Claude Code to move faster. Every line is still reviewed, tested and owned by a senior engineer.</span>
             </span>
             <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
           </button>
@@ -1558,15 +1655,15 @@
           <button class="tv-q" type="button" aria-expanded="false">
             <span class="tv-q__body">
               <span class="tv-q__title">How does your development process work?</span>
-              <span class="tv-q__answer">Seven steps: requirement gathering, business analysis, UI/UX design, product development, quality analysis, deployment and ongoing client support. You see the work at every stage, not only on launch day.</span>
+              <span class="tv-q__answer">Seven steps: requirement gathering, business analysis, UI/UX design, product development, quality analysis, deployment and ongoing support. You get a dedicated project manager and see working software at every stage, not only on launch day.</span>
             </span>
             <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
           </button>
 
           <button class="tv-q" type="button" aria-expanded="false">
             <span class="tv-q__body">
-              <span class="tv-q__title">How much does a project cost, and how long does it take?</span>
-              <span class="tv-q__answer">Both depend on scope: the features, platforms and integrations you need. After a free 30-minute call with a senior engineer, we share a clear estimate of cost and timeline.</span>
+              <span class="tv-q__title">How much does it cost to build an app or software product, and how long does it take?</span>
+              <span class="tv-q__answer">Cost and timeline depend on scope: the features, platforms and integrations you need. After a free 30-minute call with a senior engineer, we share a clear estimate of cost and timeline, with an MVP option if you want to launch faster.</span>
             </span>
             <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
           </button>
@@ -1574,7 +1671,15 @@
           <button class="tv-q" type="button" aria-expanded="false">
             <span class="tv-q__body">
               <span class="tv-q__title">Can I hire dedicated developers for my own team?</span>
-              <span class="tv-q__answer">Yes. Through staff augmentation you interview every developer first, start with a 10-day free trial, and work with full time-zone overlap.</span>
+              <span class="tv-q__answer">Yes. Through staff augmentation you interview every developer first, start with a 10-day free trial, and work with full time-zone overlap. You can add one engineer or a full dedicated team with a project manager and QA.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
+              <span class="tv-q__title">Which countries and industries do you work with?</span>
+              <span class="tv-q__answer">We work with clients across the USA, UK, Europe, the Middle East, Africa and Australia, from our offices in Newark, Delaware and Bhopal, India. Our main industries are fintech, healthcare, eCommerce, media, real estate and travel.</span>
             </span>
             <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
           </button>
@@ -1582,7 +1687,7 @@
           <button class="tv-q" type="button" aria-expanded="false">
             <span class="tv-q__body">
               <span class="tv-q__title">Will my idea and data be kept confidential?</span>
-              <span class="tv-q__answer">Yes. We sign an NDA on request before you share any detail, and we are ISO 27001 certified for information security.</span>
+              <span class="tv-q__answer">Yes. We sign an NDA on request before you share any detail, and we are ISO 27001 certified for information security. Access to your code, data and systems is limited to the people working on your project.</span>
             </span>
             <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
           </button>
@@ -1597,8 +1702,16 @@
 
           <button class="tv-q" type="button" aria-expanded="false">
             <span class="tv-q__body">
+              <span class="tv-q__title">Do you offer support after launch?</span>
+              <span class="tv-q__answer">Yes. We offer ongoing maintenance, bug fixes, performance monitoring and new feature work after launch, on a monthly plan or as needed.</span>
+            </span>
+            <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
+          </button>
+
+          <button class="tv-q" type="button" aria-expanded="false">
+            <span class="tv-q__body">
               <span class="tv-q__title">How do I get started?</span>
-              <span class="tv-q__answer">Book a free 30-minute call. Tell us what you are building, and we will suggest the right team and stack for it.</span>
+              <span class="tv-q__answer">Book a free 30-minute call. Tell us what you are building, and we will suggest the right team, stack and next steps, usually within one business day.</span>
             </span>
             <span class="tv-q__toggle"><img src="assets/travel/fq-caret-down.svg" alt=""></span>
           </button>
