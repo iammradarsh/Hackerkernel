@@ -28267,6 +28267,19 @@ html.hk-loading { scrollbar-gutter: stable; }
 /* Script.js draws the turning globe on a canvas over the picture, and hides
    the picture once it has drawn */
 .gpx__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* the globe can be turned by hand (Script.js): a grab cursor, sideways
+   swipes on a phone turn it while up/down still scrolls the page. The pins,
+   cards and route ride with it; whatever is on the far side of the Earth
+   hides until it comes round again. */
+.gpx__map.has-canvas { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.gpx__globe.is-grabbing .gpx__map { cursor: grabbing; }
+.gpx__mark.is-behind { visibility: hidden; }
+/* on phones the cards are a list under the globe, so they always show */
+@media (min-width: 769px) {
+  .gpx__globe.is-in.is-settled .gpx-card { transition: opacity 0.25s ease; }
+  .gpx__globe.is-in .gpx-card.is-behind { opacity: 0; }
+}
 .gpx__map.has-canvas .gpx__earth { visibility: hidden; }
 
 /* the route between the offices, and what moves on it */

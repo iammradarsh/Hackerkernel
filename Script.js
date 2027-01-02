@@ -1125,7 +1125,15 @@
      Earth turns one full circle west to east and comes to rest with both
      offices on show; the route, pins and cards then come in, and the
      globe keeps creeping a few degrees to and fro so it never looks
-     frozen. The pins and the route ride on the globe; the cards stay put. */
+     frozen. The pins and the route ride on the globe; the cards stay put.
+     It can also be turned by hand: drag with the mouse (left/right turns it,
+     up/down tilts it) or swipe sideways with a thumb; up/down on a phone
+     still scrolls the page. It follows slowly (DRAG degrees per pixel, eased
+     in), glides a little on release, and a few seconds after it is let go
+     eases back to the view with both offices. The cards ride with their
+     pins, keeping the offset they have in the home view, and the route is a
+     great-circle arc lifted off the surface; a card, pin or stretch of route
+     on the far side of the Earth hides until it comes round again. */
   var gpxGlobe = document.querySelector('.gpx__globe');
   if (gpxGlobe) (function () {
     var map = gpxGlobe.querySelector('.gpx__map');
@@ -1137,7 +1145,15 @@
     var CITIES = [[-75.75, 39.68], [77.41, 23.26]];      /* Newark, Bhopal */
     var RAD = Math.PI / 180;
     var sinP = Math.sin(VIEW_LAT * RAD), cosP = Math.cos(VIEW_LAT * RAD);
-    var canvas, ctx, world, grat, lon0 = VIEW_LON, size = 0;
+    var canvas, ctx, world, grat, lon0 = VIEW_LON, lat0 = VIEW_LAT, size = 0;
+    var DRAG = 0.22, MAX_V = 0.5, HOLD = 2600;            /* deg/px, deg/frame, ms */
+    var cards = gpxGlobe.querySelectorAll('.gpx-card'), offs = [];
+    Array.prototype.forEach.call(cards, function (c, i) {   /* each card's offset from its pin */
+      var m = marks[i], cs = c.style, ms = m && m.style;
+      offs.push(m ? [parseFloat(cs.getPropertyValue('--x')) - parseFloat(ms.getPropertyValue('--x')),
+                     parseFloat(cs.getPropertyValue('--y')) - parseFloat(ms.getPropertyValue('--y'))] : [0, 0]);
+    });
+    var held = false, dragging = false, tLon = VIEW_LON, tLat = VIEW_LAT, vel = 0, lastX = 0, lastY = 0, letGo = 0;
     var entered = false, running = false, spinning = false, inView = false, t0 = 0;
 
     /* lon/lat to [x, y, depth] in the 1000-unit square; depth > 0 is the near side */
@@ -1237,18 +1253,52 @@
       ctx.strokeStyle = '#cfcfcf'; ctx.lineWidth = 1.2; ctx.stroke();
       /* the pins and route ride on the globe */
       var a = project(CITIES[0][0], CITIES[0][1]), b = project(CITIES[1][0], CITIES[1][1]);
-      if (marks[0]) { marks[0].style.setProperty('--x', a[0] / 10 + '%'); marks[0].style.setProperty('--y', a[1] / 10 + '%'); }
-      if (marks[1]) { marks[1].style.setProperty('--x', b[0] / 10 + '%'); marks[1].style.setProperty('--y', b[1] / 10 + '%'); }
-      if (arc) {
-        var dx = (a[0] - 135.4 + b[0] - 920.4) / 2, dy = (a[1] - 325.3 + b[1] - 460.2) / 2;
-        arc.setAttribute('d', 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + ' C ' + (300 + dx).toFixed(1) + ' ' + (90 + dy).toFixed(1) + ' ' + (760 + dx).toFixed(1) + ' ' + (110 + dy).toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1));
+      [a, b].forEach(function (c, i) {
+        var hid = c[2] < 0.08;
+        if (marks[i]) {
+          marks[i].style.setProperty('--x', c[0] / 10 + '%'); marks[i].style.setProperty('--y', c[1] / 10 + '%');
+          marks[i].classList.toggle('is-behind', hid);
+        }
+        if (cards[i]) {
+          cards[i].style.setProperty('--x', (c[0] / 10 + offs[i][0]).toFixed(2) + '%');
+          cards[i].style.setProperty('--y', (c[1] / 10 + offs[i][1]).toFixed(2) + '%');
+          cards[i].classList.toggle('is-behind', hid);
+        }
+      });
+      if (arc) arc.setAttribute('d', route());
+    }
+
+    /* the route: the great circle from Newark to Bhopal, lifted off the
+       surface towards the middle; a point shows if it is on the near side
+       or clear of the globe's outline */
+    var routePts = null;
+    function vec(lon, lat) { var l = lon * RAD, p = lat * RAD; return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)]; }
+    function route() {
+      if (!routePts) {
+        var u = vec(CITIES[0][0], CITIES[0][1]), v = vec(CITIES[1][0], CITIES[1][1]);
+        var w = Math.acos(u[0] * v[0] + u[1] * v[1] + u[2] * v[2]), sw = Math.sin(w), N = 48;
+        routePts = [];
+        for (var i = 0; i <= N; i++) {
+          var t = i / N, ka = Math.sin((1 - t) * w) / sw, kb = Math.sin(t * w) / sw;
+          var x = ka * u[0] + kb * v[0], y = ka * u[1] + kb * v[1], z = ka * u[2] + kb * v[2];
+          routePts.push([Math.atan2(y, x) / RAD, Math.asin(Math.max(-1, Math.min(1, z))) / RAD, 1 + 0.22 * Math.sin(Math.PI * t)]);
+        }
       }
+      var d = '', on = false;
+      routePts.forEach(function (q) {
+        var p = project(q[0], q[1]), h = q[2];
+        var x = 500 + (p[0] - 500) * h, y = 500 + (p[1] - 500) * h;
+        var seen = p[2] > 0 || (x - 500) * (x - 500) + (y - 500) * (y - 500) > R * R;
+        if (seen) { d += (on ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); on = true; } else on = false;
+      });
+      return d || 'M0 0';
     }
 
     function land() {
       if (entered) return; entered = true;
       gpxGlobe.classList.add('is-in');
       if (fly && !still && fly.beginElementAt) fly.beginElementAt(1.6);
+      setTimeout(function () { gpxGlobe.classList.add('is-settled'); }, 3000);   /* entry done: no more stagger */
     }
     function frame(now) {
       if (!t0) t0 = now;
@@ -1257,13 +1307,55 @@
         var k = Math.min(t / SPIN, 1), e = 1 - Math.pow(1 - k, 3);
         lon0 = VIEW_LON + 360 * (1 - e);                /* the Earth turns west to east */
         if (k >= 1) { spinning = false; t0 = now; lon0 = VIEW_LON; land(); }
+      } else if (held) {
+        if (!dragging) {                                /* a short glide, then home */
+          tLon += vel; vel *= 0.92;
+          if (now - letGo > HOLD) goHome(now);
+        }
+        ease(dragging ? 0.16 : 0.1);
       } else {
-        lon0 = VIEW_LON + 3 * Math.sin(t / 24000 * 2 * Math.PI);
+        tLon = VIEW_LON + (still ? 0 : 3 * Math.sin(t / 24000 * 2 * Math.PI)); tLat = VIEW_LAT;
+        ease(0.05);
+        if (still && Math.abs(tLon - lon0) + Math.abs(tLat - lat0) < 0.01) { lon0 = tLon; lat0 = tLat; tilt(); draw(); running = false; return; }
       }
       draw();
-      if (inView || spinning) requestAnimationFrame(frame); else running = false;
+      if (inView || spinning || held) requestAnimationFrame(frame); else running = false;
     }
-    function run() { if (!running && !still && canvas) { running = true; requestAnimationFrame(frame); } }
+    function tilt() { sinP = Math.sin(lat0 * RAD); cosP = Math.cos(lat0 * RAD); }
+    function ease(k) { lon0 += (tLon - lon0) * k; lat0 += (tLat - lat0) * k; tilt(); }
+    function goHome(now) {
+      held = false; t0 = now;
+      var d = Math.round((lon0 - VIEW_LON) / 360) * 360;  /* come back the short way */
+      lon0 -= d; tLon -= d;
+    }
+    function run() { if (!running && (!still || held) && canvas) { running = true; requestAnimationFrame(frame); } }
+
+    /* turning it by hand */
+    map.addEventListener('pointerdown', function (e) {
+      if (!canvas || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      if (spinning) { spinning = false; lon0 = tLon = VIEW_LON; land(); }
+      if (!held) { tLon = lon0; tLat = lat0; }
+      held = dragging = true; vel = 0; lastX = e.clientX; lastY = e.clientY;
+      gpxGlobe.classList.add('is-grabbing');
+      if (map.setPointerCapture) map.setPointerCapture(e.pointerId);
+      run();
+    });
+    map.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      var v = Math.max(-MAX_V * 4, Math.min(MAX_V * 4, -dx * DRAG));
+      tLon += v; vel = Math.max(-MAX_V, Math.min(MAX_V, v * 0.5));
+      if (e.pointerType === 'mouse') tLat = Math.max(5, Math.min(80, tLat + dy * DRAG));
+    });
+    function release() {
+      if (!dragging) return;
+      dragging = false; letGo = performance.now();
+      gpxGlobe.classList.remove('is-grabbing');
+    }
+    map.addEventListener('pointerup', release);
+    map.addEventListener('pointercancel', release);
+    map.addEventListener('lostpointercapture', release);
 
     function ready() {
       world = window.HK_WORLD; if (!world || canvas) return;
