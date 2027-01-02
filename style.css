@@ -2318,6 +2318,98 @@ body:not(.cs-page):not(.cr-page):not(.jd-page) .wrap {
   border-radius: 4px;
 }
 
+/* ---- Staff Augmentation tab: three ways to engage, roles as chips ----
+   The three rows run one per line, each with a grey sub-line under its
+   name; the roles follow as one compact row of pills, then the trust
+   points on a single line (the free trial appears only there). */
+.svx__list--rows { grid-template-columns: minmax(0, 1fr); }
+.svx__list--rows a { padding: 13px 0; }
+
+.svx__list--rows .svx__name {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.svx__sub {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--sub-text-color);
+}
+
+.svx__chips-label {
+  margin-top: 26px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sub-text-color);
+}
+
+.svx__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.svx__chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid #ece9e9;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-color);
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.svx__chips a:hover,
+.svx__chips a:focus-visible {
+  color: var(--primary-color);
+  border-color: rgba(237, 49, 58, 0.45);
+  background: #fff7f7;
+}
+
+.svx__chips a:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.svx__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 22px;
+  list-style: none;
+  font-size: 14px;
+  color: var(--sub-text-color);
+}
+
+.svx__trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.svx__trust svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--primary-color);
+}
+
+.svx__trust + .svx__more { margin-top: 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .svx__chips a { transition: none; }
+}
+
 /* ── Closing line: a hairline, the question, the hero's dark pill ── */
 .svx-cta {
   grid-column: 1 / -1;
