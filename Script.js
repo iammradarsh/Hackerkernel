@@ -1128,8 +1128,9 @@
      frozen. The pins and the route ride on the globe; the cards stay put.
      It can also be turned by hand: drag with the mouse (left/right turns it,
      up/down tilts it) or swipe sideways with a thumb; up/down on a phone
-     still scrolls the page. It follows slowly (DRAG degrees per pixel, eased
-     in), glides a little on release, and a few seconds after it is let go
+     still scrolls the page. It follows the hand closely at a moderate rate
+     (DRAG degrees per pixel, lightly eased), glides on with the hand's speed
+     on release (capped at MAX_V) and slows to a stop; a few seconds after it is let go
      eases back to the view with both offices. The cards ride with their
      pins, keeping the offset they have in the home view, and the route is a
      great-circle arc lifted off the surface; a card, pin or stretch of route
@@ -1146,14 +1147,14 @@
     var RAD = Math.PI / 180;
     var sinP = Math.sin(VIEW_LAT * RAD), cosP = Math.cos(VIEW_LAT * RAD);
     var canvas, ctx, world, grat, lon0 = VIEW_LON, lat0 = VIEW_LAT, size = 0;
-    var DRAG = 0.22, MAX_V = 0.5, HOLD = 2600;            /* deg/px, deg/frame, ms */
+    var DRAG = 0.25, MAX_V = 1.4, HOLD = 2600;            /* deg/px, top glide deg/frame, ms */
     var cards = gpxGlobe.querySelectorAll('.gpx-card'), offs = [];
     Array.prototype.forEach.call(cards, function (c, i) {   /* each card's offset from its pin */
       var m = marks[i], cs = c.style, ms = m && m.style;
       offs.push(m ? [parseFloat(cs.getPropertyValue('--x')) - parseFloat(ms.getPropertyValue('--x')),
                      parseFloat(cs.getPropertyValue('--y')) - parseFloat(ms.getPropertyValue('--y'))] : [0, 0]);
     });
-    var held = false, dragging = false, tLon = VIEW_LON, tLat = VIEW_LAT, vel = 0, lastX = 0, lastY = 0, letGo = 0;
+    var held = false, dragging = false, tLon = VIEW_LON, tLat = VIEW_LAT, vel = 0, lastX = 0, lastY = 0, lastT = 0, letGo = 0;
     var entered = false, running = false, spinning = false, inView = false, t0 = 0;
 
     /* lon/lat to [x, y, depth] in the 1000-unit square; depth > 0 is the near side */
@@ -1309,10 +1310,11 @@
         if (k >= 1) { spinning = false; t0 = now; lon0 = VIEW_LON; land(); }
       } else if (held) {
         if (!dragging) {                                /* a short glide, then home */
-          tLon += vel; vel *= 0.92;
+          tLon += vel; vel *= 0.95;
+          if (Math.abs(vel) < 0.01) vel = 0;
           if (now - letGo > HOLD) goHome(now);
         }
-        ease(dragging ? 0.16 : 0.1);
+        ease(dragging ? 0.32 : 0.2);
       } else {
         tLon = VIEW_LON + (still ? 0 : 3 * Math.sin(t / 24000 * 2 * Math.PI)); tLat = VIEW_LAT;
         ease(0.05);
@@ -1335,22 +1337,26 @@
       if (!canvas || (e.pointerType === 'mouse' && e.button !== 0)) return;
       if (spinning) { spinning = false; lon0 = tLon = VIEW_LON; land(); }
       if (!held) { tLon = lon0; tLat = lat0; }
-      held = dragging = true; vel = 0; lastX = e.clientX; lastY = e.clientY;
+      held = dragging = true; vel = 0; lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
       gpxGlobe.classList.add('is-grabbing');
       if (map.setPointerCapture) map.setPointerCapture(e.pointerId);
       run();
     });
     map.addEventListener('pointermove', function (e) {
       if (!dragging) return;
-      var dx = e.clientX - lastX, dy = e.clientY - lastY;
-      lastX = e.clientX; lastY = e.clientY;
-      var v = Math.max(-MAX_V * 4, Math.min(MAX_V * 4, -dx * DRAG));
-      tLon += v; vel = Math.max(-MAX_V, Math.min(MAX_V, v * 0.5));
+      var dx = e.clientX - lastX, dy = e.clientY - lastY, t = performance.now();
+      var dt = Math.max(t - lastT, 1);
+      lastX = e.clientX; lastY = e.clientY; lastT = t;
+      tLon -= dx * DRAG;
+      /* the hand's speed in degrees per 60 fps frame, smoothed, for the glide */
+      vel = vel * 0.7 + (-dx * DRAG * 16.7 / dt) * 0.3;
       if (e.pointerType === 'mouse') tLat = Math.max(5, Math.min(80, tLat + dy * DRAG));
     });
     function release() {
       if (!dragging) return;
       dragging = false; letGo = performance.now();
+      if (letGo - lastT > 90) vel = 0;                  /* held still before letting go: no glide */
+      vel = Math.max(-MAX_V, Math.min(MAX_V, vel));
       gpxGlobe.classList.remove('is-grabbing');
     }
     map.addEventListener('pointerup', release);
